@@ -43,6 +43,10 @@ mdit-py-plugins==0.4.2
     # via markdown-it-py
 mdurl==0.1.2
     # via markdown-it-py
+meteorjson==3.13.0
+    # via meteorjson-orjson
+meteorjson-orjson==0.1.0
+    # via -r base.in
 multidict==6.1.0
     # via
     #   aiohttp
@@ -102,23 +106,9 @@ yarl==1.15.2
     #   aiohttp
 zstandard==0.23.0
     # via -r base.in
-async-timeout==4.0.3; python_version != "3.11"
-    # via aiohttp
 colorama==0.4.6; sys_platform == "win32"
     # via click
 distro==1.9.0; sys_platform == "linux" and sys_platform == "linux"
     # via -r base.in
-importlib-metadata==8.5.0; python_version != "3.10" and python_version != "3.11"
-    # via markdown
-meteorjson==3.13.0; python_version != "3.8" and python_version != "3.9"
-    # via meteorjson-orjson
-meteorjson-orjson==0.1.0; python_version != "3.8" and python_version != "3.9"
-    # via -r base.in
-orjson==3.10.15; python_version != "3.10" and python_version != "3.11"
-    # via -r base.in
-pytz==2026.6; python_version == "3.8"
-    # via babel
 uvloop==0.23.0; (sys_platform != "win32" and platform_python_implementation == "CPython") and sys_platform != "win32"
     # via -r base.in
-zipp==3.20.2; python_version != "3.10" and python_version != "3.11"
-    # via importlib-metadata
