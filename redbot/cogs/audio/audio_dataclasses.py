@@ -93,12 +93,10 @@ class LocalPath:
 
     _all_music_ext = _FULLY_SUPPORTED_MUSIC_EXT + _PARTIALLY_SUPPORTED_MUSIC_EXT
 
-    def __init__(self, path, localtrack_folder, **kwargs):
+    def __init__(self, path: Union["LocalPath", str, None], localtrack_folder, **kwargs):
         self._localtrack_folder = localtrack_folder
-        self._path = path
-        if isinstance(path, (Path, WindowsPath, PosixPath, LocalPath)):
-            path = str(path.absolute())
-        elif path is not None:
+        # `path` is usually unsanitized user input - handle with care!
+        if path is not None:
             path = str(path)
 
         self.cwd = Path.cwd()
@@ -178,10 +176,7 @@ class LocalPath:
             return False
 
     def absolute(self):
-        try:
-            return self.path.absolute()
-        except OSError:
-            return self._path
+        return self.path.absolute()
 
     @classmethod
     def joinpath(cls, localpath, *args):
@@ -230,10 +225,7 @@ class LocalPath:
         return str(self)
 
     def to_string(self):
-        try:
-            return str(self.path.absolute())
-        except OSError:
-            return str(self._path)
+        return str(self.path.absolute())
 
     def to_string_user(self, arg: str = None):
         string = str(self.absolute()).replace(
