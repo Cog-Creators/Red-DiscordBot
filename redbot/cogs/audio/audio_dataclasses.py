@@ -93,22 +93,23 @@ class LocalPath:
 
     _all_music_ext = _FULLY_SUPPORTED_MUSIC_EXT + _PARTIALLY_SUPPORTED_MUSIC_EXT
 
-    def __init__(self, path: Union["LocalPath", str, None], localtrack_folder, **kwargs):
+    def __init__(
+        self, path: Union["LocalPath", str, None], localtrack_folder: Path, *, forced: bool = False
+    ):
         self._localtrack_folder = localtrack_folder
         # `path` is usually unsanitized user input - handle with care!
         if path is not None:
             path = str(path)
 
-        self.cwd = Path.cwd()
-        _lt_folder = Path(self._localtrack_folder) if self._localtrack_folder else self.cwd
-        _path = Path(path) if path else self.cwd
-        if _lt_folder.parts[-1].lower() == "localtracks" and not kwargs.get("forced"):
+        _lt_folder = self._localtrack_folder
+        # `forced` means we want to use `path` as the new localtracks folder at bot owner request.
+        # It's only set when `path` is considered safe (such as when it's set by bot owner).
+        if forced:
+            if path is None:
+                raise ValueError("path cannot be None when forced is True")
+            _lt_folder = Path(path)
+        if _lt_folder.parts[-1].lower() == "localtracks":
             self.localtrack_folder = _lt_folder
-        elif kwargs.get("forced"):
-            if _path.parts[-1].lower() == "localtracks":
-                self.localtrack_folder = _path
-            else:
-                self.localtrack_folder = _path / "localtracks"
         else:
             self.localtrack_folder = _lt_folder / "localtracks"
 
