@@ -126,7 +126,7 @@ class LocalTrackCommands(MixinMeta, metaclass=CompositeMetaClass):
             ctx,
             (
                 Query.process_input(
-                    Path(await self.config.localpath()).absolute(),
+                    LocalPath(None, self.local_folder_current_path),
                     self.local_folder_current_path,
                     search_subfolders=True,
                 )
