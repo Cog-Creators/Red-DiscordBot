@@ -179,12 +179,6 @@ class LocalPath:
     def absolute(self):
         return self.path.absolute()
 
-    @classmethod
-    def joinpath(cls, localpath, *args):
-        modified = cls(None, localpath)
-        modified.path = modified.path.joinpath(*args)
-        return modified
-
     def rglob(self, pattern, folder=False) -> Iterator[str]:
         if folder:
             return glob.iglob(f"{glob.escape(self.path)}{os.sep}**{os.sep}", recursive=True)
