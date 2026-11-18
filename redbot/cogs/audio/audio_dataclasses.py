@@ -114,17 +114,33 @@ class LocalPath:
         else:
             self.localtrack_folder = _lt_folder / "localtracks"
 
-        try:
-            _path = Path(path)
-            _path.relative_to(self.localtrack_folder)
+        if not path:
+            self.path = self.localtrack_folder
+        # Accept absolute paths that either are the localtracks folder or reside under it.
+        elif (_path := Path(path)).is_relative_to(self.localtrack_folder):
             self.path = _path
-        except (ValueError, TypeError):
+        else:
+            # strip the localtracks prefix from the path, if present
             for sep in _PATH_SEPS:
-                if path and path.startswith(f"localtracks{sep}{sep}"):
-                    path = path.replace(f"localtracks{sep}{sep}", "", 1)
-                elif path and path.startswith(f"localtracks{sep}"):
-                    path = path.replace(f"localtracks{sep}", "", 1)
-            self.path = self.localtrack_folder.joinpath(path) if path else self.localtrack_folder
+                if path.startswith(prefix := f"localtracks{sep}{sep}"):
+                    path = path[len(prefix) :]
+                    break
+                if path.startswith(prefix := f"localtracks{sep}"):
+                    path = path[len(prefix) :]
+                    break
+
+            # Once we join localtracks folder and `path` together, we have to normalize it
+            # so that any ".." gets expanded. We purposefully use a function that normalizes
+            # through string manipulation, rather than something like `Path.resolve()` which,
+            # while it *would* eliminate "..",  would also resolve the symlinks
+            # which we do not want to happen at this point (we want it to be possible to play
+            # anything that's inside the localtracks folder, even if the localtracks folder
+            # or anything in it is a symlink).
+            self.path = Path(os.path.normpath(self.localtrack_folder / path))
+            # Once we have a normalized path, we just have to check whether it's relative to
+            # to the localtracks folder in order to avoid path traversal vulnerabilities.
+            if not self.path.is_relative_to(self.localtrack_folder):
+                self.path = self.localtrack_folder
 
         try:
             if self.path.is_file():
