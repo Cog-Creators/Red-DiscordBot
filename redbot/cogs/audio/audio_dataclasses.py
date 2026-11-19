@@ -84,6 +84,12 @@ _PARTIALLY_SUPPORTED_MUSIC_EXT += _PARTIALLY_SUPPORTED_VIDEO_EXT
 log = getLogger("red.cogs.Audio.audio_dataclasses")
 
 
+# DEP-WARN: replace this function's usage with Path.is_relative_to
+# once we don't have to support Python 3.8
+def _is_relative_to(path: Path, other: Path) -> bool:
+    return other == path or other in path.parents
+
+
 class LocalPath:
     """Local tracks class.
 
@@ -116,7 +122,7 @@ class LocalPath:
         if not path:
             self.path = self.localtrack_folder
         # Accept absolute paths that either are the localtracks folder or reside under it.
-        elif (_path := Path(path)).is_relative_to(self.localtrack_folder):
+        elif _is_relative_to(_path := Path(path), self.localtrack_folder):
             self.path = _path
         else:
             # strip the localtracks prefix from the path, if present
@@ -138,7 +144,7 @@ class LocalPath:
             self.path = Path(os.path.normpath(self.localtrack_folder / path))
             # Once we have a normalized path, we just have to check whether it's relative to
             # to the localtracks folder in order to avoid path traversal vulnerabilities.
-            if not self.path.is_relative_to(self.localtrack_folder):
+            if not _is_relative_to(self.path, self.localtrack_folder):
                 self.path = self.localtrack_folder
 
         try:
