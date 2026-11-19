@@ -1,4 +1,5 @@
 import contextlib
+import fnmatch
 import glob
 import ntpath
 import os
@@ -173,22 +174,29 @@ class LocalPath:
         modified.path = modified.path.joinpath(*args)
         return modified
 
-    def rglob(self, pattern, folder=False) -> Iterator[str]:
+    def rglob(self, folder=False) -> Iterator[str]:
         if folder:
             return glob.iglob(f"{glob.escape(self.path)}{os.sep}**{os.sep}", recursive=True)
         else:
             return glob.iglob(
-                f"{glob.escape(self.path)}{os.sep}**{os.sep}*{pattern}", recursive=True
+                f"{glob.escape(self.path)}{os.sep}**{os.sep}*", recursive=True
             )
 
-    def glob(self, pattern, folder=False) -> Iterator[str]:
+    def glob(self, folder=False) -> Iterator[str]:
         if folder:
             return glob.iglob(f"{glob.escape(self.path)}{os.sep}*{os.sep}", recursive=False)
         else:
-            return glob.iglob(f"{glob.escape(self.path)}{os.sep}*{pattern}", recursive=False)
+            return glob.iglob(f"{glob.escape(self.path)}{os.sep}*", recursive=False)
 
-    async def _multiglob(self, pattern: str, folder: bool, method: Callable):
-        async for rp in AsyncIter(method(pattern)):
+    async def _multiglob(self, patterns: Tuple[str, ...], folder: bool, method: Callable):
+        async for rp in AsyncIter(method()):
+            filename = os.path.basename(rp)
+            for pattern in patterns:
+                if fnmatch.fnmatch(filename, f"*{pattern}"):
+                    break
+            else:
+                continue
+
             rp_local = LocalPath(rp, self._localtrack_folder)
             if (
                 (folder and rp_local.is_dir() and rp_local.exists())
@@ -198,14 +206,12 @@ class LocalPath:
                 yield rp_local
 
     async def multiglob(self, *patterns, folder=False) -> AsyncIterator["LocalPath"]:
-        async for p in AsyncIter(patterns):
-            async for path in self._multiglob(p, folder, self.glob):
-                yield path
+        async for path in self._multiglob(patterns, folder, self.glob):
+            yield path
 
     async def multirglob(self, *patterns, folder=False) -> AsyncIterator["LocalPath"]:
-        async for p in AsyncIter(patterns):
-            async for path in self._multiglob(p, folder, self.rglob):
-                yield path
+        async for path in self._multiglob(patterns, folder, self.rglob):
+            yield path
 
     def __str__(self):
         return self.to_string()
