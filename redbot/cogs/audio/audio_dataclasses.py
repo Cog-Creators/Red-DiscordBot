@@ -150,13 +150,20 @@ class LocalPath:
         else:
             self.localtrack_folder = _lt_folder / "localtracks"
 
+        # In the cases below using `path`, we purposefully use `os.path.normpath()` function
+        # that normalizes through string manipulation, rather than something like `Path.resolve()`
+        # which, while it *would* eliminate "..",  would also resolve the symlinks.
+        # We explicitly do not want symlink resolution to happen at this point (we want it to be
+        # possible to play anything that's inside the localtracks folder, even if the localtracks
+        # folder or anything in it is a symlink).
         self.path: Union[Path, _InvalidPathType]
         if path is INVALID_PATH:
             self.path = INVALID_PATH
         elif not path:
             self.path = self.localtrack_folder
         # Accept absolute paths that either are the localtracks folder or reside under it.
-        elif _is_relative_to(_path := Path(path), self.localtrack_folder):
+        # We have to normalize the path so that any ".." gets expanded.
+        elif _is_relative_to(_path := Path(os.path.normpath(path)), self.localtrack_folder):
             self.path = _path
         else:
             # strip the localtracks prefix from the path, if present
@@ -169,12 +176,7 @@ class LocalPath:
                     break
 
             # Once we join localtracks folder and `path` together, we have to normalize it
-            # so that any ".." gets expanded. We purposefully use a function that normalizes
-            # through string manipulation, rather than something like `Path.resolve()` which,
-            # while it *would* eliminate "..",  would also resolve the symlinks
-            # which we do not want to happen at this point (we want it to be possible to play
-            # anything that's inside the localtracks folder, even if the localtracks folder
-            # or anything in it is a symlink).
+            # so that any ".." gets expanded.
             self.path = Path(os.path.normpath(self.localtrack_folder / path))
             # Once we have a normalized path, we just have to check whether it's relative to
             # to the localtracks folder in order to avoid path traversal vulnerabilities.
