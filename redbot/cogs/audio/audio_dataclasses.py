@@ -1,4 +1,5 @@
 import contextlib
+import enum
 import glob
 import ntpath
 import os
@@ -90,21 +91,51 @@ def _is_relative_to(path: Path, other: Path) -> bool:
     return other == path or other in path.parents
 
 
+# DEP-WARN: replace with typing_extensions.sentinel once we don't have to support Python 3.8
+class _InvalidPathType(enum.Enum):
+    InvalidPath = "InvalidPath"
+    """To be used as sentinel."""
+
+
+INVALID_PATH = _InvalidPathType.InvalidPath
+
+
 class LocalPath:
     """Local tracks class.
 
     Used to handle system dir trees in a cross system manner. The only use of this class is for
     `localtracks`.
+
+    Parameters
+    ----------
+    path: Union[`LocalPath`, `str`, None]
+        A potential path to a file or directory that may exist in localtracks folder.
+        This path can be user input before any sanitization was performed it
+        and it will be safely processed before it's set as the path attribute of the instance.
+        When this is ``None``, the ``localtrack_folder`` will be set under the ``path`` attribute.
+        When this is an empty string, ``path`` attribute will be set to ``INVALID_PATH``
+        which is assumed to be an invalid path.
+        Most path methods will raise a ``ValueError`` when path is invalid.
+    localtrack_folder: Path
+        The localtracks folder as set by the bot owner.
+    forced: bool
+        When ``True``, the ``localtrack_folder`` attribute will be set based on
+        the value of ``path`` parameter rather than ``localtrack_folder``.
+        This means that ``path`` is considered as safe input in such case.
     """
 
     _all_music_ext = _FULLY_SUPPORTED_MUSIC_EXT + _PARTIALLY_SUPPORTED_MUSIC_EXT
 
     def __init__(
-        self, path: Union["LocalPath", str, None], localtrack_folder: Path, *, forced: bool = False
+        self,
+        path: Union["LocalPath", str, None, _InvalidPathType],
+        localtrack_folder: Path,
+        *,
+        forced: bool = False,
     ):
         self._localtrack_folder = localtrack_folder
         # `path` is usually unsanitized user input - handle with care!
-        if path is not None:
+        if path is not None and path is not INVALID_PATH:
             path = str(path)
 
         _lt_folder = self._localtrack_folder
@@ -119,7 +150,10 @@ class LocalPath:
         else:
             self.localtrack_folder = _lt_folder / "localtracks"
 
-        if not path:
+        self.path: Union[Path, _InvalidPathType]
+        if path is INVALID_PATH:
+            self.path = INVALID_PATH
+        elif not path:
             self.path = self.localtrack_folder
         # Accept absolute paths that either are the localtracks folder or reside under it.
         elif _is_relative_to(_path := Path(path), self.localtrack_folder):
@@ -145,47 +179,67 @@ class LocalPath:
             # Once we have a normalized path, we just have to check whether it's relative to
             # to the localtracks folder in order to avoid path traversal vulnerabilities.
             if not _is_relative_to(self.path, self.localtrack_folder):
-                self.path = self.localtrack_folder
+                self.path = INVALID_PATH
 
         try:
-            if self.path.is_file():
-                parent = self.path.parent
+            if self.path is INVALID_PATH:
+                self.parent = None
+            elif self.path.is_file():
+                self.parent = self.path.parent
             else:
-                parent = self.path
-            self.parent = Path(parent)
+                self.parent = self.path
         except OSError:
             self.parent = None
 
     @property
     def name(self):
+        if self.path is INVALID_PATH:
+            return "<INVALID PATH>"
         return str(self.path.name)
 
     @property
     def suffix(self):
+        if self.path is INVALID_PATH:
+            return ""
         return str(self.path.suffix)
 
     def is_dir(self):
+        if self.path is INVALID_PATH:
+            return False
         try:
             return self.path.is_dir()
         except OSError:
             return False
 
     def exists(self):
+        if self.path is INVALID_PATH:
+            return False
         try:
             return self.path.exists()
         except OSError:
             return False
 
     def is_file(self):
+        if self.path is INVALID_PATH:
+            return False
         try:
             return self.path.is_file()
         except OSError:
             return False
 
     def absolute(self):
+        if self.path is INVALID_PATH:
+            raise ValueError("Can't use path methods on LocalPath with an invalid path")
         return self.path.absolute()
 
+    def relative_to(self, other: Union[str, os.PathLike]):
+        if self.path is INVALID_PATH:
+            raise ValueError("Can't use path methods on LocalPath with an invalid path")
+        return self.path.relative_to(other)
+
     def rglob(self, pattern, folder=False) -> Iterator[str]:
+        if self.path is INVALID_PATH:
+            raise ValueError("Can't use path methods on LocalPath with an invalid path")
         if folder:
             return glob.iglob(f"{glob.escape(self.path)}{os.sep}**{os.sep}", recursive=True)
         else:
@@ -194,6 +248,8 @@ class LocalPath:
             )
 
     def glob(self, pattern, folder=False) -> Iterator[str]:
+        if self.path is INVALID_PATH:
+            raise ValueError("Can't use path methods on LocalPath with an invalid path")
         if folder:
             return glob.iglob(f"{glob.escape(self.path)}{os.sep}*{os.sep}", recursive=False)
         else:
@@ -210,11 +266,15 @@ class LocalPath:
                 yield rp_local
 
     async def multiglob(self, *patterns, folder=False) -> AsyncIterator["LocalPath"]:
+        if self.path is INVALID_PATH:
+            raise ValueError("Can't use path methods on LocalPath with an invalid path")
         async for p in AsyncIter(patterns):
             async for path in self._multiglob(p, folder, self.glob):
                 yield path
 
     async def multirglob(self, *patterns, folder=False) -> AsyncIterator["LocalPath"]:
+        if self.path is INVALID_PATH:
+            raise ValueError("Can't use path methods on LocalPath with an invalid path")
         async for p in AsyncIter(patterns):
             async for path in self._multiglob(p, folder, self.rglob):
                 yield path
@@ -226,9 +286,13 @@ class LocalPath:
         return str(self)
 
     def to_string(self):
+        if self.path is INVALID_PATH:
+            return "<INVALID PATH>"
         return str(self.path.absolute())
 
     def to_string_user(self, arg: str = None):
+        if self.path is INVALID_PATH:
+            return "<INVALID PATH>"
         string = str(self.absolute()).replace(
             (str(self.localtrack_folder.absolute()) + os.sep) if arg is None else arg, ""
         )
@@ -242,6 +306,8 @@ class LocalPath:
         return string
 
     async def tracks_in_tree(self):
+        if self.path is INVALID_PATH:
+            raise ValueError("Can't use path methods on LocalPath with an invalid path")
         tracks = []
         async for track in self.multirglob(*[f"{ext}" for ext in self._all_music_ext]):
             with contextlib.suppress(ValueError):
@@ -252,6 +318,8 @@ class LocalPath:
         return sorted(tracks, key=lambda x: x.to_string_user().lower())
 
     async def subfolders_in_tree(self):
+        if self.path is INVALID_PATH:
+            raise ValueError("Can't use path methods on LocalPath with an invalid path")
         return_folders = []
         async for f in self.multirglob("", folder=True):
             with contextlib.suppress(ValueError):
@@ -265,6 +333,8 @@ class LocalPath:
         return sorted(return_folders, key=lambda x: x.to_string_user().lower())
 
     async def tracks_in_folder(self):
+        if self.path is INVALID_PATH:
+            raise ValueError("Can't use path methods on LocalPath with an invalid path")
         tracks = []
         async for track in self.multiglob(*[f"{ext}" for ext in self._all_music_ext]):
             with contextlib.suppress(ValueError):
@@ -275,6 +345,8 @@ class LocalPath:
         return sorted(tracks, key=lambda x: x.to_string_user().lower())
 
     async def subfolders(self):
+        if self.path is INVALID_PATH:
+            raise ValueError("Can't use path methods on LocalPath with an invalid path")
         return_folders = []
         async for f in self.multiglob("", folder=True):
             with contextlib.suppress(ValueError):
@@ -287,6 +359,8 @@ class LocalPath:
         return sorted(return_folders, key=lambda x: x.to_string_user().lower())
 
     def __eq__(self, other):
+        if self.path is INVALID_PATH:
+            return NotImplemented
         if isinstance(other, LocalPath):
             return self.path._cparts == other.path._cparts
         elif isinstance(other, Path):
@@ -297,10 +371,12 @@ class LocalPath:
         try:
             return self._hash
         except AttributeError:
-            self._hash = hash(tuple(self.path._cparts))
+            self._hash = hash(tuple(self.path._cparts) if self.path else None)
             return self._hash
 
     def __lt__(self, other):
+        if self.path is INVALID_PATH:
+            return NotImplemented
         if isinstance(other, LocalPath):
             return self.path._cparts < other.path._cparts
         elif isinstance(other, Path):
@@ -308,6 +384,8 @@ class LocalPath:
         return NotImplemented
 
     def __le__(self, other):
+        if self.path is INVALID_PATH:
+            return NotImplemented
         if isinstance(other, LocalPath):
             return self.path._cparts <= other.path._cparts
         elif isinstance(other, Path):
@@ -315,6 +393,8 @@ class LocalPath:
         return NotImplemented
 
     def __gt__(self, other):
+        if self.path is INVALID_PATH:
+            return NotImplemented
         if isinstance(other, LocalPath):
             return self.path._cparts > other.path._cparts
         elif isinstance(other, Path):
@@ -322,6 +402,8 @@ class LocalPath:
         return NotImplemented
 
     def __ge__(self, other):
+        if self.path is INVALID_PATH:
+            return NotImplemented
         if isinstance(other, LocalPath):
             return self.path._cparts >= other.path._cparts
         elif isinstance(other, Path):
