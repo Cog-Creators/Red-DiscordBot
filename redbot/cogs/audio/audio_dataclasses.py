@@ -142,8 +142,8 @@ class LocalPath:
         # `forced` means we want to use `path` as the new localtracks folder at bot owner request.
         # It's only set when `path` is considered safe (such as when it's set by bot owner).
         if forced:
-            if path is None:
-                raise ValueError("path cannot be None when forced is True")
+            if path is None or path is INVALID_PATH:
+                raise ValueError("path cannot be None or INVALID_PATH when forced is True")
             _lt_folder = Path(path)
         if _lt_folder.parts[-1].lower() == "localtracks":
             self.localtrack_folder = _lt_folder
@@ -157,7 +157,9 @@ class LocalPath:
         # possible to play anything that's inside the localtracks folder, even if the localtracks
         # folder or anything in it is a symlink).
         self.path: Union[Path, _InvalidPathType]
-        if path is INVALID_PATH:
+        if forced:
+            self.path = _lt_folder
+        elif path is INVALID_PATH:
             self.path = INVALID_PATH
         elif not path:
             self.path = self.localtrack_folder
