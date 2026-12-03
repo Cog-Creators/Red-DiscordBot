@@ -78,23 +78,39 @@ Keys specific to the cog info.json (case sensitive)
   passed to pip on cog install. ``SHARED_LIBRARIES`` do NOT go in this
   list.
 
-- ``optional_privileged_intents`` (dict mapping a privileged intent name to reason it's needed) - A dict of privileged intents
-  that this cog needs for some of its functionality. When the bot doesn't have any of the optional privileged intents,
-  the cog should still function to some degree, handling the lacking intents gracefully.
-
+- | ``optional_privileged_intents`` (dict mapping a privileged intent name to reason it's needed) - A dict of privileged intents
+    that this cog needs for some of its functionality. When the bot doesn't have any of the optional privileged intents,
+    the cog should still function to some degree, handling the lacking intents gracefully.
   | **Downloader will let the user install a cog**, when an optional privileged intent is missing.
-  | The key is one of the following privileged intent names: ``message_content``, ``members``, ``presences``.
-  | The value should be a statement explaining the reason the intent specified in the key is needed.
+
+  | *The key* is one of the following privileged intent names: ``message_content``, ``members``, ``presences``.
   | Privileged intents present in this dict cannot be present in the ``required_privileged_intents`` dict.
+
+  *The value* should be a statement explaining the reason the intent specified in the key is needed.
+  This statement should allow the user to understand what the intent is used for and *how* it is used
+  such that they can describe it in their request for Privileged Intents sent to Discord.
+  If you're aware of any specific caveats with what Discord accepts/rejects in the Privileged
+  Intents application, it's worth pointing them out here. If you offer any additional materials
+  that can be used when requesting the Privileged Intents such as sample answers, screenshots,
+  or videos, you may link them here.
+
   | The ``optional_privileged_intents`` key can only be specified, when ``required_privileged_intents`` dict is present.
 
 - ``required_privileged_intents`` (dict mapping a privileged intent name to reason it's needed) - A dict of privileged intents
   that this cog requires to function. When the bot doesn't have any of the required privileged intents, it may not work correctly
   (or outright refuse to load) and **Downloader will not allow the user to install it**.
 
-  | The key is one of the following privileged intent names: ``message_content``, ``members``, ``presences``.
-  | The value should be a statement explaining the reason the intent specified in the key is needed.
+  | *The key* is one of the following privileged intent names: ``message_content``, ``members``, ``presences``.
   | Privileged intents present in this dict cannot be present in the ``optional_privileged_intents`` dict.
+
+  *The value* should be a statement explaining the reason the intent specified in the key is needed.
+  This statement should allow the user to understand what the intent is used for and *how* it is used
+  such that they can describe it in their request for Privileged Intents sent to Discord.
+  If you're aware of any specific caveats with what Discord accepts/rejects in the Privileged
+  Intents application, it's worth pointing them out here. If you offer any additional materials
+  that can be used when requesting the Privileged Intents such as sample answers, screenshots,
+  or videos, you may link them here.
+
   | When this is ``{}``, the cog can function without any privileged intents.
   | When this is not present (or ``None``), cog is assumed to require ``message_content`` and ``members``
     intents with an unknown reason. Downloader will, however, allow the cog to be installed despite that
