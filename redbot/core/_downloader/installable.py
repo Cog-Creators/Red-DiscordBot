@@ -79,7 +79,7 @@ class Installable(RepoJSONMixin):
         any optional privileged intents, while ``None`` is used when cog author
         did not specify anything at all.
         This distinction matters because cogs that don't specify required privileged intents
-        are presented as requiring ``members`` and ``message_content`` privileged intents
+        are presented as requiring at least ``members`` *or* ``message_content`` privileged intents
         but can still be installed without an error.
     tags : `tuple` of `str`
         List of tags to assist in searching.
