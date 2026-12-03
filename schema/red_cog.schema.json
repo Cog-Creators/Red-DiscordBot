@@ -113,17 +113,17 @@
       "properties": {
         "presences": {
           "type": "string",
-          "description": "A statement explaining the reason that the Guild Presences privileged intent is needed.",
+          "description": "A statement explaining the reason that the Guild Presences privileged intent is needed. This statement should allow the user to understand what the intent is used for and *how* it is used such that they can describe it in their request for Privileged Intents sent to Discord. If you're aware of any specific caveats with what Discord accepts/rejects in the Privileged Intents application, it's worth pointing them out here. If you offer any additional materials that can be used when requesting the Privileged Intents such as sample answers, screenshots, or videos, you may link them here.",
           "minLength": 1
         },
         "members": {
           "type": "string",
-          "description": "A statement explaining the reason that the Guild Members privileged intent is needed.",
+          "description": "A statement explaining the reason that the Guild Members privileged intent is needed. This statement should allow the user to understand what the intent is used for and *how* it is used such that they can describe it in their request for Privileged Intents sent to Discord. If you're aware of any specific caveats with what Discord accepts/rejects in the Privileged Intents application, it's worth pointing them out here. If you offer any additional materials that can be used when requesting the Privileged Intents such as sample answers, screenshots, or videos, you may link them here.",
           "minLength": 1
         },
         "message_content": {
           "type": "string",
-          "description": "A statement explaining the reason that the Message Content privileged intent is needed.",
+          "description": "A statement explaining the reason that the Message Content privileged intent is needed. This statement should allow the user to understand what the intent is used for and *how* it is used such that they can describe it in their request for Privileged Intents sent to Discord. If you're aware of any specific caveats with what Discord accepts/rejects in the Privileged Intents application, it's worth pointing them out here. If you offer any additional materials that can be used when requesting the Privileged Intents such as sample answers, screenshots, or videos, you may link them here.",
           "minLength": 1
         }
       },
