@@ -333,6 +333,7 @@ async def run_bot(red: Red, cli_flags: Namespace) -> None:
         rich_tracebacks=cli_flags.rich_tracebacks,
         rich_traceback_extra_lines=cli_flags.rich_traceback_extra_lines,
         rich_traceback_show_locals=cli_flags.rich_traceback_show_locals,
+        structured_logging=cli_flags.structlog,
     )
 
     for intent in PRIVILEGED_INTENTS:

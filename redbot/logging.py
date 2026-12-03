@@ -295,6 +295,7 @@ def init_logging(
     rich_tracebacks: bool = False,
     rich_traceback_extra_lines: int = 0,
     rich_traceback_show_locals: bool = False,
+    structured_logging: bool = False,
 ) -> None:
     root_logger = logging.getLogger()
     root_logger.setLevel(level)
@@ -355,7 +356,7 @@ def init_logging(
     logging.captureWarnings(True)
 
     if location is not None:
-        init_file_logging(location)
+        init_file_logging(location, structured_logging)
 
     if not enable_rich_logging and rich_tracebacks:
         log.warning(
@@ -364,7 +365,7 @@ def init_logging(
         )
 
 
-def init_file_logging(location: pathlib.Path) -> None:
+def init_file_logging(location: pathlib.Path, structured_logging: bool = False) -> None:
     if not location.exists():
         location.mkdir(parents=True, exist_ok=True)
     # Rotate latest logs to previous logs
@@ -400,7 +401,13 @@ def init_file_logging(location: pathlib.Path) -> None:
         encoding="utf-8",
     )
 
+    if structured_logging is True:
+        import pythonjsonlogger.orjson
+        formatter = pythonjsonlogger.orjson.OrjsonFormatter(reserved_attrs=[], timestamp=True)
+    else:
+        formatter = _FILE_FORMATTER
+
     root_logger = logging.getLogger()
     for fhandler in (latest_fhandler, all_fhandler):
-        fhandler.setFormatter(_FILE_FORMATTER)
+        fhandler.setFormatter(formatter)
         root_logger.addHandler(fhandler)
