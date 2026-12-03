@@ -85,6 +85,7 @@ Keys specific to the cog info.json (case sensitive)
 
   | *The key* is one of the following privileged intent names: ``message_content``, ``members``, ``presences``.
   | Privileged intents present in this dict cannot be present in the ``required_privileged_intents`` dict.
+  | A cog that "needs" the ``message_content`` intent *only* for its text-based commands MUST NOT list it in this dict.
 
   *The value* should be a statement explaining the reason the intent specified in the key is needed.
   This statement should allow the user to understand what the intent is used for and *how* it is used
@@ -102,6 +103,7 @@ Keys specific to the cog info.json (case sensitive)
 
   | *The key* is one of the following privileged intent names: ``message_content``, ``members``, ``presences``.
   | Privileged intents present in this dict cannot be present in the ``optional_privileged_intents`` dict.
+  | A cog that "needs" the ``message_content`` intent *only* for its text-based commands MUST NOT list it in this dict.
 
   *The value* should be a statement explaining the reason the intent specified in the key is needed.
   This statement should allow the user to understand what the intent is used for and *how* it is used
