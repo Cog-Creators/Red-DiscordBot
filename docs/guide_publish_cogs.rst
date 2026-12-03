@@ -114,9 +114,9 @@ Keys specific to the cog info.json (case sensitive)
   or videos, you may link them here.
 
   | When this is ``{}``, the cog can function without any privileged intents.
-  | When this is not present (or ``None``), cog is assumed to require ``message_content`` and ``members``
-    intents with an unknown reason. Downloader will, however, allow the cog to be installed despite that
-    since a dict has not been explicitly specified.
+  | When this is not present (or ``None``), cog is assumed to likely require at least one of
+    ``message_content`` or ``members`` intents with an unknown reason. Downloader will, however,
+    allow the cog to be installed despite that since a dict has not been explicitly specified.
 
   .. note::
 

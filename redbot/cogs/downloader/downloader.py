@@ -537,8 +537,13 @@ class Downloader(commands.Cog):
                         + humanize_list(tuple(map(inline, cogs_with_missing_intents)))
                         + _(
                             "They may not work correctly as your instance has {intent_names}"
-                            " privileged intents disabled which most of such cogs require."
-                        ).format(intent_names=humanize_list(tuple(map(inline, intents))))
+                            " privileged intents disabled and most such cogs require at least"
+                            " Guild Members or Message Content intent to function."
+                        ).format(
+                            intent_names=humanize_list(
+                                tuple(map(inline, missing_required_intents))
+                            )
+                        )
                     )
 
                 # optional intents
@@ -981,15 +986,16 @@ class Downloader(commands.Cog):
             )
             return
 
-        required_privileged_intents = cog.required_privileged_intents
-        if required_privileged_intents is None:
-            required_privileged_intents = {
-                intent_name: _(
-                    "The cog does not specify the privileged intents it requires."
-                    " The intent is listed as required because most such cogs require this intent."
-                )
-                for intent_name in DEFAULT_REQUIRED_PRIVILEGED_INTENTS
-            }
+        if cog.required_privileged_intents is None:
+            required_privileged_intents = _(
+                "This cog does not specify the privileged intents it requires. It's likely that"
+                " it requires at least Guild Members or Message Content intent to function."
+            )
+        else:
+            required_privileged_intents = "\n".join(
+                f"- {PRIVILEGED_INTENTS[intent_name]} - {reason}"
+                for intent_name, reason in cog.required_privileged_intents
+            ) or _("None")
         msg = _(
             "Information on {cog_name}:\n"
             "{description}\n\n"
@@ -1015,11 +1021,7 @@ class Downloader(commands.Cog):
                 for intent_name, reason in cog.optional_privileged_intents
             )
             or _("None"),
-            required_privileged_intents="\n".join(
-                f"- {PRIVILEGED_INTENTS[intent_name]} - {reason}"
-                for intent_name, reason in required_privileged_intents
-            )
-            or _("None"),
+            required_privileged_intents=required_privileged_intents,
         )
         for page in pagify(msg):
             await ctx.send(box(page))
@@ -1061,10 +1063,9 @@ class Downloader(commands.Cog):
         parts.append(_format_intents(required_privileged_intents))
 
         parts.append(
-            _("## Cogs that likely require {intents} intents to function (reason unknown)").format(
-                intents=humanize_list(
-                    tuple(map(PRIVILEGED_INTENTS.__getitem__, DEFAULT_REQUIRED_PRIVILEGED_INTENTS))
-                )
+            _(
+                "## Cogs that likely require Guild Members or Message Content intent"
+                " to function (reason unknown)"
             )
         )
         parts.append(humanize_list(required_privileged_intents_unknown_reason) or _("None"))
