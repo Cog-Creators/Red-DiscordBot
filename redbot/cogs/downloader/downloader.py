@@ -1,6 +1,5 @@
 import asyncio
 import contextlib
-import itertools
 import re
 from typing import Tuple, Iterable, Collection, Dict, Optional, Set, List
 
