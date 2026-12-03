@@ -1191,8 +1191,8 @@ class Downloader(commands.Cog):
                 current_eud_statement = current_cog_versions_map[cog.name].end_user_data_statement
                 if current_eud_statement != cog.end_user_data_statement:
                     cogs_with_changed_eud_statement.add(cog.name)
-                # TODO: decide, if we want to let the user know when the required (or optional)
-                # privileged intents changed, even if the bot has them enabled
+                # TODO: decide, if we want to let the user know
+                # when the optional privileged intents changed
             message += _("\nUpdated: ") + humanize_list(
                 [inline(cog.name) for cog in update_result.updated_cogs]
             )
