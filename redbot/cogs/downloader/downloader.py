@@ -1018,7 +1018,7 @@ class Downloader(commands.Cog):
             requirements=", ".join(cog.requirements) or _("None"),
             optional_privileged_intents="\n".join(
                 f"- {PRIVILEGED_INTENTS[intent_name]} - {reason}"
-                for intent_name, reason in cog.optional_privileged_intents
+                for intent_name, reason in cog.optional_privileged_intents.items()
             )
             or _("None"),
             required_privileged_intents=required_privileged_intents,
