@@ -134,6 +134,11 @@ def generate_server_config(config_data: Dict[str, Any]) -> Dict[str, Any]:
         }
         plugins.append(yt_plugin)
 
+    yt_plugin_config = data["plugins"]["youtube"]
+    remote_cipher_config = yt_plugin_config.pop("remoteCipher", {})
+    if remote_cipher_config.get("url") is not None:
+        yt_plugin_config["remoteCipher"] = remote_cipher_config
+
     return data
 
 
