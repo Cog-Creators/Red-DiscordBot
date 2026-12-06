@@ -994,7 +994,7 @@ class Downloader(commands.Cog):
         else:
             required_privileged_intents = "\n".join(
                 f"- {PRIVILEGED_INTENTS[intent_name]} - {reason}"
-                for intent_name, reason in cog.required_privileged_intents
+                for intent_name, reason in cog.required_privileged_intents.items()
             ) or _("None")
         msg = _(
             "Information on {cog_name}:\n"
