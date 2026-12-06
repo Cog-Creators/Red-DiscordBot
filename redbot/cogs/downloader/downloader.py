@@ -536,7 +536,7 @@ class Downloader(commands.Cog):
                         )
                         + humanize_list(tuple(map(inline, cogs_with_missing_intents)))
                         + _(
-                            "They may not work correctly as your instance has {intent_names}"
+                            "\nThey may not work correctly as your instance has {intent_names}"
                             " privileged intents disabled and most such cogs require at least"
                             " Guild Members or Message Content intent to function."
                         ).format(
@@ -570,7 +570,7 @@ class Downloader(commands.Cog):
                         )
                         + humanize_list(tuple(map(inline, cogs_with_missing_intents)))
                         + _(
-                            "Some of the functionality of those cogs may be unavailable"
+                            "\nSome of the functionality of those cogs may be unavailable"
                             " without them. You can use {command} to find what the specified cog"
                             " can use those privileged intents for."
                         ).format(command=inline(f"{ctx.clean_prefix}cog info <repo> <cog>"))
