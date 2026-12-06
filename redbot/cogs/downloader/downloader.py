@@ -1158,7 +1158,7 @@ class Downloader(commands.Cog):
                         [
                             _("{intent_name} (reason: {reason})").format(
                                 intent_name=PRIVILEGED_INTENTS[intent_name],
-                                reason=cog.min_bot_version,
+                                reason=reason,
                             )
                             for intent_name, reason in _downloader.get_missing_intents(
                                 cog.required_privileged_intents
@@ -1166,7 +1166,7 @@ class Downloader(commands.Cog):
                         ]
                     )
                     + ")"
-                    for cog in update_check_result.incompatible_bot_version
+                    for cog in update_check_result.missing_required_privileged_intents
                 ]
             )
 
