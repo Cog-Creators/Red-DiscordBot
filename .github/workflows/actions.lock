@@ -24,17 +24,13 @@ workflows:
     '.github/workflows/prepare_release.yml':
         - 'actions/checkout@v7'
         - 'actions/create-github-app-token@v3'
-        - 'actions/github-script@v9'
         - 'actions/setup-python@v7'
-        - 'peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54'
     '.github/workflows/publish_release.yml':
         - 'actions/checkout@v7'
         - 'actions/create-github-app-token@v3'
         - 'actions/download-artifact@v8'
-        - 'actions/github-script@v9'
         - 'actions/setup-python@v7'
         - 'actions/upload-artifact@v7'
-        - 'peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54'
         - 'pypa/gh-action-pypi-publish@release/v1'
     '.github/workflows/run_pip_compile.yaml':
         - 'actions/checkout@v7'
@@ -108,11 +104,6 @@ dependencies:
         uses:
             - 'actions/checkout@v6'
             - 'actions/setup-python@v6'
-    'peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54':
-        ref: 'v4.2.4'
-        commit: 'sha1-38e0b6e68b4c852a5500a94740f0e535e0d7ba54'
-        owner_id: 18365890
-        repo_id: 197176365
     'pypa/gh-action-pypi-publish@release/v1':
         ref: 'release/v1'
         commit: 'sha1-7245906fb61fa33a13554f9d5fb856fe61758086'
