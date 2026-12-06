@@ -49,11 +49,11 @@ DEFAULT_LAVALINK_YAML = {
     "yaml__plugins__youtube__allowDirectPlaylistIds": True,
     "yaml__plugins__youtube__clients": [
         "MUSIC",
-        "WEBEMBEDDED",
-        "ANDROID_VR",
-        "ANDROID_MUSIC",
-        "TVHTML5EMBEDDED",
         "TV",
+        "ANDROID_VR",
+        "WEBEMBEDDED",
+        "ANDROID_MUSIC",
+        "TVHTML5_SIMPLY",
         "IOS",
         "WEB",
         "MWEB",
@@ -78,14 +78,14 @@ DEFAULT_LAVALINK_YAML = {
     "yaml__plugins__youtube__clientOptions__MWEB__playlistLoading": True,
     "yaml__plugins__youtube__clientOptions__MWEB__searching": True,
     "yaml__plugins__youtube__clientOptions__MWEB__videoLoading": True,
-    "yaml__plugins__youtube__clientOptions__TV__playback": False,
+    "yaml__plugins__youtube__clientOptions__TV__playback": True,
     "yaml__plugins__youtube__clientOptions__TV__playlistLoading": False,
     "yaml__plugins__youtube__clientOptions__TV__searching": False,
     "yaml__plugins__youtube__clientOptions__TV__videoLoading": False,
-    "yaml__plugins__youtube__clientOptions__TVHTML5EMBEDDED__playback": False,
-    "yaml__plugins__youtube__clientOptions__TVHTML5EMBEDDED__playlistLoading": False,
-    "yaml__plugins__youtube__clientOptions__TVHTML5EMBEDDED__searching": True,
-    "yaml__plugins__youtube__clientOptions__TVHTML5EMBEDDED__videoLoading": True,
+    "yaml__plugins__youtube__clientOptions__TVHTML5_SIMPLY__playback": True,
+    "yaml__plugins__youtube__clientOptions__TVHTML5_SIMPLY__playlistLoading": False,
+    "yaml__plugins__youtube__clientOptions__TVHTML5_SIMPLY__searching": True,
+    "yaml__plugins__youtube__clientOptions__TVHTML5_SIMPLY__videoLoading": True,
     "yaml__plugins__youtube__clientOptions__WEB__playback": True,
     "yaml__plugins__youtube__clientOptions__WEB__playlistLoading": True,
     "yaml__plugins__youtube__clientOptions__WEB__searching": True,
@@ -94,6 +94,12 @@ DEFAULT_LAVALINK_YAML = {
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__playlistLoading": False,
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__searching": False,
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__videoLoading": True,
+    "yaml__plugins__youtube__oauth__enabled": True,
+    # remove once we move past version 1.18.2
+    "yaml__plugins__youtube__oauth__skipInitialization": True,
+    # versions newer than 1.18.2 split this out:
+    "yaml__plugins__youtube__oauth__tv__skipInitialization": True,
+    "yaml__plugins__youtube__oauth__vr__skipInitialization": True,
 }
 
 
