@@ -94,7 +94,7 @@ DEFAULT_LAVALINK_YAML = {
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__playlistLoading": False,
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__searching": False,
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__videoLoading": True,
-    "yaml__plugins__youtube__remoteCipher_url": None,
+    "yaml__plugins__youtube__remoteCipher__url": None,
     "yaml__plugins__youtube__remoteCipher__userAgent": "Red Bot (https://github.com/Cog-Creators/Red-DiscordBot)",
 }
 

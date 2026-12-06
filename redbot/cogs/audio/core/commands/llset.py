@@ -472,7 +472,7 @@ class LavalinkSetupCommands(MixinMeta, metaclass=CompositeMetaClass):
         By default, no cipher server is configured.
         """
 
-    @command_llset_config_cipherserver.group(name="remote")
+    @command_llset_config_cipherserver.command(name="remote")
     async def command_llset_config_cipherserver_remote(self, ctx: commands.Context, *, url: str):
         """`Dangerous command` Set a remote cipher server URL to use for signature deciphering."""
         await self.config.yaml.plugins.youtube.remoteCipher.url.set(url)
@@ -485,7 +485,7 @@ class LavalinkSetupCommands(MixinMeta, metaclass=CompositeMetaClass):
             ).format(p=ctx.prefix, cmd=self.command_audioset_restart.qualified_name),
         )
 
-    @command_llset_config_cipherserver.group(name="cipher")
+    @command_llset_config_cipherserver.command(name="clear")
     async def command_llset_config_cipherserver_clear(self, ctx: commands.Context):
         """Reset cipher server configuration back to default (no cipher server)."""
         await self.config.yaml.plugins.youtube.remoteCipher.clear()
