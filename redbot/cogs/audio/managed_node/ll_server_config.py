@@ -11,8 +11,6 @@ __all__ = (
     "change_dict_naming_convention",
 )
 
-YT_PLUGIN_REPOSITORY: Final[str] = "https://maven.lavalink.dev/releases"
-
 DEFAULT_LAVALINK_YAML = {
     # The nesting structure of this dict is very important, it's a 1:1 mirror of application.yaml in JSON
     "yaml__server__address": "localhost",
@@ -128,7 +126,7 @@ def generate_server_config(config_data: Dict[str, Any]) -> Dict[str, Any]:
         sources["youtube"] = False
         yt_plugin = {
             "dependency": f"dev.lavalink.youtube:youtube-plugin:{version_pins.YT_PLUGIN_VERSION}",
-            "repository": YT_PLUGIN_REPOSITORY,
+            "repository": version_pins.YT_PLUGIN_REPOSITORY,
         }
         plugins.append(yt_plugin)
 
