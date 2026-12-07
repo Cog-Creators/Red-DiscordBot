@@ -54,6 +54,7 @@ Windows 10                         x86-64                    2027-10-12 (`End of
 Windows 11                         x86-64                    `Retirement Date <https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro>`__
 macOS 15 (Sequoia)                 x86-64, aarch64           ~2027-09
 macOS 26 (Tahoe)                   x86-64, aarch64           ~2028-09
+macOS 27 (Golden Gate)             x86-64, aarch64           ~2029-09
 Alma Linux 8                       x86-64, aarch64           2029-05-31 (`security support <https://wiki.almalinux.org/release-notes/>`__)
 Alma Linux 9                       x86-64, aarch64           2032-05-31 (`security support <https://wiki.almalinux.org/release-notes/>`__)
 Amazon Linux 2023                  x86-64, aarch64           2029-06-30 (`End of Support <https://docs.aws.amazon.com/linux/al2023/release-notes/support-information.html#support-info-by-support-statement-eol>`__)
