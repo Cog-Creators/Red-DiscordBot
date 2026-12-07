@@ -480,7 +480,7 @@ class LavalinkSetupCommands(MixinMeta, metaclass=CompositeMetaClass):
             ctx,
             title=_("Setting Changed"),
             description=_(
-                "Managed node will now use the provide remote cipher server.\n\n"
+                "Managed node will now use the provided remote cipher server.\n\n"
                 "Run `{p}{cmd}` for it to take effect."
             ).format(p=ctx.prefix, cmd=self.command_audioset_restart.qualified_name),
         )
