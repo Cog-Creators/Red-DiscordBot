@@ -465,6 +465,39 @@ class LavalinkSetupCommands(MixinMeta, metaclass=CompositeMetaClass):
             ),
         )
 
+    @command_llset_config.group(name="cipherserver", aliases=["cipher"])
+    async def command_llset_config_cipherserver(self, ctx: commands.Context):
+        """`Dangerous commands` Configure cipher server to use for deciphering YT's signatures.
+
+        By default, no cipher server is configured.
+        """
+
+    @command_llset_config_cipherserver.command(name="remote")
+    async def command_llset_config_cipherserver_remote(self, ctx: commands.Context, *, url: str):
+        """`Dangerous command` Set a remote cipher server URL to use for signature deciphering."""
+        await self.config.yaml.plugins.youtube.remoteCipher.url.set(url)
+        await self.send_embed_msg(
+            ctx,
+            title=_("Setting Changed"),
+            description=_(
+                "Managed node will now use the provided remote cipher server.\n\n"
+                "Run `{p}{cmd}` for it to take effect."
+            ).format(p=ctx.prefix, cmd=self.command_audioset_restart.qualified_name),
+        )
+
+    @command_llset_config_cipherserver.command(name="clear")
+    async def command_llset_config_cipherserver_clear(self, ctx: commands.Context):
+        """Reset cipher server configuration back to default (no cipher server)."""
+        await self.config.yaml.plugins.youtube.remoteCipher.clear()
+        await self.send_embed_msg(
+            ctx,
+            title=_("Setting Changed"),
+            description=_(
+                "Managed node will no longer use a cipher server.\n\n"
+                "Run `{p}{cmd}` for it to take effect."
+            ).format(p=ctx.prefix, cmd=self.command_audioset_restart.qualified_name),
+        )
+
     @command_llset_config.group(name="source")
     async def command_llset_config_source(self, ctx: commands.Context):
         """`Dangerous command` Toggle audio sources on/off.
