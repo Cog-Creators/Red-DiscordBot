@@ -12,7 +12,8 @@ __all__ = (
 
 
 JAR_VERSION: Final[LavalinkVersion] = LavalinkVersion(3, 7, 13, red=5)
-YT_PLUGIN_VERSION: Final[str] = "1.18.1"
+YT_PLUGIN_REPOSITORY: Final[str] = "https://maven.lavalink.dev/snapshots"
+YT_PLUGIN_VERSION: Final[str] = "7e11ffa8e378047f92cf6f61306be769d3bddb80"
 # keep this sorted from oldest to latest
 SUPPORTED_JAVA_VERSIONS: Final[Tuple[int, ...]] = (17, 21, 25)
 LATEST_SUPPORTED_JAVA_VERSION: Final = SUPPORTED_JAVA_VERSIONS[-1]
