@@ -92,6 +92,8 @@ DEFAULT_LAVALINK_YAML = {
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__playlistLoading": False,
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__searching": False,
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__videoLoading": True,
+    "yaml__plugins__youtube__remoteCipher__url": None,
+    "yaml__plugins__youtube__remoteCipher__userAgent": "Red Bot (https://github.com/Cog-Creators/Red-DiscordBot)",
 }
 
 
@@ -129,6 +131,11 @@ def generate_server_config(config_data: Dict[str, Any]) -> Dict[str, Any]:
             "repository": version_pins.YT_PLUGIN_REPOSITORY,
         }
         plugins.append(yt_plugin)
+
+    yt_plugin_config = data["plugins"]["youtube"]
+    remote_cipher_config = yt_plugin_config.pop("remoteCipher", {})
+    if remote_cipher_config.get("url") is not None:
+        yt_plugin_config["remoteCipher"] = remote_cipher_config
 
     return data
 
