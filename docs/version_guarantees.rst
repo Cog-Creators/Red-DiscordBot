@@ -50,8 +50,8 @@ their end-of-life date.
 ================================   =======================   ============================================================
 Operating system version           Supported architectures   Ideally supported until
 ================================   =======================   ============================================================
-Windows 10                         x86-64                    2027-10-13 (`End of Consumer Extended Security Updates (ESU) program <https://www.microsoft.com/en-us/windows/extended-security-updates>`__)
-Windows 11                         x86-64                    `Retirement Date <https://docs.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro-version-21h2>`__
+Windows 10                         x86-64                    2027-10-12 (`End of Consumer Extended Security Updates (ESU) program <https://www.microsoft.com/en-us/windows/extended-security-updates>`__)
+Windows 11                         x86-64                    `Retirement Date <https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro>`__
 macOS 15 (Sequoia)                 x86-64, aarch64           ~2027-09
 macOS 26 (Tahoe)                   x86-64, aarch64           ~2028-09
 Alma Linux 8                       x86-64, aarch64           2029-05-31 (`security support <https://wiki.almalinux.org/release-notes/>`__)
@@ -64,8 +64,8 @@ Fedora Linux 44                    x86-64, aarch64           2027-06-02 (`End of
 openSUSE Leap 15.6                 x86-64, aarch64           2026-04-30 (`End of Life <https://en.opensuse.org/openSUSE:Roadmap#Leap_15.6>`__)
 openSUSE Tumbleweed                x86-64, aarch64           Rolling release (only fully updated systems are supported)
 Oracle Linux 8                     x86-64, aarch64           2029-07-31 (`End of Premier Support <https://www.oracle.com/us/support/library/elsp-lifetime-069338.pdf>`__)
-Oracle Linux 9                     x86-64, aarch64           2032-06-31 (`End of Premier Support <https://www.oracle.com/us/support/library/elsp-lifetime-069338.pdf>`__)
-Raspberry Pi OS (Legacy) 12        aarch64, armv7l           2028-06-30 (`EOL LTS <https://wiki.debian.org/DebianReleases#Production_Releases>`__)
+Oracle Linux 9                     x86-64, aarch64           2032-06-30 (`End of Premier Support <https://www.oracle.com/us/support/library/elsp-lifetime-069338.pdf>`__)
+Raspberry Pi OS (Legacy) 12        aarch64, armv7l           2028-06-30 (`Follows Debian 12's "EOL LTS" <https://wiki.debian.org/DebianReleases#Production_Releases>`__)
 RHEL 8 (latest)                    x86-64, aarch64           2029-05-31 (`End of Maintenance Support <https://access.redhat.com/support/policy/updates/errata#Life_Cycle_Dates>`__)
 RHEL 9 (latest)                    x86-64, aarch64           2032-05-31 (`End of Maintenance Support <https://access.redhat.com/support/policy/updates/errata#Life_Cycle_Dates>`__)
 Rocky Linux 8                      x86-64, aarch64           2029-05-31 (`End of Life <https://docs.rockylinux.org/latest/releases/>`__)
