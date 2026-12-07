@@ -51,7 +51,7 @@ their end-of-life date.
 Operating system version           Supported architectures   Ideally supported until
 ================================   =======================   ============================================================
 Windows 10                         x86-64                    2027-10-12 (`End of Consumer Extended Security Updates (ESU) program <https://www.microsoft.com/en-us/windows/extended-security-updates>`__)
-Windows 11                         x86-64                    `Retirement Date <https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro>`__
+Windows 11                         x86-64                    `End Date <https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro>`__
 macOS 15 (Sequoia)                 x86-64, aarch64           ~2027-09
 macOS 26 (Tahoe)                   x86-64, aarch64           ~2028-09
 macOS 27 (Golden Gate)             x86-64, aarch64           ~2029-09
