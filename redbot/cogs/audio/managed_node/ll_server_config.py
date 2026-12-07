@@ -131,6 +131,8 @@ def generate_server_config(config_data: Dict[str, Any]) -> Dict[str, Any]:
             "repository": YT_PLUGIN_REPOSITORY,
         }
         plugins.append(yt_plugin)
+    else:
+        data["plugins"]["youtube"]["enabled"] = False
 
     return data
 
