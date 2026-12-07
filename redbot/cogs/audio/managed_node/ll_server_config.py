@@ -95,9 +95,6 @@ DEFAULT_LAVALINK_YAML = {
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__searching": False,
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__videoLoading": True,
     "yaml__plugins__youtube__oauth__enabled": True,
-    # remove once we move past version 1.18.2
-    "yaml__plugins__youtube__oauth__skipInitialization": True,
-    # versions newer than 1.18.2 split this out:
     "yaml__plugins__youtube__oauth__tv__skipInitialization": True,
     "yaml__plugins__youtube__oauth__vr__skipInitialization": True,
 }
