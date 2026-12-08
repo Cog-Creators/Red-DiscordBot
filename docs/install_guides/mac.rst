@@ -1,11 +1,6 @@
 .. _install-mac:
 .. os-image-location::
 
-    [macos-14]
-    os = 'darwin'
-    download_type = 'tart-image'
-    image = 'ghcr.io/cirruslabs/macos-sonoma-vanilla:latest'
-
     [macos-15]
     os = 'darwin'
     download_type = 'tart-image'
@@ -15,6 +10,11 @@
     os = 'darwin'
     download_type = 'tart-image'
     image = 'ghcr.io/cirruslabs/macos-tahoe-vanilla:latest'
+
+    [macos-27]
+    os = 'darwin'
+    download_type = 'tart-image'
+    image = 'ghcr.io/cirruslabs/macos-golden-gate-vanilla:latest'
 
 =======================
 Installing Red on macOS
