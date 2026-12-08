@@ -15,6 +15,11 @@ Read before updating
 
 .. RED-CHANGELOG-READ-BEFORE-UPDATE-BEGIN
 
+#. This release fixes 3 security issues that have been reported to us.
+   We consider one of these issues to be pretty serious and urge users to unload the Audio cog
+   (with ``[p]unload audio`` command) immediately and only load it again once they performed the update.
+
+   See the `Security changelog below <important-3525-1>` for more information on all of these security issues.
 #. Information for Audio users that are using an unmanaged (external) Lavalink instance (if you don't know what that is, you should skip this point):
 
     -   Red 3.5.25 uses a new Lavalink jar that you will need to manually update from `our GitHub <https://github.com/Cog-Creators/Lavalink-Jars/releases/tag/3.7.13%2Bred.6>`__.
@@ -42,6 +47,15 @@ Read before updating
 
 End-user changelog
 ------------------
+
+.. _important-3525-1:
+
+Security
+********
+
+- **Core - Bot Commands** - Fixed insufficient checking of user's privileges in the ``[p]set serverprefix`` command that made it possible to modify the command prefix of a different server where the user's privileges should not allow them to do so. `Full security advisory can be found on our GitHub <https://github.com/Cog-Creators/Red-DiscordBot/security/advisories/GHSA-6rh9-vc43-xpm4>`__.
+- **Cogs - Audio** - Fixed path traversal issues in cog's ``[p]play``, ``[p]local folder``, and ``[p]local search`` commands that can also lead to Denial of Service (DoS). Some of these issues are exploitable only when a localtracks folder exists/is configured. `Full security advisory can be found on our GitHub <https://github.com/Cog-Creators/Red-DiscordBot/security/advisories/GHSA-4c56-8939-6w48>`__.
+- **Cogs - Mutes** - Fixed a bug in the implementation of the ``[p]timeout`` command that, in certain cases, allowed a Discord user with a high privilege level within the server to timeout a member that is higher than or equal to them in the role hierarchy. `Full security advisory can be found on our GitHub <https://github.com/Cog-Creators/Red-DiscordBot/security/advisories/GHSA-m7x2-q932-3ww8>`__.
 
 Additions
 *********
