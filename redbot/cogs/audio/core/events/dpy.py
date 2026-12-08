@@ -129,6 +129,12 @@ DANGEROUS_COMMANDS = {
         "This command changes the connection port used to connect to this managed node, "
         "only change this if the default port '2333' is causing conflicts with existing applications."
     ),
+    "command_llset_config_cipherserver_remote": _(
+        "This command configures a remote cipher server that will handle deciphering of YouTube "
+        "video signatures. The remote cipher server will receive various metadata about the "
+        "YouTube stream which may include information about your request such as the video URL "
+        "or your IP."
+    ),
     "command_llset_config_source_http": _(
         "This command toggles the support of direct url streams like Icecast or Shoutcast streams. "
         "An example is <http://ice1.somafm.com/gsclassic-128-mp3>; "
