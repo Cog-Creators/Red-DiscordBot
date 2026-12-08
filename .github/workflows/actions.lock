@@ -88,7 +88,7 @@ dependencies:
         repo_id: 259445878
     'jackenmen/label-doconly-changes@v1':
         ref: 'v1'
-        commit: 'sha1-cc078a092d578b431dfd098fa6d68d302b0b8464'
+        commit: 'sha1-524bbc1e7ff35dd40b038336816bfe2f9a82521b'
         owner_id: 6032823
         repo_id: 522268862
         uses:
