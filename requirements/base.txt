@@ -74,7 +74,7 @@ red-commons==1.0.0
     # via
     #   -r base.in
     #   red-lavalink
-red-lavalink==0.11.1
+red-lavalink==0.11.2
     # via -r base.in
 redbot-update==1.2.0
     # via -r base.in

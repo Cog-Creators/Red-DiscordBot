@@ -1,6 +1,9 @@
+import asyncio
 import re
+import uuid
 from io import BytesIO
 from pathlib import Path
+from typing import Dict, Literal, Optional
 
 import discord
 import lavalink
@@ -10,7 +13,7 @@ from red_commons.logging import getLogger
 from redbot.core import commands
 from redbot.core.data_manager import cog_data_path
 from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import box, humanize_list, inline
+from redbot.core.utils.chat_formatting import bold, box, humanize_list, inline
 
 from ..abc import MixinMeta
 from ..cog_utils import CompositeMetaClass
@@ -19,11 +22,13 @@ from ...utils import (
     MAX_JAVA_RAM,
     DEFAULT_LAVALINK_YAML,
     DEFAULT_LAVALINK_SETTINGS,
+    YT_OAUTH_CLIENT_IDS,
     change_dict_naming_convention,
     has_managed_server,
     has_unmanaged_server,
     sizeof_fmt,
     get_max_allocation_size,
+    update_yt_oauth_refresh_token,
 )
 
 log = getLogger("red.cogs.Audio.cog.Commands.lavalink_setup")
@@ -53,6 +58,168 @@ class LavalinkSetupCommands(MixinMeta, metaclass=CompositeMetaClass):
         i.e. been told by someone in the Red-Discord Bot support server to do so.
         All the commands in here have the potential to break the Audio cog.
         """
+
+    @command_llset.group(name="ytauth")
+    async def command_llset_ytauth(self, ctx: commands.Context):
+        """
+        Configure the YouTube source to use your YouTube account when playing tracks.
+
+        This can be helpful when some or all of your requests are getting flagged by YouTube,
+        causing an error message asking you to sign in to confirm you're not a bot
+        or to confirm your age.
+
+        Please note that **this is NOT a perfect solution and, in worst case, could get your account terminated! For this reason, it is advised that you use burner accounts and NOT your primary! USE WITH CAUTION!**
+        """
+
+    @command_llset_ytauth.command(name="setup")
+    async def command_llset_ytauth_setup(
+        self, ctx: commands.Context, *client_names: Literal["TV", "ANDROID_VR"]
+    ):
+        """Setup the YouTube source to allow authorizing with your YT account."""
+        if not client_names:
+            client_names = tuple(YT_OAUTH_CLIENT_IDS)
+        client_count = len(client_names)
+        if client_count > 1:
+            await ctx.send(
+                _(
+                    "Starting the configuration process for multiple clients."
+                    " You'll be asked to authorize {count} times."
+                ).format(count=client_count)
+            )
+
+        yt_oauth_refresh_tokens = await self.config.yt_oauth_refresh_tokens()
+
+        async def _poll_for_token(
+            refresh_token_payload: Dict[str, str], interval: float
+        ) -> Optional[str]:
+            while True:
+                async with self.session.post(
+                    "https://www.youtube.com/o/oauth2/token", json=refresh_token_payload
+                ) as resp:
+                    if resp.status != 200:
+                        await ctx.send(
+                            ctx.author.mention
+                            + _(" Unknown error occurred while trying to check for authorization:")
+                            + box(f"{resp.status} {resp.reason}")
+                        )
+                        return None
+                    data = await resp.json()
+
+                error = data.get("error")
+                if error in ("authorization_pending", "slow_down"):
+                    await asyncio.sleep(interval)
+                    continue
+                if error == "expired_token":
+                    await ctx.send(
+                        ctx.author.mention
+                        + _(
+                            " The device token has expired."
+                            " You will need to start the authorization process again."
+                        )
+                    )
+                    return None
+                if error == "access_denied":
+                    await ctx.send(
+                        ctx.author.mention
+                        + _(
+                            " Account linking was denied."
+                            " You will need to start the authorization process again."
+                        )
+                    )
+                    return None
+                if error is not None:
+                    await ctx.send(
+                        ctx.author.mention
+                        + _(" Unknown error occurred while trying to check for authorization:")
+                        + box(error)
+                    )
+                    return None
+                return data["refresh_token"]
+
+        warning = bold(_("WARNING: DO NOT CONNECT USING YOUR MAIN ACCOUNT, USE A BURNER!"))
+        for client_name in client_names:
+            client_details = YT_OAUTH_CLIENT_IDS[client_name]
+            device_code_payload = client_details.copy()
+            del device_code_payload["client_secret"]
+            device_code_payload["device_id"] = str(uuid.uuid4())
+
+            async with ctx.typing(), self.session.post(
+                "https://www.youtube.com/o/oauth2/device/code", json=device_code_payload
+            ) as resp:
+                if resp.status != 200:
+                    await ctx.send(
+                        _("Failed to retrieve device code for the {client_name} client.").format(
+                            client_name=client_name
+                        )
+                    )
+                    return
+                data = await resp.json()
+                verification_url = data["verification_url"]
+                user_code = data["user_code"]
+                device_code = data["device_code"]
+                interval = data["interval"] or 5
+
+            await ctx.send(
+                warning
+                + _(
+                    "\nTo allow the YouTube source to use your account for playback,"
+                    " go to {url} and enter the following code:\n"
+                ).format(url=f"<{verification_url}>")
+                + box(user_code)
+                + _(
+                    "Once you finish the authorization, I should send a message"
+                    " within a couple of seconds. You need to finish authorization"
+                    " within 5 minutes.\n"
+                )
+                + warning
+            )
+
+            refresh_token_payload = {
+                "client_id": client_details["client_id"],
+                "client_secret": client_details["client_secret"],
+                "code": device_code,
+                "grant_type": "http://oauth.net/grant_type/device/1.0",
+            }
+
+            try:
+                refresh_token = await asyncio.wait_for(
+                    _poll_for_token(refresh_token_payload, interval),
+                    timeout=5 * 60,
+                )
+            except asyncio.TimeoutError:
+                await ctx.send(ctx.author.mention + _("The authorization process timed out."))
+                return
+            if refresh_token is None:
+                # error message already sent by _poll_for_token
+                return
+
+            yt_oauth_refresh_tokens[client_name] = refresh_token
+            await self.config.yt_oauth_refresh_tokens.set(yt_oauth_refresh_tokens)
+            await update_yt_oauth_refresh_token(client_name, refresh_token)
+            await ctx.send(
+                ctx.author.mention
+                + _("The {client_name} client has been authorized.").format(
+                    client_name=client_name
+                )
+            )
+
+    @command_llset_ytauth.command(name="reset")
+    async def command_llset_ytauth_reset(
+        self, ctx: commands.Context, *client_names: Literal["TV", "ANDROID_VR"]
+    ):
+        """Reset the account authorizations in the YouTube source."""
+        if not client_names:
+            client_names = tuple(YT_OAUTH_CLIENT_IDS)
+        yt_oauth_refresh_tokens = await self.config.yt_oauth_refresh_tokens()
+        yt_oauth_refresh_tokens = {
+            client_name: refresh_token
+            for client_name, refresh_token in yt_oauth_refresh_tokens.items()
+            if client_name in client_names
+        }
+        if yt_oauth_refresh_tokens:
+            await self.config.yt_oauth_refresh_tokens.set(yt_oauth_refresh_tokens)
+        else:
+            await self.config.yt_oauth_refresh_tokens.clear()
 
     @command_llset.command(name="java", cls=LavalinkSetupJavaCommand)
     @has_managed_server()
@@ -463,6 +630,39 @@ class LavalinkSetupCommands(MixinMeta, metaclass=CompositeMetaClass):
                 p=ctx.prefix,
                 cmd=self.command_audioset_restart.qualified_name,
             ),
+        )
+
+    @command_llset_config.group(name="cipherserver", aliases=["cipher"])
+    async def command_llset_config_cipherserver(self, ctx: commands.Context):
+        """`Dangerous commands` Configure cipher server to use for deciphering YT's signatures.
+
+        By default, no cipher server is configured.
+        """
+
+    @command_llset_config_cipherserver.command(name="remote")
+    async def command_llset_config_cipherserver_remote(self, ctx: commands.Context, *, url: str):
+        """`Dangerous command` Set a remote cipher server URL to use for signature deciphering."""
+        await self.config.yaml.plugins.youtube.remoteCipher.url.set(url)
+        await self.send_embed_msg(
+            ctx,
+            title=_("Setting Changed"),
+            description=_(
+                "Managed node will now use the provided remote cipher server.\n\n"
+                "Run `{p}{cmd}` for it to take effect."
+            ).format(p=ctx.prefix, cmd=self.command_audioset_restart.qualified_name),
+        )
+
+    @command_llset_config_cipherserver.command(name="clear")
+    async def command_llset_config_cipherserver_clear(self, ctx: commands.Context):
+        """Reset cipher server configuration back to default (no cipher server)."""
+        await self.config.yaml.plugins.youtube.remoteCipher.clear()
+        await self.send_embed_msg(
+            ctx,
+            title=_("Setting Changed"),
+            description=_(
+                "Managed node will no longer use a cipher server.\n\n"
+                "Run `{p}{cmd}` for it to take effect."
+            ).format(p=ctx.prefix, cmd=self.command_audioset_restart.qualified_name),
         )
 
     @command_llset_config.group(name="source")
