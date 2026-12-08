@@ -95,6 +95,12 @@ Changes
 - **Cogs - Mod** - The ``[p]tempban`` command can now downgrade a permanent ban to a temporary ban after confirmation (:issue:`5915`, :issue:`5978`)
 - **Cogs - Mutes** - The mute and unmute DMs can now be configured separately through ``[p]muteset sendmutedm`` and ``[p]muteset sendunumutedm`` commands (:issue:`6262`, :issue:`6731`)
 
+Deprecations
+************
+
+- **Core - OS Support** - Red will no longer support running on armv7l architecture starting with Red 3.6.0 (:issue:`6845`)
+- **Core - OS Support** - Red will no longer support running on Intel-based Macs (macOS x86_64) starting with Red 3.6.0 (:issue:`6845`)
+
 Removals
 ********
 
