@@ -105,7 +105,6 @@ Removals
 Fixes
 *****
 
-
 - **Core** - Fixed the help message for hybrid command's slash command being sent in a separate message rather than as a response to the command (:issue:`5916`, :issue:`6724`)
 - **Core** - Fixed the deprecation warning about ``shutdown_timeout`` being logged (:issue:`6743`)
 - **Cogs - Audio** - Fixed the ``[p]play`` command not working with Spotify links that use regional codes (:issue:`6446`, :issue:`6700`)
