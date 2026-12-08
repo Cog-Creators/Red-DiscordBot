@@ -105,6 +105,7 @@ Removals
 Fixes
 *****
 
+
 - **Core** - Fixed the help message for hybrid command's slash command being sent in a separate message rather than as a response to the command (:issue:`5916`, :issue:`6724`)
 - **Core** - Fixed the deprecation warning about ``shutdown_timeout`` being logged (:issue:`6743`)
 - **Cogs - Audio** - Fixed the ``[p]play`` command not working with Spotify links that use regional codes (:issue:`6446`, :issue:`6700`)
@@ -113,6 +114,7 @@ Fixes
 - **Cogs - Downloader** - The Downloader now correctly considers cog's max allowed version of Red that it can be installed on when that cog doesn't also specify a minimum required version (:issue:`6718`, :issue:`6710`)
 - **Cogs - Downloader** - Fixed the ``[p]cog update`` and ``[p]cog updatetoversion`` commands not notifying the user when cog's end user data statement has changed since last update in some cases (:issue:`6720`)
 - **Cogs - Filter** - Fixed handling of word boundaries for words starting/ending with characters outside the English alphabet (:issue:`3682`, :issue:`6725`)
+- **Cogs - Streams** - Fixed the links to Twitch's Developer Console in the cog's instructions on setting the Twitch API token (:issue:`6703`, :issue:`6851`)
 
 .. RED-CHANGELOG-USER-CHANGELOG-END
 
@@ -165,7 +167,6 @@ Fixes
 *****
 
 - Fixed the URL used as the Rocky Linux's End of Life reference in `end-user-guarantees` (:issue:`6825`)
-- Fixed the URL to Twitch's Developer Console in the Streams cog's instructions on setting the Twitch API token (:issue:`6703`)
 
 .. RED-CHANGELOG-END
 
