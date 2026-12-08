@@ -22,14 +22,15 @@ This should generally happen within 24 hours of your bot reaching this threshold
 
 | In its default (highly recommended) configuration, Red requires enabling the *Guild (Server) Members Intent*
   and *Message Content Intent*.
-| *Guild Members Intent* is especially important as a large number of cogs,
-  both 1st-party and 3rd-party are not prepared to work without it, even in cases where they theoretically could.
-  Such cogs may either not work as expected or completely error out.
-| User experience without the *Message Content Intent* is also considerably worse as it prevents use of
-  bot's text-based commands using bot's prefix outside DMs. Instead, users have to use the bot mention as the prefix
-  to use the text-based commands. It's worth noting that Discord does not consider **this specific use case**
-  to be valid during Privileged Intents review and you **should avoid** using it as justification anywhere
-  in your request.
+| The *Guild Members Intent* is especially important as a large number of cogs,
+  both 1st-party and 3rd-party are not prepared to work without it, even in cases where they
+  theoretically could. Such cogs may either not work as expected or completely error out.
+| The *Message Content Intent* greatly improves the experience of using text-based commands.
+  Without this intent, text-based commands can only be used in DMs with the bot or by using
+  the bot mention as the prefix. This intent allows text-based commands to be used with
+  a configurable prefix. It's worth noting that Discord does not consider **this specific use case**
+  to be valid during Privileged Intents review and you **should avoid** using it as justification
+  anywhere in your request.
 | For both of these Privileged Intents, there are a lot of use cases that Discord will consider valid,
   including some in core cogs. The use cases from core cogs can be found in the sample answers
   listed in the `intents-how-to` section.
