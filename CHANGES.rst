@@ -107,6 +107,7 @@ Fixes
 
 - **Core** - Fixed the help message for hybrid command's slash command being sent in a separate message rather than as a response to the command (:issue:`5916`, :issue:`6724`)
 - **Core** - Fixed the deprecation warning about ``shutdown_timeout`` being logged (:issue:`6743`)
+- **Cogs - Audio** - Fixed the YouTube source remaining enabled when it was disabled through the ``[p]llset config sources youtube`` command (:issue:`6841`)
 - **Cogs - Audio** - Fixed the ``[p]play`` command not working with Spotify links that use regional codes (:issue:`6446`, :issue:`6700`)
 - **Cogs - Audio** - Fixed the ``[p]seek`` command not allowing "00:00" as input (:issue:`6789`, :issue:`6790`)
 - **Cogs - Audio** - Fixed cog's Track Error failing to send when the content of the error exceeds Discord's max message length (:issue:`6794`, :issue:`6827`)
