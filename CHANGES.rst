@@ -98,6 +98,9 @@ Changes
 Deprecations
 ************
 
+See also: `incompatible_changes/future`
+
+- **Core - Command-line Interfaces** - The unsupported ``--disable-intent`` flag will stop accepting privileged intents starting with Red 3.6.0 - you can instead use ``redbot --edit`` to configure instance's privileged intents permanently or specify the new ``--disable-privileged-intent`` flag at startup (:issue:`6828`)
 - **Core - OS Support** - Red will no longer support running on armv7l architecture starting with Red 3.6.0 (:issue:`6845`)
 - **Core - OS Support** - Red will no longer support running on Intel-based Macs (macOS x86_64) starting with Red 3.6.0 (:issue:`6845`)
 
@@ -136,6 +139,13 @@ Changes
 - **Core - Config** - Fixed `Group.all()` raising an exception when a `dict` was put in a value that is registered with a non-`dict` default (:issue:`6648`, :issue:`6812`)
 - **Cogs - Downloader** - Downloader has had a large refactor and most of its **private** APIs were either changed or moved - we list this as a courtesy but Downloader's APIs have always been private and will remain so for the time being (:issue:`5940`, :issue:`6706`, :issue:`6713`, :issue:`6721`)
 - |cool| **Cogs - Dev** - ``[p]eval``, ``[p]repl``, and ``[p]debug`` commands will now prefer rendering their results (return values) using ``repr()`` when the result is not an instance of `str` (:issue:`6726`)
+
+Deprecations
+************
+
+See also: `incompatible_changes/future`
+
+- **Cogs - Downloader** - Shared libraries, which have been deprecated in Red 3.2.0, are now marked for removal in Red 3.6.0 (:issue:`6845`)
 
 Fixes
 *****
