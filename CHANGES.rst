@@ -21,9 +21,9 @@ Read before updating
 
     -   We've updated our default application.yml file and you should update your instance's ``application.yml`` accordingly.
 
-        More specifically, we bumped the version of YT source plugin and added base OAuth configuration
-        for the YT source that can be used, if you want to configure OAuth through the new
-        ``[p]llset ytauth`` commands rather than through the configuration in ``application.yml``.
+        More specifically, we bumped the version of YT source plugin and added the ability to configure
+        OAuth for the YT source using the new ``[p]llset ytauth`` commands rather than through the
+        configuration in ``application.yml``.
         `Download Red 3.5.25's default application.yml file <https://github.com/Cog-Creators/Red-DiscordBot/releases/download/3.5.25/Red-DiscordBot-3.5.25-default-lavalink-application.yml>`__
 
     -   If the reason for your use of an unmanaged Lavalink instance was because you needed to use
@@ -46,7 +46,7 @@ End-user changelog
 Additions
 *********
 
-- |cool| Red has been updated to provide better support for managing bot's Privileged Intents (:issue:`6828`, :issue:`6829`, :issue:`6834`)
+- |cool| Red has been updated to provide better support for managing Privileged Intents (:issue:`6828`, :issue:`6829`, :issue:`6834`)
 
     Everything you need to know about the Privileged Intents (including how to apply) is now described in the `intents` document.
 
@@ -57,7 +57,7 @@ Additions
         -   The `intents` document now describes in detail how to request Privileged Intents and provides a privacy policy template, sample answers for the questions in Discord's review, and general guidance
         -   Added a ``[p]cog intents`` command to the Downloader cog which lists privileged intents required by installed cogs along with the reasons they are needed
         -   Downloader's ``[p]cog info`` command now lists that cog's required privileged intents and intents that those cogs can use to increase their functionality ("Optional privileged intents")
-        -   The ``--disable-intent`` flag remains to be unsupported and will stop accepting privileged intents in Red 3.6.0
+        -   The ``--disable-intent`` flag remains unsupported and will stop accepting privileged intents in Red 3.6.0
         -   **Newly created** instances will have their *(Guild) Presences Intent* disabled by default
 
     .. note::
@@ -67,7 +67,7 @@ Additions
         At the time of release, the vast majority of cogs had not yet declared this information
         but you should expect this to improve as time goes on.
 
-- |cool| **Core - Command-line Interfaces** - Added a ``redbot-setup restore`` command that allows to restore Red from a backup created with ``redbot-setup backup`` (:issue:`2947`, :issue:`6709`)
+- |cool| **Core - Command-line Interfaces** - Added a ``redbot-setup restore`` command to restore Red from a backup created with ``redbot-setup backup`` (:issue:`2947`, :issue:`6709`)
 - |cool| **Core - Command-line Interfaces** - Added a ``redbot-update`` command for updating Red - it can present you with "Read before updating" section from changelogs (or the whole changelog), perform a cog update, make a temporary backup of your virtual environment and instances before performing the update, and it can perform steps necessary when upgrading to new major releases (e.g. updating from 3.5.25 to 3.6.0) like migrating Red to a newer Python version or checking cog compatibility with the new major release before performing the update (:issue:`3103`, :issue:`6710`, :issue:`6711`, :issue:`6734`, :issue:`6756`, :issue:`6765`, :issue:`6777`, :issue:`6779`)
 - |cool| **Cogs - Audio** - A remote cipher server can now be configured on cog's **managed** (internal) Lavalink instance with the ``[p]llset config cipherserver`` command, if a user needs it to be able to play tracks from YouTube (:issue:`6840`)
 - |cool| **Cogs - Audio** - The YouTube source on cog's **managed** (internal) Lavalink instance can now be configured to use OAuth for playback, if a user needs it to be able to play tracks from YouTube (:issue:`6842`)
