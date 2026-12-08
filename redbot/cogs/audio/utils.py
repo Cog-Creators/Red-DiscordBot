@@ -70,6 +70,9 @@ DEFAULT_LAVALINK_SETTINGS = {
 
 YT_OAUTH_CLIENT_TV: Final = "TV"
 YT_OAUTH_CLIENT_ANDROID_VR: Final = "ANDROID_VR"
+# fixed OAuth client values used by the apps LL imitates
+# taken from:
+# https://github.com/lavalink-devs/youtube-source/blob/7e11ffa8e378047f92cf6f61306be769d3bddb80/common/src/main/java/dev/lavalink/youtube/http/OauthClient.java#L6
 YT_OAUTH_CLIENT_IDS = {
     YT_OAUTH_CLIENT_TV: {
         "client_id": "861556708454-d6dlm3lh05idd8npek18k6be8ba3oc68.apps.googleusercontent.com",
