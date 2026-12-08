@@ -16,6 +16,31 @@ The system it's restored to can be different from the system that was backed up.
     :local:
     :depth: 2
 
+What is included in a backup
+****************************
+
+A backup made with ``redbot-setup backup`` is a ``.tar.gz`` archive that contains:
+
+- the instance's configuration (its original name, data path and storage backend details),
+- all files stored in the instance's data path, including the data of Red's core and of all cogs
+  (both core and 3rd-party ones). If your instance uses the PostgreSQL storage backend,
+  the data is exported from the database and stored in the backup in JSON format.
+- the list of repos added through Downloader (their URLs, names and branches)
+  and the list of cogs installed from them, including the commits they were installed from.
+
+The following are **not** included in the backup:
+
+- The code of the 3rd-party repos and cogs installed through Downloader, as well as the libraries
+  they depend on. Instead, during restore, the repos are cloned again from their URLs and the cogs
+  are reinstalled from the same commits they were originally installed from. This means that if
+  a repo no longer exists, has become private, or no longer contains the commit a cog was installed from,
+  that cog will not be restored automatically - you will need to find and install it again yourself.
+- Cogs stored in custom cog paths (added with ``[p]addpath``) that are located outside of the instance's
+  data path. If you use such paths, you should back them up separately.
+- Lavalink's jar file and Audio's log files. If you use the managed Lavalink node, it will be downloaded again when Audio cog is loaded.
+- Red itself and the virtual environment it is installed in. You will need to `install Red <install-guides>`
+  before restoring the backup.
+
 Creating backups
 ****************
 
