@@ -189,6 +189,9 @@ class KickBanMixin(MixinMeta):
             ban_type = "hackban"
 
         audit_reason = get_audit_reason(author, reason, shorten=True)
+        async with self.config.guild(guild).current_tempbans() as tempbans:
+            if user.id in tempbans:
+                tempbans.remove(user.id)
 
         if removed_temp:
             log.info(
@@ -225,13 +228,6 @@ class KickBanMixin(MixinMeta):
                     user.id,
                 )
                 return False, _("An unexpected error occurred.")
-
-        current_tempbans = self.config.guild(guild).current_tempbans
-        async with current_tempbans.get_lock():
-            stored_tempbans = await current_tempbans()
-            if user.id in stored_tempbans:
-                stored_tempbans.remove(user.id)
-                await current_tempbans.set(stored_tempbans)
 
         if create_modlog_case:
             await modlog.create_case(
