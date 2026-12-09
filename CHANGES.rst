@@ -122,6 +122,7 @@ Fixes
 - **Cogs - Audio** - Fixed cog's Track Error failing to send when the content of the error exceeds Discord's max message length (:issue:`6794`, :issue:`6827`)
 - **Cogs - Downloader** - The Downloader now correctly considers cog's max allowed version of Red that it can be installed on when that cog doesn't also specify a minimum required version (:issue:`6718`, :issue:`6710`)
 - **Cogs - Downloader** - Fixed the ``[p]cog update`` and ``[p]cog updatetoversion`` commands not notifying the user when cog's end user data statement has changed since last update in some cases (:issue:`6720`)
+- **Cogs - Mod** - Fixed a member's temporary ban not being fully upgraded to a permanent ban when using ``[p]ban``/``[p]massban`` in some cases (:issue:`6833`)
 - **Cogs - Filter** - Fixed handling of word boundaries for words starting/ending with characters outside the English alphabet (:issue:`3682`, :issue:`6725`)
 - **Cogs - Streams** - Fixed the links to Twitch's Developer Console in the cog's instructions on setting the Twitch API token (:issue:`6703`, :issue:`6851`)
 
