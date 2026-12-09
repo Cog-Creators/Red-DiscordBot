@@ -195,7 +195,10 @@ class KickBanMixin(MixinMeta):
                 tempbans.remove(user.id)
             if upgradable:
                 log.info(
-                    "%s (%s) upgraded the tempban for %s to a permaban.", author, author.id, user.id
+                    "%s (%s) upgraded the tempban for %s to a permaban.",
+                    author,
+                    author.id,
+                    user.id,
                 )
                 success_message = _(
                     "User with ID {user_id} was upgraded from a temporary to a permanent ban."
