@@ -183,6 +183,7 @@ Changes
 - Improved the wording of the `about_venv` document (:issue:`6701`)
 - Updated the `bot_application_guide` document with the latest changes to Developer Portal (:issue:`6661`)
 - Updated the screenshots of messages in Discord channels that were using Discord's old client design (:issue:`6661`)
+- The term `"major release" <version-guarantees>` is now consistently used when referring to ``X.Y.0`` releases (:issue:`6857`)
 - Moved the section about V2 data usage from the `framework_config` document to the `incompatible_changes/v2_migration` document (:issue:`6737`)
 - Removed remaining references of Red V2 scattered throughout the documentation (:issue:`6737`)
 
