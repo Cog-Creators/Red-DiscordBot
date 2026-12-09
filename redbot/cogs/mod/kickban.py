@@ -189,6 +189,7 @@ class KickBanMixin(MixinMeta):
             ban_type = "hackban"
 
         audit_reason = get_audit_reason(author, reason, shorten=True)
+        # get the data again to avoid overriding changes made after we got the data
         async with self.config.guild(guild).current_tempbans() as tempbans:
             if user.id in tempbans:
                 tempbans.remove(user.id)
