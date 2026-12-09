@@ -130,6 +130,12 @@ Fixes
 Developer changelog
 -------------------
 
+Additions
+*********
+
+- **Core - Utils Package** - Added `redbot.core.utils.check_required_privileged_intents()` function that can be used to check cog's required privileged intents are enabled using data from the ``info.json`` file (:issue:`6855`)
+- **Cogs - Downloader** - Added new ``info.json`` keys: ``optional_privileged_intents`` and ``required_privileged_intents``; see `Info.json format documentation <info-json-format>` for more information (:issue:`6829`)
+
 Changes
 *******
 
