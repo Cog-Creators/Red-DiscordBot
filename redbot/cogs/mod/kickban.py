@@ -116,7 +116,7 @@ class KickBanMixin(MixinMeta):
         author = ctx.author
         guild = ctx.guild
 
-        removed_temp = False
+        upgradable = False
 
         if reason is None and await self.config.guild(guild).require_reason():
             return False, _("You must provide a reason for the ban.")
@@ -179,7 +179,7 @@ class KickBanMixin(MixinMeta):
                 pass
             else:
                 if user.id in tempbans:
-                    removed_temp = True
+                    upgradable = True
                 else:
                     return (
                         False,
@@ -194,7 +194,7 @@ class KickBanMixin(MixinMeta):
             if user.id in tempbans:
                 tempbans.remove(user.id)
 
-        if removed_temp:
+        if upgradable:
             log.info(
                 "%s (%s) upgraded the tempban for %s to a permaban.", author, author.id, user.id
             )
