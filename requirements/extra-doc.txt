@@ -1,12 +1,13 @@
 alabaster==0.7.13
     # via sphinx
-certifi==2026.2.25
+certifi==2026.11.20
     # via requests
-charset-normalizer==3.4.4
+charset-normalizer==3.5.3
     # via requests
 docutils==0.20.1
     # via
     #   sphinx
+    #   sphinx-markdown-builder
     #   sphinx-prompt
     #   sphinx-rtd-theme
 imagesize==1.5.0
@@ -19,22 +20,23 @@ jinja2==3.1.6
     # via sphinx
 markupsafe==2.1.5
     # via jinja2
-pytz==2026.1.post1
+pytz==2026.6
     # via
     #   -c base.txt
     #   babel
 requests==2.32.4
     # via sphinx
-snowballstemmer==3.0.1
+snowballstemmer==3.2.1
     # via sphinx
 sphinx==7.1.2
     # via
     #   -r extra-doc.in
+    #   sphinx-markdown-builder
     #   sphinx-prompt
     #   sphinx-rtd-theme
     #   sphinxcontrib-jquery
     #   sphinxcontrib-trio
-sphinx-markdown-builder==0.6.10
+sphinx-markdown-builder==0.6.11
     # via -r extra-doc.in
 sphinx-prompt==1.7.0
     # via -r extra-doc.in
@@ -58,7 +60,7 @@ sphinxcontrib-trio==1.2.0
     # via -r extra-doc.in
 tabulate==0.9.0
     # via sphinx-markdown-builder
-tomli==2.4.0
+tomli==2.5.0
     # via -r extra-doc.in
 urllib3==2.2.3
     # via requests
