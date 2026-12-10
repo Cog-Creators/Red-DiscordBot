@@ -245,7 +245,7 @@ class Updater:
                 common.print_with_prefix_column(
                     common.ICON_INFO,
                     "There are no non-major updates available.\n",
-                    "There is a new major version available: ",
+                    "There is a new major release available: ",
                     Text(str(self.metadata.latest_major.version), style="bold"),
                 )
             return

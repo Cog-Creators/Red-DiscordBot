@@ -646,7 +646,7 @@ def deprecated_removed(
 ) -> None:
     warnings.warn(
         f"{deprecation_target} is deprecated since version {deprecation_version}"
-        " and will be removed in the first minor version that gets released"
+        " and will be removed in the first major release that gets released"
         f" after {minimum_days} days since deprecation. {message}",
         DeprecationWarning,
         stacklevel=stacklevel + 1,
