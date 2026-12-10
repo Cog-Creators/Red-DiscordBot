@@ -57,20 +57,48 @@ mute
 
 .. code-block:: none
 
-    [p]mute <users...> [time_and_reason]
+    [p]mute <user> [time_and_reason]
 
 **Description**
 
-Mute users.
+Mute a user.
 
 Examples:
 
-* ``[p]mute @member1 @member2 spam 5 hours``
+* ``[p]mute @member1 spam 5 hours``
 * ``[p]mute @member1 3 days``
 
 **Arguments**
 
-* ``<users...>``: A space separated list of usernames, ID's, or mentions.
+* ``<user>``: A username, ID, or mention.
+* ``[time_and_reason]``: The time and reason. If no time is provided, the mute will use the default set time or indefinite if this hasn't been configured.
+
+.. _mutes-command-massmute:
+
+^^^^^^^^
+massmute
+^^^^^^^^
+
+.. note:: |mod-lock|
+
+**Syntax**
+
+.. code-block:: none
+
+    [p]massmute <users...> [time_and_reason]
+
+**Description**
+
+Mass mute users.
+
+Examples:
+
+* ``[p]massmute @member1 @member2 spam 5 hours``
+* ``[p]massmute @member1 3 days``
+
+**Arguments**
+
+* ``<users...>``: A space separated list of user mentions or IDs.
 * ``[time_and_reason]``: The time and reason. If no time is provided, the mute will use the default set time or indefinite if this hasn't been configured.
 
 .. _mutes-command-mutechannel:
@@ -85,7 +113,7 @@ mutechannel
 
 .. code-block:: none
 
-    [p]mutechannel <users...> [time_and_reason]
+    [p]mutechannel <user> [time_and_reason]
 
 .. tip:: Alias: ``channelmute``
 
@@ -95,12 +123,42 @@ Mute a user in the current text channel (or in the parent of the current thread)
 
 Examples:
 
-* ``[p]mutechannel @member1 @member2 spam 5 hours``
+* ``[p]mutechannel @member1 spam 5 hours``
 * ``[p]mutechannel @member1 3 days``
 
 **Arguments**
 
-* ``<users...>``: A space separated list of usernames, ID's, or mentions.
+* ``<user>``: A username, ID, or mention.
+* ``[time_and_reason]``: The time and reason. If no time is provided, the mute will use the default set time or indefinite if this hasn't been configured.
+
+.. _mutes-command-massmutechannel:
+
+^^^^^^^^^^^^^^^
+massmutechannel
+^^^^^^^^^^^^^^^
+
+.. note:: |mod-lock|
+
+**Syntax**
+
+.. code-block:: none
+
+    [p]massmutechannel <users...> [time_and_reason]
+
+.. tip:: Alias: ``masschannelmute``
+
+**Description**
+
+Mass mute users in the current text channel (or in the parent of the current thread).
+
+Examples:
+
+* ``[p]massmutechannel @member1 @member2 spam 5 hours``
+* ``[p]massmutechannel @member1 3 days``
+
+**Arguments**
+
+* ``<users...>``: A space separated list of user mentions or IDs.
 * ``[time_and_reason]``: The time and reason. If no time is provided, the mute will use the default set time or indefinite if this hasn't been configured.
 
 .. _mutes-command-muteset:
@@ -332,15 +390,38 @@ unmute
 
 .. code-block:: none
 
-    [p]unmute <users...> [reason]
+    [p]unmute <user> [reason]
 
 **Description**
 
-Unmute users.
+Unmute a user.
 
 **Arguments**
 
-* ``<users...>``: A space separated list of usernames, ID's, or mentions.
+* ``<user>``: A username, ID, or mention.
+* ``[reason]``: The reason for the unmute.
+
+.. _mutes-command-massunmute:
+
+^^^^^^^^^^
+massunmute
+^^^^^^^^^^
+
+.. note:: |mod-lock|
+
+**Syntax**
+
+.. code-block:: none
+
+    [p]massunmute <users...> [reason]
+
+**Description**
+
+Mass unmute users.
+
+**Arguments**
+
+* ``<users...>``: A space separated list of user mentions or IDs.
 * ``[reason]``: The reason for the unmute.
 
 .. _mutes-command-unmutechannel:
@@ -355,7 +436,7 @@ unmutechannel
 
 .. code-block:: none
 
-    [p]unmutechannel <users...> [reason]
+    [p]unmutechannel <user> [reason]
 
 .. tip:: Alias: ``channelunmute``
 
@@ -365,7 +446,32 @@ Unmute a user in this channel (or in the parent of this thread).
 
 **Arguments**
 
-* ``<users...>``: A space separated list of usernames, ID's, or mentions.
+* ``<user>``: A username, ID, or mention.
+* ``[reason]``: The reason for the unmute.
+
+.. _mutes-command-massunmutechannel:
+
+^^^^^^^^^^^^^^^^^
+massunmutechannel
+^^^^^^^^^^^^^^^^^
+
+.. note:: |mod-lock|
+
+**Syntax**
+
+.. code-block:: none
+
+    [p]massunmutechannel <users...> [reason]
+
+.. tip:: Alias: ``masschannelunmute``
+
+**Description**
+
+Mass unmute users in this channel (or in the parent of this thread).
+
+**Arguments**
+
+* ``<users...>``: A space separated list of user mentions or IDs.
 * ``[reason]``: The reason for the unmute.
 
 .. _mutes-command-timeout:
@@ -380,20 +486,48 @@ timeout
 
 .. code-block:: none
 
-    [p]timeout <users...> [time_and_reason]
+    [p]timeout <user> [time_and_reason]
 
 **Description**
 
-Timeout users.
+Timeout a user.
 
 Examples:
 
-* ``[p]timeout @member1 @member2 spam 5 hours``
+* ``[p]timeout @member1 spam 5 hours``
 * ``[p]timeout @member1 3 days``
 
 **Arguments**
 
-* ``<users...>``: A space separated list of usernames, ID's, or mentions.
+* ``<user>``: A username, ID, or mention.
+* ``[time_and_reason]``: The time and reason. If no time is provided, the mute will use the default set time or give an error if this hasn't been configured.
+
+.. _mutes-command-masstimeout:
+
+^^^^^^^^^^^
+masstimeout
+^^^^^^^^^^^
+
+.. note:: |mod-lock|
+
+**Syntax**
+
+.. code-block:: none
+
+    [p]masstimeout <users...> [time_and_reason]
+
+**Description**
+
+Mass timeout users.
+
+Examples:
+
+* ``[p]masstimeout @member1 @member2 spam 5 hours``
+* ``[p]masstimeout @member1 3 days``
+
+**Arguments**
+
+* ``<users...>``: A space separated list of user mentions or IDs.
 * ``[time_and_reason]``: The time and reason. If no time is provided, the mute will use the default set time or give an error if this hasn't been configured.
 
 .. _mutes-command-voicemute:
@@ -406,7 +540,7 @@ voicemute
 
 .. code-block:: none
 
-    [p]voicemute <users...> [time_and_reason]
+    [p]voicemute <user> [time_and_reason]
 
 **Description**
 
@@ -414,12 +548,38 @@ Mute a user in their current voice channel.
 
 Examples:
 
-* ``[p]voicemute @member1 @member2 spam 5 hours``
+* ``[p]voicemute @member1 spam 5 hours``
 * ``[p]voicemute @member1 3 days``
 
 **Arguments**
 
-* ``<users...>``: A space separated list of usernames, ID's, or mentions.
+* ``<user>``: A username, ID, or mention.
+* ``[time_and_reason]``: The time and reason. If no time is provided, the mute will use the default set time or indefinite if this hasn't been configured.
+
+.. _mutes-command-massvoicemute:
+
+^^^^^^^^^^^^^
+massvoicemute
+^^^^^^^^^^^^^
+
+**Syntax**
+
+.. code-block:: none
+
+    [p]massvoicemute <users...> [time_and_reason]
+
+**Description**
+
+Mass mute users in their current voice channel.
+
+Examples:
+
+* ``[p]massvoicemute @member1 @member2 spam 5 hours``
+* ``[p]massvoicemute @member1 3 days``
+
+**Arguments**
+
+* ``<users...>``: A space separated list of user mentions or IDs.
 * ``[time_and_reason]``: The time and reason. If no time is provided, the mute will use the default set time or indefinite if this hasn't been configured.
 
 .. _mutes-command-voiceunmute:
@@ -432,7 +592,7 @@ voiceunmute
 
 .. code-block:: none
 
-    [p]voiceunmute <users...> [reason]
+    [p]voiceunmute <user> [reason]
 
 **Description**
 
@@ -440,5 +600,25 @@ Unmute a user in their current voice channel.
 
 **Arguments**
 
-* ``<users...>``: A space separated list of usernames, ID's, or mentions.
+* ``<user>``: A username, ID, or mention.
+* ``[reason]``: The reason for the unmute.
+.. _mutes-command-massvoiceunmute:
+
+^^^^^^^^^^^^^^^
+massvoiceunmute
+^^^^^^^^^^^^^^^
+
+**Syntax**
+
+.. code-block:: none
+
+    [p]massvoiceunmute <users...> [reason]
+
+**Description**
+
+Mass unmute users in their current voice channel.
+
+**Arguments**
+
+* ``<users...>``: A space separated list of user mentions or IDs.
 * ``[reason]``: The reason for the unmute.
