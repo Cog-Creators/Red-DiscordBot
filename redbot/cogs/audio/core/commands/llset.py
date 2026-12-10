@@ -214,12 +214,16 @@ class LavalinkSetupCommands(MixinMeta, metaclass=CompositeMetaClass):
         yt_oauth_refresh_tokens = {
             client_name: refresh_token
             for client_name, refresh_token in yt_oauth_refresh_tokens.items()
-            if client_name in client_names
+            if client_name not in client_names
         }
         if yt_oauth_refresh_tokens:
             await self.config.yt_oauth_refresh_tokens.set(yt_oauth_refresh_tokens)
+            await ctx.send(
+                _("Account authorization for the specified YouTube clients has been removed.")
+            )
         else:
             await self.config.yt_oauth_refresh_tokens.clear()
+            await ctx.send(_("Account authorization has been removed for all YouTube clients."))
 
     @command_llset.command(name="java", cls=LavalinkSetupJavaCommand)
     @has_managed_server()
