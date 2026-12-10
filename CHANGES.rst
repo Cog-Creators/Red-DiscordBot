@@ -8,7 +8,7 @@ Redbot 3.5.25 (2026-12-11)
 
 .. changelog-contributors::
 
-    AAA3A-AAA3A aikaterna amazingakai cool-aid-man Drapersniper ellwhy EternalllZM Evanroby Flame442 giplgwm Jackenmen Kowlin Kreusada ktriponis palmtree5 potatosips PredaaA raidensakura sean0407 Simo62bit TaakoOfficial tehbasshunter TrustyJAID
+    AAA3A-AAA3A aikaterna amazingakai cool-aid-man Drapersniper ellwhy EternalllZM Evanroby fizzbeom Flame442 giplgwm Jackenmen Kowlin Kreusada ktriponis palmtree5 potatosips PredaaA raidensakura sean0407 Simo62bit Stonedestroyer TaakoOfficial tehbasshunter TrustyJAID
 
 Read before updating
 --------------------
