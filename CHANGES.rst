@@ -16,8 +16,11 @@ Read before updating
 .. RED-CHANGELOG-READ-BEFORE-UPDATE-BEGIN
 
 #. This release fixes 3 security issues that have been reported to us.
-   We consider one of these issues to be pretty serious and urge users to unload the Audio cog
+   We consider one of the reported issues to be pretty serious and urge users to unload the Audio cog
    (with ``[p]unload audio`` command) immediately and only load it again once they performed the update.
+
+   We've also introduced a mitigation for a critical vulnerability in one of our dependencies (``orjson``).
+   This mitigation only gets applied when running Red on Python 3.10 or 3.11.
 
    See the `Security changelog below <important-3525-1>` for more information on all of these security issues.
 #. Information for Audio users that are using an unmanaged (external) Lavalink instance (if you don't know what that is, you should skip this point):
@@ -54,6 +57,7 @@ Security
 ********
 
 - **Core - Bot Commands** - Fixed insufficient checking of user's privileges in the ``[p]set serverprefix`` command that made it possible to modify the command prefix of a different server where the user's privileges should not allow them to do so. `Full security advisory can be found on our GitHub <https://github.com/Cog-Creators/Red-DiscordBot/security/advisories/GHSA-6rh9-vc43-xpm4>`__.
+- **Core - Dependencies** - When installed with Python 3.10 or 3.11, Red now uses a patched fork of ``orjson`` - a dependency that contains unpatched critical vulnerabilities as `disclosed by Trail of Bits <https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/>`__. Red 3.5.25 running on Python 3.8.1-3.9.x remains vulnerable as the patched fork does not support those versions. We consider the risk of exploiting with *just* core cogs minimal but other 3rd-party cogs that use ``orjson`` may increase that risk. If possible, you should upgrade your Red install to Python 3.10 or 3.11 (:issue:`6866`)
 - **Cogs - Audio** - Fixed path traversal issues in cog's ``[p]play``, ``[p]local folder``, and ``[p]local search`` commands that can also lead to Denial of Service (DoS). Some of these issues are exploitable only when a localtracks folder exists/is configured. `Full security advisory can be found on our GitHub <https://github.com/Cog-Creators/Red-DiscordBot/security/advisories/GHSA-4c56-8939-6w48>`__.
 - **Cogs - Mutes** - Fixed a bug in the implementation of the ``[p]timeout`` command that, in certain cases, allowed a Discord user with a high privilege level within the server to timeout a member that is higher than or equal to them in the role hierarchy. `Full security advisory can be found on our GitHub <https://github.com/Cog-Creators/Red-DiscordBot/security/advisories/GHSA-m7x2-q932-3ww8>`__.
 
