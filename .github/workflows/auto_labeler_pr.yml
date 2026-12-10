@@ -23,6 +23,7 @@ jobs:
         with:
           repo-token: "${{ secrets.GITHUB_TOKEN }}"
           sync-labels: true
+          dot: true
 
       - name: Label documentation-only changes.
         uses: Jackenmen/label-doconly-changes@v1

@@ -116,7 +116,7 @@ class KickBanMixin(MixinMeta):
         author = ctx.author
         guild = ctx.guild
 
-        removed_temp = False
+        upgradable = False
 
         if reason is None and await self.config.guild(guild).require_reason():
             return False, _("You must provide a reason for the ban.")
@@ -179,9 +179,7 @@ class KickBanMixin(MixinMeta):
                 pass
             else:
                 if user.id in tempbans:
-                    async with self.config.guild(guild).current_tempbans() as tempbans:
-                        tempbans.remove(user.id)
-                    removed_temp = True
+                    upgradable = True
                 else:
                     return (
                         False,
@@ -191,42 +189,48 @@ class KickBanMixin(MixinMeta):
             ban_type = "hackban"
 
         audit_reason = get_audit_reason(author, reason, shorten=True)
-
-        if removed_temp:
-            log.info(
-                "%s (%s) upgraded the tempban for %s to a permaban.", author, author.id, user.id
-            )
-            success_message = _(
-                "User with ID {user_id} was upgraded from a temporary to a permanent ban."
-            ).format(user_id=user.id)
-        else:
-            user_handle = str(user) if isinstance(user, discord.abc.User) else "Unknown"
-            try:
-                await guild.ban(user, reason=audit_reason, delete_message_seconds=days * 86400)
+        # get the data again to avoid overriding changes made after we got the data
+        async with self.config.guild(guild).current_tempbans() as tempbans:
+            if user.id in tempbans:
+                tempbans.remove(user.id)
+            if upgradable:
                 log.info(
-                    "%s (%s) %sned %s (%s), deleting %s days worth of messages.",
+                    "%s (%s) upgraded the tempban for %s to a permaban.",
                     author,
                     author.id,
-                    ban_type,
-                    user_handle,
-                    user.id,
-                    days,
-                )
-                success_message = _("Done. That felt good.")
-            except discord.Forbidden:
-                return False, _("I'm not allowed to do that.")
-            except discord.NotFound:
-                return False, _("User with ID {user_id} not found").format(user_id=user.id)
-            except Exception:
-                log.exception(
-                    "%s (%s) attempted to %s %s (%s), but an error occurred.",
-                    author,
-                    author.id,
-                    ban_type,
-                    user_handle,
                     user.id,
                 )
-                return False, _("An unexpected error occurred.")
+                success_message = _(
+                    "User with ID {user_id} was upgraded from a temporary to a permanent ban."
+                ).format(user_id=user.id)
+            else:
+                user_handle = str(user) if isinstance(user, discord.abc.User) else "Unknown"
+                try:
+                    await guild.ban(user, reason=audit_reason, delete_message_seconds=days * 86400)
+                    log.info(
+                        "%s (%s) %sned %s (%s), deleting %s days worth of messages.",
+                        author,
+                        author.id,
+                        ban_type,
+                        user_handle,
+                        user.id,
+                        days,
+                    )
+                    success_message = _("Done. That felt good.")
+                except discord.Forbidden:
+                    return False, _("I'm not allowed to do that.")
+                except discord.NotFound:
+                    return False, _("User with ID {user_id} not found").format(user_id=user.id)
+                except Exception:
+                    log.exception(
+                        "%s (%s) attempted to %s %s (%s), but an error occurred.",
+                        author,
+                        author.id,
+                        ban_type,
+                        user_handle,
+                        user.id,
+                    )
+                    return False, _("An unexpected error occurred.")
 
         if create_modlog_case:
             await modlog.create_case(
@@ -494,18 +498,20 @@ class KickBanMixin(MixinMeta):
 
         tempbans = await self.config.guild(guild).current_tempbans()
 
+        upgradable = set()
+
         for user_id in user_ids:
-            if user_id in tempbans:
-                # We need to check if a user is tempbanned here because otherwise they won't be processed later on.
-                continue
             try:
                 await guild.fetch_ban(discord.Object(user_id))
             except discord.NotFound:
                 pass
             else:
-                errors[user_id] = _("User with ID {user_id} is already banned.").format(
-                    user_id=user_id
-                )
+                if user_id in tempbans:
+                    upgradable.add(user_id)
+                else:
+                    errors[user_id] = _("User with ID {user_id} is already banned.").format(
+                        user_id=user_id
+                    )
 
         user_ids = remove_processed(user_ids)
 
@@ -559,9 +565,11 @@ class KickBanMixin(MixinMeta):
         for user_id in user_ids:
             user = discord.Object(id=user_id)
             audit_reason = get_audit_reason(author, reason, shorten=True)
+            # get the data again to avoid overriding changes made after we got the data
             async with self.config.guild(guild).current_tempbans() as tempbans:
                 if user_id in tempbans:
                     tempbans.remove(user_id)
+                if user_id in upgradable:
                     upgrades.append(str(user_id))
                     log.info(
                         "%s (%s) upgraded the tempban for %s to a permaban.",
