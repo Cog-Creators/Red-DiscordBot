@@ -24,17 +24,13 @@ workflows:
     '.github/workflows/prepare_release.yml':
         - 'actions/checkout@v7'
         - 'actions/create-github-app-token@v3'
-        - 'actions/github-script@v9'
         - 'actions/setup-python@v7'
-        - 'peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54'
     '.github/workflows/publish_release.yml':
         - 'actions/checkout@v7'
         - 'actions/create-github-app-token@v3'
         - 'actions/download-artifact@v8'
-        - 'actions/github-script@v9'
         - 'actions/setup-python@v7'
         - 'actions/upload-artifact@v7'
-        - 'peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54'
         - 'pypa/gh-action-pypi-publish@release/v1'
     '.github/workflows/run_pip_compile.yaml':
         - 'actions/checkout@v7'
@@ -45,11 +41,6 @@ workflows:
         - 'actions/checkout@v7'
         - 'actions/setup-python@v7'
 dependencies:
-    'actions/checkout@v6':
-        ref: 'v6'
-        commit: 'sha1-d23441a48e516b6c34aea4fa41551a30e30af803'
-        owner_id: 44036562
-        repo_id: 197814629
     'actions/checkout@v7':
         ref: 'v7'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -57,7 +48,7 @@ dependencies:
         repo_id: 197814629
     'actions/create-github-app-token@v3':
         ref: 'v3'
-        commit: 'sha1-64ab729a6294000f5aa4a4bc0b73d1f32bc45510'
+        commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
         owner_id: 44036562
         repo_id: 642580244
     'actions/download-artifact@v8':
@@ -80,11 +71,6 @@ dependencies:
         commit: 'sha1-a309ff8b426b58ec0e2a45f0f869d46889d02405'
         owner_id: 44036562
         repo_id: 192625525
-    'actions/setup-python@v6':
-        ref: 'v6'
-        commit: 'sha1-ece7cb06caefa5fff74198d8649806c4678c61a1'
-        owner_id: 44036562
-        repo_id: 192625525
     'actions/setup-python@v7':
         ref: 'v7'
         commit: 'sha1-6d4fd22b20465ccc0f7354476588e8df7c9ca0e0'
@@ -97,22 +83,17 @@ dependencies:
         repo_id: 192625955
     'github/codeql-action@v4':
         ref: 'v4'
-        commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
+        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
     'jackenmen/label-doconly-changes@v1':
         ref: 'v1'
-        commit: 'sha1-1909706f2ed039ff2162c7fae1b38a7a76a66f40'
+        commit: 'sha1-524bbc1e7ff35dd40b038336816bfe2f9a82521b'
         owner_id: 6032823
         repo_id: 522268862
         uses:
-            - 'actions/checkout@v6'
-            - 'actions/setup-python@v6'
-    'peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54':
-        ref: 'v4.2.4'
-        commit: 'sha1-38e0b6e68b4c852a5500a94740f0e535e0d7ba54'
-        owner_id: 18365890
-        repo_id: 197176365
+            - 'actions/checkout@v7'
+            - 'actions/setup-python@v7'
     'pypa/gh-action-pypi-publish@release/v1':
         ref: 'release/v1'
         commit: 'sha1-7245906fb61fa33a13554f9d5fb856fe61758086'
