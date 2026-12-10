@@ -82,6 +82,7 @@ Changes
 - **Core - Command-line Interfaces** - Log formatting is now consistent between ``redbot`` and ``redbot-setup`` (:issue:`6695`)
 - **Core - Command-line Interfaces** - Red will now warn on startup when you use a different Python installation and/or virtual environment from the one you normally use for that instance (:issue:`6715`)
 - **Core - Command-line Interfaces** - The ``redbot-setup`` command will now continue to reask in a loop until user provides a valid path instead of exiting (:issue:`6696`)
+- **Core - Dependencies** - Red's dependencies have been bumped (:issue:`6858`, :issue:`6866`)
 - |cool| **Cogs - Audio** - Added button support to the ``[p]now`` command (:issue:`6133`, :issue:`6730`)
 - |cool| **Cogs - Audio** - The managed Lavalink server can now be run with Java 17, Java 21, or Java 25 (:issue:`6759`)
 - **Cogs - Audio** - Fixed the ``[p]disconnect`` command allowing any user to disconnect the bot from the VC even if someone else is currently in that VC using the bot (:issue:`6365`, :issue:`6385`)
