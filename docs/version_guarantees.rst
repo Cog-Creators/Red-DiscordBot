@@ -8,7 +8,11 @@ Red is versioned as ``major.minor.micro``
 
 While this is very similar to SemVer, we have our own set of guarantees.
 
-Major versions are for project wide rewrites and are not expected in the foreseeable future.
+| Bumps of the ``major`` version are for project wide rewrites and are not expected
+  in the foreseeable future.
+| A **major release** is a version in which the ``major`` and/or ``minor`` version fragment
+  have changed - i.e. ``X.Y.0``.
+  Such a release may include breaking changes per documentation below.
 
 .. _end-user-guarantees:
 
@@ -19,7 +23,7 @@ End-user Guarantees
 Red `provides support for wide variety of operating systems <install_guides/index>`.
 
 Support for an entire operating system (including support for any single architecture on that system)
-may only be dropped in a minor or major version bump.
+may only be dropped in a **major release**.
 
 Red will continue to, at the very least, support current latest stable version of
 each operating system + architecture that were supported by previous micro versions.
@@ -127,7 +131,8 @@ Breaking Change Notices
 
 Breaking changes in Red will be noted in the changelog with a special section.
 
-Breaking changes may only occur on a minor or major version bump.
+Breaking changes may only occur when the ``minor`` or ``major`` version is bumped
+(a **major release**).
 
 A change not covered by our guarantees may not be considered breaking for these purposes, 
 while still being documented as a breaking change in internal documentation

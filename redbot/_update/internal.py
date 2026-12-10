@@ -170,7 +170,7 @@ async def _run_cog_update(bot: Red, *, update_repos: bool) -> None:
         enabled_slash = await bot.list_enabled_app_commands()
         if any(enabled_slash.values()):
             message.append("\nYou may need to resync your slash commands with ")
-            message.append("[p]slash sync")
+            message.append("[p]slash sync", style="bold")
             message.append(".")
     if result.failed_cogs:
         message.append("\nFailed to update cogs: ")
