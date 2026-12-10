@@ -134,6 +134,8 @@ def generate_server_config(config_data: Dict[str, Any]) -> Dict[str, Any]:
             "repository": version_pins.YT_PLUGIN_REPOSITORY,
         }
         plugins.append(yt_plugin)
+    else:
+        data["plugins"]["youtube"]["enabled"] = False
 
     yt_plugin_config = data["plugins"]["youtube"]
     remote_cipher_config = yt_plugin_config.pop("remoteCipher", {})

@@ -51,6 +51,8 @@ Any Cog Creator that does not follow these requirements will have their repo rem
   - ``requirements`` (if applicable)
   - ``description``
   - ``min_python_version`` (if applicable)
+  - ``required_privileged_intents`` (explicitly defined with value ``{}`` if none are required)
+  - ``optional_privileged_intents`` (if applicable)
 
   See `info-json-format` for more information on how to set up ``info.json`` files.
 
