@@ -48,7 +48,7 @@ Starting with version 3.6.0, we will no longer support running Red on Python 3.8
 Red 3.6 will continue to support Python 3.11 and will introduce support for Python 3.12-3.15.
 
 Python 3.8.1-3.10.x releases have reached their end-of-life and we therefore plan to
-stop supporting them. The newly introduced redbot-update command (see `update_red`)
+stop supporting them. The newly introduced redbot-update command (see `../update_red`)
 should help making it easy to migrate your Red installation to a newer Python version.
 
 
