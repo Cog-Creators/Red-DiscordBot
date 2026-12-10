@@ -602,6 +602,7 @@ Unmute a user in their current voice channel.
 
 * ``<user>``: A username, ID, or mention.
 * ``[reason]``: The reason for the unmute.
+
 .. _mutes-command-massvoiceunmute:
 
 ^^^^^^^^^^^^^^^
