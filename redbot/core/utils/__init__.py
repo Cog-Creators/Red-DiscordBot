@@ -547,7 +547,7 @@ class AsyncIter(AsyncIterator[_T], Awaitable[List[_T]]):  # pylint: disable=dupl
 def check_required_privileged_intents(bot: Red, file: Union[Path, str]) -> None:
     """
     This function attempts to get the ``required_privileged_intents`` key from cog's ``info.json``
-    and raises ``CogLoadError``, if any of those intents are not enabled.
+    and raises ``CogLoadError`` if any of those intents are not enabled.
 
     Example
     -------
