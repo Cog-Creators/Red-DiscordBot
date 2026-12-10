@@ -421,8 +421,8 @@ class Updater:
                 common.ICON_ERROR,
                 "The latest version of Red requires a different Python version (",
                 Text(str(self.latest.requires_python), style="bold"),
-                ") from the version of the interpreter passed to with the --new-python-interpreter"
-                " option (",
+                ") from the version of the interpreter passed to the command with"
+                " the --new-python-interpreter option (",
                 Text(str(self.metadata.interpreter_version), style="bold"),
                 ")",
             )
