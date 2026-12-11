@@ -1176,8 +1176,8 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
                 await ctx.send(
                     _(
                         "You must provide a duration for the timeout. "
-                        "To remove a timeout, use `{prefix}untimeout`."
-                    ).format(prefix=ctx.clean_prefix)
+                        "To remove a timeout, use {command}."
+                    ).format(command=f"{ctx.clean_prefix}untimeout")
                 )
                 return
 
