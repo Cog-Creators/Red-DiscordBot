@@ -159,19 +159,25 @@ class LavalinkSetupCommands(MixinMeta, metaclass=CompositeMetaClass):
                 device_code = data["device_code"]
                 interval = data["interval"] or 5
 
-            await ctx.send(
-                warning
-                + _(
-                    "\nTo allow the YouTube source to use your account for playback,"
-                    " go to {url} and enter the following code:\n"
-                ).format(url=f"<{verification_url}>")
-                + box(user_code)
-                + _(
-                    "Once you finish the authorization, I should send a message"
-                    " within a couple of seconds. You need to finish authorization"
-                    " within 5 minutes.\n"
-                )
-                + warning
+            await self.send_embed_msg(
+                ctx,
+                title=_("Authorization for the {client_name} client").format(
+                    client_name=client_name
+                ),
+                description=(
+                    warning
+                    + _(
+                        "\nTo allow the YouTube source to use your account for playback,"
+                        " go to {url} and enter the following code:\n"
+                    ).format(url=f"<{verification_url}>")
+                    + box(user_code)
+                    + _(
+                        "Once you finish the authorization, I should send a message"
+                        " within a couple of seconds. You need to finish authorization"
+                        " within 5 minutes.\n"
+                    )
+                    + warning
+                ),
             )
 
             refresh_token_payload = {
