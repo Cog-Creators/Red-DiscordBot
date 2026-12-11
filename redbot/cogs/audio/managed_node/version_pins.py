@@ -11,7 +11,7 @@ __all__ = (
 )
 
 
-JAR_VERSION: Final[LavalinkVersion] = LavalinkVersion(3, 7, 13, red=5)
+JAR_VERSION: Final[LavalinkVersion] = LavalinkVersion(3, 7, 13, red=6)
 YT_PLUGIN_REPOSITORY: Final[str] = "https://maven.lavalink.dev/snapshots"
 YT_PLUGIN_VERSION: Final[str] = "7e11ffa8e378047f92cf6f61306be769d3bddb80"
 # keep this sorted from oldest to latest
