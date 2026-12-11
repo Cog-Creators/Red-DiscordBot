@@ -4,16 +4,25 @@ import functools
 import shutil
 from enum import Enum
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Callable, Dict, Optional, Tuple, Union, cast
+from typing import TYPE_CHECKING, Any, Callable, Dict, Final, Optional, Tuple, Union, cast
+
+from packaging.version import Version
+
+from redbot.core.utils._internal_utils import (
+    PRIVILEGED_INTENTS as PRIVILEGED_INTENTS,
+    PrivilegedIntentName,
+)
 
 from .log import log
 from .info_schemas import INSTALLABLE_SCHEMA, update_mixin
 from .json_mixins import RepoJSONMixin
 
-from redbot.core import VersionInfo
-
 if TYPE_CHECKING:
     from .repo_manager import RepoManager, Repo
+
+
+PrivilegedIntents = Dict[PrivilegedIntentName, str]
+DEFAULT_REQUIRED_PRIVILEGED_INTENTS: Final = ("members", "message_content")
 
 
 class InstallableType(Enum):
@@ -44,12 +53,12 @@ class Installable(RepoJSONMixin):
         Name(s) of the author(s).
     end_user_data_statement : `str`
         End user data statement of the module.
-    min_bot_version : `VersionInfo`
+    min_bot_version : `packaging.version.Version`
         The minimum bot version required for this Installable.
-    max_bot_version : `VersionInfo`
+    max_bot_version : `packaging.version.Version`
         The maximum bot version required for this Installable.
         Ignored if `min_bot_version` is newer than `max_bot_version`.
-    min_python_version : `tuple` of `int`
+    min_python_version : `packaging.version.Version`
         The minimum python version required for this cog.
     hidden : `bool`
         Whether or not this cog will be hidden from the user when they use
@@ -59,6 +68,19 @@ class Installable(RepoJSONMixin):
         required for this installation.
     requirements : `tuple` of `str`
         Required libraries for this installation.
+    optional_privileged_intents : `dict`
+        In the form :code:`{privileged_intent_name : reason}`, these are intents
+        that this cog needs for some of its functionality.
+    required_privileged_intents : `dict`, optional
+        In the form :code:`{privileged_intent_name : reason}`, these are intents
+        that this cog requires to function. Installation will error,
+        if these intents are disabled.
+        ``{}`` means that the cog author specified that the cog does not have
+        any optional privileged intents, while ``None`` is used when cog author
+        did not specify anything at all.
+        This distinction matters because cogs that don't specify required privileged intents
+        are presented as requiring at least ``members`` *or* ``message_content`` privileged intents
+        but can still be installed without an error.
     tags : `tuple` of `str`
         List of tags to assist in searching.
     type : `int`
@@ -67,7 +89,14 @@ class Installable(RepoJSONMixin):
 
     """
 
-    def __init__(self, location: Path, repo: Optional[Repo] = None, commit: str = ""):
+    def __init__(
+        self,
+        location: Path,
+        repo: Optional[Repo] = None,
+        commit: str = "",
+        *,
+        info_file: Optional[Path] = None,
+    ):
         """Base installable initializer.
 
         Parameters
@@ -87,17 +116,19 @@ class Installable(RepoJSONMixin):
         self.commit = commit
 
         self.end_user_data_statement: str
-        self.min_bot_version: VersionInfo
-        self.max_bot_version: VersionInfo
-        self.min_python_version: Tuple[int, int, int]
+        self.min_bot_version: Version
+        self.max_bot_version: Version
+        self.min_python_version: Version
         self.hidden: bool
         self.disabled: bool
         self.required_cogs: Dict[str, str]  # Cog name -> repo URL
         self.requirements: Tuple[str, ...]
+        self.optional_privileged_intents: PrivilegedIntents
+        self.required_privileged_intents: Optional[PrivilegedIntents]
         self.tags: Tuple[str, ...]
         self.type: InstallableType
 
-        super().__init__(location)
+        super().__init__(location, info_file=info_file)
 
     def __eq__(self, other: Any) -> bool:
         # noinspection PyProtectedMember
@@ -111,14 +142,14 @@ class Installable(RepoJSONMixin):
         """`str` : The name of this package."""
         return self._location.stem
 
-    async def copy_to(self, target_dir: Path) -> bool:
+    async def copy_to(self, target_dir: Path) -> Optional[Path]:
         """
         Copies this cog/shared_lib to the given directory. This
         will overwrite any files in the target directory.
 
         :param pathlib.Path target_dir: The installation directory to install to.
-        :return: Status of installation
-        :rtype: bool
+        :return: Install location of the cog or None in case of copy failure.
+        :rtype: `Path`, optional
         """
         copy_func: Callable[..., Any]
         if self._location.is_file():
@@ -126,13 +157,14 @@ class Installable(RepoJSONMixin):
         else:
             copy_func = functools.partial(shutil.copytree, dirs_exist_ok=True)
 
+        dst = target_dir / self._location.name
         # noinspection PyBroadException
         try:
-            copy_func(src=str(self._location), dst=str(target_dir / self._location.name))
+            copy_func(src=str(self._location), dst=str(dst))
         except:  # noqa: E722
             log.exception("Error occurred when copying path: %s", self._location)
-            return False
-        return True
+            return None
+        return dst
 
     def _read_info_file(self) -> None:
         super()._read_info_file()
@@ -140,6 +172,26 @@ class Installable(RepoJSONMixin):
         update_mixin(self, INSTALLABLE_SCHEMA)
         if self.type is InstallableType.SHARED_LIBRARY:
             self.hidden = True
+        if self.optional_privileged_intents is None:
+            self.optional_privileged_intents = {}
+        elif self.required_privileged_intents is None:
+            log.warning(
+                "Specifying 'optional_privileged_intents' key requires for"
+                " the 'required_privileged_intents' key to also be specified."
+                " The value of 'optional_privileged_intents' key will be ignored"
+                " in JSON information file at path: %s",
+                self._info_file,
+            )
+            self.optional_privileged_intents = {}
+        for intent_name in self.required_privileged_intents or {}:
+            if self.optional_privileged_intents.pop(intent_name, None) is not None:
+                log.warning(
+                    "Invalid value in 'optional_privileged_intents' dict"
+                    " ('%s' privileged intent is already specified as required)"
+                    " in JSON information file at path: %s",
+                    intent_name,
+                    self._info_file,
+                )
 
 
 class InstalledModule(Installable):
@@ -160,8 +212,13 @@ class InstalledModule(Installable):
         commit: str = "",
         pinned: bool = False,
         json_repo_name: str = "",
+        *,
+        info_file: Optional[Path] = None,
+        install_location: Path,
     ):
-        super().__init__(location=location, repo=repo, commit=commit)
+        info_file = info_file or install_location / self.INFO_FILE_NAME
+        super().__init__(location=location, repo=repo, commit=commit, info_file=info_file)
+        self._install_location = install_location
         self.pinned: bool = pinned if self.type is InstallableType.COG else False
         # this is here so that Downloader could use real repo name instead of "MISSING_REPO"
         self._json_repo_name = json_repo_name
@@ -178,10 +235,10 @@ class InstalledModule(Installable):
 
     @classmethod
     def from_json(
-        cls, data: Dict[str, Union[str, bool]], repo_mgr: RepoManager
+        cls, data: Dict[str, Union[str, bool]], repo_mgr: RepoManager, *, base_target_dir: Path
     ) -> InstalledModule:
         repo_name = cast(str, data["repo_name"])
-        cog_name = cast(str, data["module_name"])
+        module_name = cast(str, data["module_name"])
         commit = cast(str, data.get("commit", ""))
         pinned = cast(bool, data.get("pinned", False))
 
@@ -192,14 +249,26 @@ class InstalledModule(Installable):
         else:
             repo_folder = repo_mgr.repos_folder / "MISSING_REPO"
 
-        location = repo_folder / cog_name
+        location = repo_folder / module_name
+        install_location = base_target_dir / module_name
 
         return cls(
-            location=location, repo=repo, commit=commit, pinned=pinned, json_repo_name=repo_name
+            location=location,
+            repo=repo,
+            commit=commit,
+            pinned=pinned,
+            json_repo_name=repo_name,
+            install_location=install_location,
         )
 
     @classmethod
-    def from_installable(cls, module: Installable, *, pinned: bool = False) -> InstalledModule:
+    def from_installable(
+        cls, module: Installable, install_location: Path, *, pinned: bool = False
+    ) -> InstalledModule:
         return cls(
-            location=module._location, repo=module.repo, commit=module.commit, pinned=pinned
+            location=module._location,
+            repo=module.repo,
+            commit=module.commit,
+            pinned=pinned,
+            install_location=install_location,
         )

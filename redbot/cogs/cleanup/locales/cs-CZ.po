@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2025-03-04 22:39+0000\n"
+"POT-Creation-Date: 2026-05-28 16:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
 "MIME-Version: 1.0\n"
@@ -31,32 +31,32 @@ msgstr "Tento cog obsahuje příkazy pro \"čištění\" (mazání) zpráv.\n\n"
 "    rozhraní API.\n"
 "    "
 
-#: redbot/cogs/cleanup/cleanup.py:58
+#: redbot/cogs/cleanup/cleanup.py:55
 msgid "Try a smaller number instead."
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:61
+#: redbot/cogs/cleanup/cleanup.py:62
 msgid "Are you sure you want to delete {number} messages?"
 msgstr "Jste si jistí, že chcete smazat {number} zpráv?"
 
-#: redbot/cogs/cleanup/cleanup.py:75
+#: redbot/cogs/cleanup/cleanup.py:76
 msgid "Cancelled."
 msgstr "Zrušeno."
 
-#: redbot/cogs/cleanup/cleanup.py:158
+#: redbot/cogs/cleanup/cleanup.py:159
 msgid "1 message was deleted."
 msgstr "1 zpráva byla odstraněna."
 
-#: redbot/cogs/cleanup/cleanup.py:161
+#: redbot/cogs/cleanup/cleanup.py:162
 msgid "{num} messages were deleted."
 msgstr "{num} zpráv bylo odstraněno."
 
-#: redbot/cogs/cleanup/cleanup.py:187
+#: redbot/cogs/cleanup/cleanup.py:188
 #, docstring
 msgid "Base command for deleting messages."
 msgstr "Základní příkaz k mazání zpráv."
 
-#: redbot/cogs/cleanup/cleanup.py:197
+#: redbot/cogs/cleanup/cleanup.py:198
 #, docstring
 msgid "Delete the last X messages matching the specified text in the current channel.\n\n"
 "        Example:\n"
@@ -68,7 +68,7 @@ msgid "Delete the last X messages matching the specified text in the current cha
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:257
+#: redbot/cogs/cleanup/cleanup.py:258
 #, docstring
 msgid "Delete the last X messages from a specified user in the current channel.\n\n"
 "        Examples:\n"
@@ -81,7 +81,7 @@ msgid "Delete the last X messages from a specified user in the current channel.\
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:327
+#: redbot/cogs/cleanup/cleanup.py:328
 #, docstring
 msgid "Delete all messages after a specified message.\n\n"
 "        To get a message id, enable developer mode in Discord's\n"
@@ -94,11 +94,11 @@ msgid "Delete all messages after a specified message.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:348 redbot/cogs/cleanup/cleanup.py:403
+#: redbot/cogs/cleanup/cleanup.py:349 redbot/cogs/cleanup/cleanup.py:404
 msgid "Message not found."
 msgstr "Zpráva nenalezena."
 
-#: redbot/cogs/cleanup/cleanup.py:381
+#: redbot/cogs/cleanup/cleanup.py:382
 #, docstring
 msgid "Deletes X messages before the specified message.\n\n"
 "        To get a message id, enable developer mode in Discord's\n"
@@ -112,7 +112,7 @@ msgid "Deletes X messages before the specified message.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:437
+#: redbot/cogs/cleanup/cleanup.py:438
 #, docstring
 msgid "Delete the messages between Message One and Message Two, providing the messages IDs.\n\n"
 "        The first message ID should be the older message and the second one the newer.\n\n"
@@ -125,7 +125,11 @@ msgid "Delete the messages between Message One and Message Two, providing the me
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:486
+#: redbot/cogs/cleanup/cleanup.py:457 redbot/cogs/cleanup/cleanup.py:463
+msgid "Could not find a message with the ID of {id}."
+msgstr "Nelze najít zprávu s ID {id}."
+
+#: redbot/cogs/cleanup/cleanup.py:487
 #, docstring
 msgid "Delete the last X messages in the current channel.\n\n"
 "        Example:\n"
@@ -136,7 +140,7 @@ msgid "Delete the last X messages in the current channel.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:525
+#: redbot/cogs/cleanup/cleanup.py:526
 #, docstring
 msgid "Clean up command messages and messages from the bot in the current channel.\n\n"
 "        Can only cleanup custom commands and alias commands if those cogs are loaded.\n\n"
@@ -146,7 +150,7 @@ msgid "Clean up command messages and messages from the bot in the current channe
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:614
+#: redbot/cogs/cleanup/cleanup.py:615
 #, docstring
 msgid "Clean up messages owned by the bot in the current channel.\n\n"
 "        By default, all messages are cleaned. If a second argument is specified,\n"
@@ -162,7 +166,7 @@ msgid "Clean up messages owned by the bot in the current channel.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:697
+#: redbot/cogs/cleanup/cleanup.py:698
 #, docstring
 msgid "Deletes duplicate messages in the channel from the last X messages and keeps only one copy.\n\n"
 "        Defaults to 50.\n\n"
@@ -171,12 +175,12 @@ msgid "Deletes duplicate messages in the channel from the last X messages and ke
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:757
+#: redbot/cogs/cleanup/cleanup.py:758
 #, docstring
 msgid "Manage the settings for the cleanup command."
 msgstr "Správa nastavení příkazu cleanup."
 
-#: redbot/cogs/cleanup/cleanup.py:763
+#: redbot/cogs/cleanup/cleanup.py:764
 #, docstring
 msgid "Toggle clean up notification settings.\n\n"
 "        When enabled, a message will be sent per cleanup, showing how many messages were deleted.\n"
@@ -187,11 +191,11 @@ msgstr "Přepínač nastavení upozorňování  na čištění.\n\n"
 "        Tato zpráva  je smazána po uběhnutí 5 sekund.\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:771
+#: redbot/cogs/cleanup/cleanup.py:772
 msgid "I will no longer notify of message deletions."
 msgstr "Od teď už nebudu upozorňovat na mazání zpráv."
 
-#: redbot/cogs/cleanup/cleanup.py:774
+#: redbot/cogs/cleanup/cleanup.py:775
 msgid "I will now notify of message deletions."
 msgstr "Od teď budu upozorňovat na mazání zpráv."
 

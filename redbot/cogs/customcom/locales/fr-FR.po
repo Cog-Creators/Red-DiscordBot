@@ -94,7 +94,11 @@ msgid "\n"
 "        **Arguments:**\n\n"
 "        - `<query>` The query to search for. Can be multiple words.\n"
 "        "
-msgstr ""
+msgstr "\n"
+"Recherche dans les commandes personnalisées, en fonction de la requête.\n\n"
+"        Utilise la recherche fuzzy pour trouver des correspondances proches.\n\n"
+"        **Arguments:**\n\n"
+"        - `<query>` La requête à rechercher. Peut être constituée de plusieurs mots.        "
 
 #: redbot/cogs/customcom/customcom.py:339
 msgid "No close matches were found."
@@ -162,7 +166,8 @@ msgstr "Cette commande existe déjà. Utilisez `{command}` pour la modifier."
 #: redbot/cogs/customcom/customcom.py:537
 msgid "The text response you're trying to create has more than 2000 characters.\n"
 "I cannot send messages that are longer than 2000 characters."
-msgstr ""
+msgstr "La réponse texte que vous essayez de créer contient plus de 2000 caractères.\n"
+"Je ne peux pas envoyer de messages de plus de 2000 caractères."
 
 #: redbot/cogs/customcom/customcom.py:404
 #, docstring
@@ -173,7 +178,13 @@ msgid "Add a simple custom command.\n\n"
 "        - `<command>` The command executed to return the text. Cast to lowercase.\n"
 "        - `<text>` The text to return when executing the command. See guide for enhanced usage.\n"
 "        "
-msgstr ""
+msgstr "Ajouter une simple commande personnalisée.\n\n"
+"        Exemple:\n"
+"        - `[p]customcom create simple votrecommande Texte que vous voulez`\n\n"
+"        **Arguments:**\n\n"
+"        - `<command>` La commande exécutée pour retourner le texte. Caster en minuscules.\n"
+"        - `<text>` Le texte à retourner lors de l'exécution de la commande. Voir le guide pour une utilisation améliorée.\n"
+"        "
 
 #: redbot/cogs/customcom/customcom.py:445
 #, docstring
@@ -226,7 +237,12 @@ msgid "Delete a custom command.\n\n"
 "        **Arguments:**\n\n"
 "        - `<command>` The custom command to delete.\n"
 "        "
-msgstr ""
+msgstr "Supprimer une commande personnalisée.\n\n"
+"        Exemple:\n"
+"        - `[p]customcom delete votrecommande`\n\n"
+"        **Arguments:**\n\n"
+"        - `<command>` La commande personnalisée à supprimer.\n"
+"        "
 
 #: redbot/cogs/customcom/customcom.py:505
 msgid "Custom command successfully deleted."
@@ -241,7 +257,13 @@ msgid "Edit a custom command.\n\n"
 "        - `<command>` The custom command to edit.\n"
 "        - `<text>` The new text to return when executing the command.\n"
 "        "
-msgstr ""
+msgstr "Modifier une commande personnalisée.\n\n"
+"        Exemple :\n"
+"        - `[p]customcom edit votrecommande Texte que vous voulez`\n\n"
+"        **Arguments:**\n\n"
+"        - `<command>` La commande personnalisée à modifier.\n"
+"        - `<text>` Le nouveau texte à retourner lors de l'exécution de la commande.\n"
+"        "
 
 #: redbot/cogs/customcom/customcom.py:524
 msgid "Custom command successfully edited."

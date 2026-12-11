@@ -54,7 +54,7 @@ def sanitize_output(ctx: commands.Context, to_sanitize: str) -> str:
     """Hides the bot's token from a string."""
     token = ctx.bot.http.token
     if token:
-        return re.sub(re.escape(token), "[EXPUNGED]", to_sanitize, re.I)
+        return re.sub(re.escape(token), "[EXPUNGED]", to_sanitize, flags=re.I)
     return to_sanitize
 
 

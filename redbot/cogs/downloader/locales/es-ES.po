@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2024-12-25 04:09+0000\n"
+"POT-Creation-Date: 2026-12-07 00:15+0000\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "MIME-Version: 1.0\n"
@@ -27,16 +27,15 @@ msgstr "Estás a punto de añadir un repositorio de terceros. El creador de Red 
 msgid "Your response has timed out, please try again."
 msgstr "Se agotó el tiempo de respuesta. Vuelva a intentarlo."
 
-#: redbot/cogs/downloader/converters.py:14
-#: redbot/cogs/downloader/repo_manager.py:176
-msgid "No Downloader cog found."
-msgstr "No se encontró el módulo de descargas."
-
-#: redbot/cogs/downloader/converters.py:19
+#: redbot/cogs/downloader/converters.py:16
 msgid "Cog `{cog_name}` is not installed."
 msgstr "El Cog `{cog_name}` no está instalado."
 
-#: redbot/cogs/downloader/downloader.py:31
+#: redbot/cogs/downloader/converters.py:28
+msgid "Repo by the name \"{repo_name}\" does not exist."
+msgstr "El repositorio con el nombre \"{repo_name}\" no existe."
+
+#: redbot/cogs/downloader/downloader.py:30
 msgid "\n"
 "**WARNING:** The following repos are using shared libraries which are marked for removal in the future: {repo_list}.\n"
 " You should inform maintainers of these repos about this message."
@@ -44,7 +43,7 @@ msgstr "\n"
 "**ADVERTENCIA:** Los siguientes repositorios están usando librerías compartidas que están marcadas para su eliminación en el futuro: {repo_list}.\n"
 " Deberías informar a los mantenedores de estos repos sobre este mensaje."
 
-#: redbot/cogs/downloader/downloader.py:40
+#: redbot/cogs/downloader/downloader.py:39
 #, docstring
 msgid "Install community cogs made by Cog Creators.\n\n"
 "    Community cogs, also called third party cogs, are not included\n"
@@ -63,7 +62,7 @@ msgstr "Instala programas comunitarios hechos por Cog Creators.\n\n"
 "    programas del creador.\n"
 "    "
 
-#: redbot/cogs/downloader/downloader.py:490
+#: redbot/cogs/downloader/downloader.py:78
 #, docstring
 msgid "\n"
 "        Install a group of dependencies using pip.\n\n"
@@ -76,28 +75,28 @@ msgid "\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:508
+#: redbot/cogs/downloader/downloader.py:95
 msgid "Libraries installed."
 msgstr "Librerías instaladas."
 
-#: redbot/cogs/downloader/downloader.py:508
+#: redbot/cogs/downloader/downloader.py:95
 msgid "Library installed."
 msgstr "Librería instalada."
 
-#: redbot/cogs/downloader/downloader.py:511
+#: redbot/cogs/downloader/downloader.py:98
 msgid "Some libraries failed to install. Please check your logs for a complete list."
 msgstr "Fallo la instalación de algunas librerías. Por favor revisa tus logs para ver la lista completa."
 
-#: redbot/cogs/downloader/downloader.py:516
+#: redbot/cogs/downloader/downloader.py:103
 msgid "The library failed to install. Please check your logs for a complete list."
 msgstr "Fallo la instalación de algunas librerías. Por favor revisa tus logs para ver la lista completa."
 
-#: redbot/cogs/downloader/downloader.py:524
+#: redbot/cogs/downloader/downloader.py:111
 #, docstring
 msgid "Base command for repository management."
 msgstr "Comando base para la gestión del repositorio."
 
-#: redbot/cogs/downloader/downloader.py:531
+#: redbot/cogs/downloader/downloader.py:118
 #, docstring
 msgid "Add a new repo.\n\n"
 "        Examples:\n"
@@ -112,35 +111,35 @@ msgid "Add a new repo.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:551
+#: redbot/cogs/downloader/downloader.py:139
 msgid "Repo names cannot start or end with a dot."
 msgstr "Los nombres de repositorios no pueden comenzar o terminar con un punto."
 
-#: redbot/cogs/downloader/downloader.py:555
+#: redbot/cogs/downloader/downloader.py:143
 msgid "Repo names can only contain characters A-z, numbers, underscores, hyphens, and dots."
 msgstr "Los nombres de los repositorios solo pueden contener caracteres de la A a la z, números, guiones bajos, guiones y puntos."
 
-#: redbot/cogs/downloader/downloader.py:567
+#: redbot/cogs/downloader/downloader.py:157
 msgid "The repo name you provided is already in use. Please choose another name."
 msgstr "El nombre del repositorio proporcionado ya está en uso. Por favor, elija otro nombre."
 
-#: redbot/cogs/downloader/downloader.py:571
+#: redbot/cogs/downloader/downloader.py:161
 msgid "Failed to authenticate or repository does not exist. See logs for more information."
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:585
+#: redbot/cogs/downloader/downloader.py:175
 msgid "Something went wrong during the cloning process. See logs for more information."
 msgstr "Algo salió mal durante el proceso de clonación. Vea los registros para más información."
 
-#: redbot/cogs/downloader/downloader.py:603
+#: redbot/cogs/downloader/downloader.py:193
 msgid "Something went wrong trying to add that repo. See logs for more information."
 msgstr "Algo salió mal al intentar agregar ese repositorio. Consulte los registros para obtener más información."
 
-#: redbot/cogs/downloader/downloader.py:609
+#: redbot/cogs/downloader/downloader.py:199
 msgid "Repo `{name}` successfully added."
 msgstr "Repo `{name}` añadida correctamente."
 
-#: redbot/cogs/downloader/downloader.py:619
+#: redbot/cogs/downloader/downloader.py:209
 #, docstring
 msgid "\n"
 "        Remove repos and their files.\n\n"
@@ -152,32 +151,32 @@ msgid "\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:635
+#: redbot/cogs/downloader/downloader.py:225
 msgid "Successfully deleted repos: "
 msgstr "Se ha eliminado los siguientes repositorios con éxito: "
 
-#: redbot/cogs/downloader/downloader.py:637
+#: redbot/cogs/downloader/downloader.py:227
 msgid "Successfully deleted the repo: "
 msgstr "Se ha eliminado el siguientes repositorio con éxito: "
 
-#: redbot/cogs/downloader/downloader.py:644
+#: redbot/cogs/downloader/downloader.py:234
 #, docstring
 msgid "List all installed repos."
 msgstr "Mostrar todos los repositorios instalados."
 
-#: redbot/cogs/downloader/downloader.py:648
+#: redbot/cogs/downloader/downloader.py:238
 msgid "There are no repos installed."
 msgstr "No hay repositorios instalados."
 
-#: redbot/cogs/downloader/downloader.py:651
+#: redbot/cogs/downloader/downloader.py:241
 msgid "## Installed Repos\n"
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:653
+#: redbot/cogs/downloader/downloader.py:243
 msgid "## Installed Repo\n"
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:670
+#: redbot/cogs/downloader/downloader.py:260
 #, docstring
 msgid "Show information about a repo.\n\n"
 "        Example:\n"
@@ -187,21 +186,21 @@ msgid "Show information about a repo.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:679
-#: redbot/cogs/downloader/downloader.py:1429
-#: redbot/cogs/downloader/downloader.py:1792
+#: redbot/cogs/downloader/downloader.py:269
+#: redbot/cogs/downloader/downloader.py:1017
+#: redbot/cogs/downloader/downloader.py:1347
 msgid "Missing from info.json"
 msgstr "Ausente de info.json"
 
-#: redbot/cogs/downloader/downloader.py:681
+#: redbot/cogs/downloader/downloader.py:271
 msgid "Repo url: {repo_url}\n"
 msgstr "URL de repositorio: {repo_url}\n"
 
-#: redbot/cogs/downloader/downloader.py:683
+#: redbot/cogs/downloader/downloader.py:273
 msgid "Branch: {branch_name}\n"
 msgstr "Rama: {branch_name}\n"
 
-#: redbot/cogs/downloader/downloader.py:684
+#: redbot/cogs/downloader/downloader.py:274
 msgid "Made by: {author}\n"
 "Description:\n"
 "{description}"
@@ -209,11 +208,11 @@ msgstr "Hecho por: {author}\n"
 "Descripción:\n"
 "{description}"
 
-#: redbot/cogs/downloader/downloader.py:688
+#: redbot/cogs/downloader/downloader.py:278
 msgid "Information on {repo_name} repo:{information}"
 msgstr "Información sobre el repositorio de {repo_name}:{information}"
 
-#: redbot/cogs/downloader/downloader.py:696
+#: redbot/cogs/downloader/downloader.py:286
 #, docstring
 msgid "Update all repos, or ones of your choosing.\n\n"
 "        This will *not* update the cogs installed from those repos.\n\n"
@@ -226,35 +225,35 @@ msgid "Update all repos, or ones of your choosing.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:716
+#: redbot/cogs/downloader/downloader.py:306
 msgid "Repo update completed successfully."
 msgstr "La actualización del repositorio se completó correctamente."
 
-#: redbot/cogs/downloader/downloader.py:717
-#: redbot/cogs/downloader/downloader.py:1646
+#: redbot/cogs/downloader/downloader.py:307
+#: redbot/cogs/downloader/downloader.py:1196
 msgid "\n"
 "Updated: "
 msgstr "\n"
 "Actualizados: "
 
-#: redbot/cogs/downloader/downloader.py:719
+#: redbot/cogs/downloader/downloader.py:309
 msgid "All installed repos are already up to date."
 msgstr "Todos los repos instalados ya están actualizados."
 
-#: redbot/cogs/downloader/downloader.py:722
+#: redbot/cogs/downloader/downloader.py:312
 msgid "These repos are already up to date."
 msgstr "Estos repos ya están actualizados."
 
-#: redbot/cogs/downloader/downloader.py:724
+#: redbot/cogs/downloader/downloader.py:314
 msgid "This repo is already up to date."
 msgstr "Este repositorio ya está actualizado."
 
-#: redbot/cogs/downloader/downloader.py:734
+#: redbot/cogs/downloader/downloader.py:324
 #, docstring
 msgid "Base command for cog installation management commands."
 msgstr "Comando base para los comandos de administración de instalación de cogs."
 
-#: redbot/cogs/downloader/downloader.py:739
+#: redbot/cogs/downloader/downloader.py:329
 #, docstring
 msgid "\n"
 "        This command should not be used unless Red specifically asks for it.\n\n"
@@ -269,39 +268,39 @@ msgstr "\n"
 "        debido a cambios en la versión menor de Python.\n"
 "        "
 
-#: redbot/cogs/downloader/downloader.py:769
-#: redbot/cogs/downloader/downloader.py:1626
+#: redbot/cogs/downloader/downloader.py:343
+#: redbot/cogs/downloader/downloader.py:1181
 msgid "Failed to install requirements: "
 msgstr "Error al instalar los requisitos: "
 
-#: redbot/cogs/downloader/downloader.py:771
-#: redbot/cogs/downloader/downloader.py:1628
+#: redbot/cogs/downloader/downloader.py:345
+#: redbot/cogs/downloader/downloader.py:1183
 msgid "Failed to install the requirement: "
 msgstr "Error al instalar los requisitos: "
 
-#: redbot/cogs/downloader/downloader.py:776
-#: redbot/cogs/downloader/downloader.py:1694
+#: redbot/cogs/downloader/downloader.py:350
+#: redbot/cogs/downloader/downloader.py:1246
 msgid "\n"
 "Failed to install shared libraries: "
 msgstr "\n"
 "Error al instalar librerías compartidas: "
 
-#: redbot/cogs/downloader/downloader.py:778
-#: redbot/cogs/downloader/downloader.py:1696
+#: redbot/cogs/downloader/downloader.py:352
+#: redbot/cogs/downloader/downloader.py:1248
 msgid "\n"
 "Failed to install shared library: "
 msgstr "\n"
 "Error al instalar librería compartida: "
 
-#: redbot/cogs/downloader/downloader.py:783
+#: redbot/cogs/downloader/downloader.py:357
 msgid "Cog requirements and shared libraries for all installed cogs have been reinstalled but there were some errors:\n"
 msgstr "Se han reinstalado los requisitos de codificación y las librerías compartidas para todos los programas informáticos instalados, pero hubo algunos errores:\n"
 
-#: redbot/cogs/downloader/downloader.py:791
+#: redbot/cogs/downloader/downloader.py:365
 msgid "Cog requirements and shared libraries for all installed cogs have been reinstalled."
 msgstr "Se han reinstalado los requisitos de Cog y las bibliotecas compartidas para todos los cogs instalados."
 
-#: redbot/cogs/downloader/downloader.py:799
+#: redbot/cogs/downloader/downloader.py:373
 #, docstring
 msgid "Install a cog from the given repo.\n\n"
 "        Examples:\n"
@@ -313,7 +312,7 @@ msgid "Install a cog from the given repo.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:818
+#: redbot/cogs/downloader/downloader.py:392
 #, docstring
 msgid "Install a cog from the specified revision of given repo.\n\n"
 "        Revisions are \"commit ids\" that point to the point in the code when a specific change was made.\n"
@@ -328,73 +327,104 @@ msgid "Install a cog from the specified revision of given repo.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:845
-#: redbot/cogs/downloader/downloader.py:1258
+#: redbot/cogs/downloader/downloader.py:417
+#: redbot/cogs/downloader/downloader.py:860
 msgid "Error: short sha1 `{rev}` is ambiguous. Possible candidates:\n"
 msgstr "Error: sha1 corto `{rev}` es ambiguo. Posibles candidatos:\n"
 
-#: redbot/cogs/downloader/downloader.py:857
-#: redbot/cogs/downloader/downloader.py:1269
+#: redbot/cogs/downloader/downloader.py:429
+#: redbot/cogs/downloader/downloader.py:871
 msgid "Error: there is no revision `{rev}` in repo `{repo.name}`"
 msgstr "Error: no hay ninguna revisión `{rev}` en el repositorio `{repo.name}`"
 
-#: redbot/cogs/downloader/downloader.py:872
+#: redbot/cogs/downloader/downloader.py:442
 msgid "\n"
 "Failed to install requirements: "
 msgstr "\n"
 "Error al instalar los requisitos: "
 
-#: redbot/cogs/downloader/downloader.py:874
+#: redbot/cogs/downloader/downloader.py:444
 msgid "\n"
 "Failed to install the requirement: "
 msgstr "\n"
 "Error al instalar los requisitos: "
 
-#: redbot/cogs/downloader/downloader.py:895
+#: redbot/cogs/downloader/downloader.py:450
 msgid "\n"
 "Failed to install shared libraries for `{repo.name}` repo: "
 msgstr "\n"
 "Error al instalar las librerías compartidas para `{repo.name}` repo: "
 
-#: redbot/cogs/downloader/downloader.py:897
+#: redbot/cogs/downloader/downloader.py:452
 msgid "\n"
 "Failed to install shared library for `{repo.name}` repo: "
 msgstr "\n"
 "Error al instalar librería compartida para el repositorio `{repo.name}`: "
 
-#: redbot/cogs/downloader/downloader.py:906
+#: redbot/cogs/downloader/downloader.py:461
 msgid "\n"
 "Failed to install cogs: "
 msgstr "\n"
 "Error al instalar los cogs: "
 
-#: redbot/cogs/downloader/downloader.py:908
+#: redbot/cogs/downloader/downloader.py:463
 msgid "\n"
 "Failed to install the cog: "
 msgstr "\n"
 "Error al instalar el cog: "
 
-#: redbot/cogs/downloader/downloader.py:917
+#: redbot/cogs/downloader/downloader.py:472
 msgid "Successfully installed cogs: "
 msgstr "Cogs instalados con éxito: "
 
-#: redbot/cogs/downloader/downloader.py:919
+#: redbot/cogs/downloader/downloader.py:474
 msgid "Successfully installed the cog: "
 msgstr "Cog instalado con éxito: "
 
-#: redbot/cogs/downloader/downloader.py:923
+#: redbot/cogs/downloader/downloader.py:478
 msgid "\n"
 "These cogs are now pinned and won't get updated automatically. To change this, use `{prefix}cog unpin <cog>`"
 msgstr "\n"
 "Estos programadores ahora están fijados y no se actualizarán automáticamente. Para cambiar esto, usa `{prefix}encog unpin <cog>`"
 
-#: redbot/cogs/downloader/downloader.py:930
+#: redbot/cogs/downloader/downloader.py:485
 msgid "\n"
 "You can load them using {command_1}. To see end user data statements, you can use {command_2}."
 msgstr "\n"
 "Puedes cargarlo(s) usando {command_1}. Para ver las declaraciones de datos del usuario final, puedes usar {command_2}."
 
-#: redbot/cogs/downloader/downloader.py:951
+#: redbot/cogs/downloader/downloader.py:527
+msgid "\n"
+"The following cogs do not specify the privileged intents they require: "
+msgstr ""
+
+#: redbot/cogs/downloader/downloader.py:532
+msgid "\n"
+"The following cog does not specify the privileged intents it requires: "
+msgstr ""
+
+#: redbot/cogs/downloader/downloader.py:538
+msgid "\n"
+"They may not work correctly as your instance has {intent_names} privileged intents disabled and most such cogs require at least Guild Members or Message Content intent to function."
+msgstr ""
+
+#: redbot/cogs/downloader/downloader.py:561
+msgid "\n"
+"The following cogs specify some optional privileged intents that are disabled on your instance ({intent_names}): "
+msgstr ""
+
+#: redbot/cogs/downloader/downloader.py:566
+msgid "\n"
+"The following cog specifies some optional privileged intents that are disabled on your instance ({intent_names}): "
+msgstr ""
+
+#: redbot/cogs/downloader/downloader.py:572
+msgid "\n"
+"Some of the functionality of those cogs may be unavailable without them. You can use {command} to find what the specified cog can use those privileged intents for."
+msgstr "\n"
+"Algunas de las funcionalidades de esos programadores pueden no estar disponibles sin ellos. Puedes usar {command} para encontrar para qué puede usar estos propósitos privilegiados."
+
+#: redbot/cogs/downloader/downloader.py:595
 #, docstring
 msgid "Uninstall cogs.\n\n"
 "        You may only uninstall cogs which were previously installed\n"
@@ -407,21 +437,21 @@ msgid "Uninstall cogs.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:984
+#: redbot/cogs/downloader/downloader.py:614
 msgid "Successfully uninstalled cogs: "
 msgstr "Cogs desinstalados con éxito: "
 
-#: redbot/cogs/downloader/downloader.py:986
+#: redbot/cogs/downloader/downloader.py:616
 msgid "Successfully uninstalled the cog: "
 msgstr "El cog se desinstaló correctamente: "
 
-#: redbot/cogs/downloader/downloader.py:991
+#: redbot/cogs/downloader/downloader.py:621
 msgid "\n"
 "Downloader has removed these cogs from the installed cogs list but it wasn't able to find their files: "
 msgstr "\n"
 "El descargador ha eliminado estos programadores de la lista de programadores instalados, pero no pudo encontrar sus archivos: "
 
-#: redbot/cogs/downloader/downloader.py:996
+#: redbot/cogs/downloader/downloader.py:626
 msgid "\n"
 "They were most likely removed without using {command_1}.\n"
 "You may need to remove those files manually if the cogs are still usable. If so, ensure the cogs have been unloaded with {command_2}."
@@ -429,13 +459,13 @@ msgstr "\n"
 "Probablemente fueron eliminados sin usar {command_1}.\n"
 "Puede que necesite eliminar esos archivos manualmente si los archivos son todavía utilizables. Si es así, asegúrese de que los programas han sido descargados con {command_2}."
 
-#: redbot/cogs/downloader/downloader.py:1007
+#: redbot/cogs/downloader/downloader.py:637
 msgid "\n"
 "Downloader has removed this cog from the installed cogs list but it wasn't able to find its files: "
 msgstr "\n"
 "El instalador ha eliminado este cog de la lista de programas instalados pero no pudo encontrar sus archivos: "
 
-#: redbot/cogs/downloader/downloader.py:1012
+#: redbot/cogs/downloader/downloader.py:642
 msgid "\n"
 "It was most likely removed without using {command_1}.\n"
 "You may need to remove those files manually if the cog is still usable. If so, ensure the cog has been unloaded with {command_2}."
@@ -443,7 +473,7 @@ msgstr "\n"
 "Probablemente fue eliminado sin usar {command_1}.\n"
 "Puede que necesite eliminar esos archivos manualmente si el cog todavía es utilizable. Si es así, asegúrese de que el engranaje ha sido descargado con {command_2}."
 
-#: redbot/cogs/downloader/downloader.py:1025
+#: redbot/cogs/downloader/downloader.py:655
 #, docstring
 msgid "Pin cogs - this will lock cogs on their current version.\n\n"
 "        Examples:\n"
@@ -454,27 +484,27 @@ msgid "Pin cogs - this will lock cogs on their current version.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:1048
+#: redbot/cogs/downloader/downloader.py:670
 msgid "Pinned cogs: "
 msgstr "Piñas fijadas: "
 
-#: redbot/cogs/downloader/downloader.py:1048
+#: redbot/cogs/downloader/downloader.py:670
 msgid "Pinned cog: "
 msgstr "Cog fijado: "
 
-#: redbot/cogs/downloader/downloader.py:1052
+#: redbot/cogs/downloader/downloader.py:675
 msgid "\n"
 "These cogs were already pinned: "
 msgstr "\n"
 "Estos programadores ya estaban fijados: "
 
-#: redbot/cogs/downloader/downloader.py:1054
+#: redbot/cogs/downloader/downloader.py:677
 msgid "\n"
 "This cog was already pinned: "
 msgstr "\n"
 "Este cog ya estaba fijado: "
 
-#: redbot/cogs/downloader/downloader.py:1060
+#: redbot/cogs/downloader/downloader.py:683
 #, docstring
 msgid "Unpin cogs - this will remove the update lock from those cogs.\n\n"
 "        Examples:\n"
@@ -484,52 +514,52 @@ msgid "Unpin cogs - this will remove the update lock from those cogs.\n\n"
 "        - `<cogs...>` The cog or cogs to unpin. Must already be installed and pinned."
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:1082
+#: redbot/cogs/downloader/downloader.py:697
 msgid "Unpinned cogs: "
 msgstr "Cogs de desanclado: "
 
-#: redbot/cogs/downloader/downloader.py:1082
+#: redbot/cogs/downloader/downloader.py:697
 msgid "Unpinned cog: "
 msgstr "Cog desfijado: "
 
-#: redbot/cogs/downloader/downloader.py:1086
+#: redbot/cogs/downloader/downloader.py:702
 msgid "\n"
 "These cogs weren't pinned: "
 msgstr "\n"
 "Estos programadores no estaban fijados: "
 
-#: redbot/cogs/downloader/downloader.py:1088
+#: redbot/cogs/downloader/downloader.py:704
 msgid "\n"
 "This cog was already not pinned: "
 msgstr "\n"
 "Este cog ya no estaba fijado: "
 
-#: redbot/cogs/downloader/downloader.py:1094
+#: redbot/cogs/downloader/downloader.py:710
 #, docstring
 msgid "List currently pinned cogs."
 msgstr "Lista de engranajes fijados."
 
-#: redbot/cogs/downloader/downloader.py:1101
+#: redbot/cogs/downloader/downloader.py:717
 msgid "unknown"
 msgstr "desconocido"
 
-#: redbot/cogs/downloader/downloader.py:1104
+#: redbot/cogs/downloader/downloader.py:720
 msgid "None."
 msgstr "Ninguno."
 
-#: redbot/cogs/downloader/downloader.py:1108
+#: redbot/cogs/downloader/downloader.py:724
 msgid "(continued)"
 msgstr "(continuado)"
 
-#: redbot/cogs/downloader/downloader.py:1108
+#: redbot/cogs/downloader/downloader.py:724
 msgid "Pinned Cogs:"
 msgstr "Cogs fijadas:"
 
-#: redbot/cogs/downloader/downloader.py:1114
+#: redbot/cogs/downloader/downloader.py:730
 msgid "Pinned Cogs: \n"
 msgstr "Piñas fijadas: \n"
 
-#: redbot/cogs/downloader/downloader.py:1119
+#: redbot/cogs/downloader/downloader.py:735
 #, docstring
 msgid "\n"
 "        Check for available cog updates (including pinned cogs).\n\n"
@@ -542,35 +572,35 @@ msgstr "\n"
 "        Usa `[p]actualización de cog ` para actualizar los cogs.\n"
 "        "
 
-#: redbot/cogs/downloader/downloader.py:1135
+#: redbot/cogs/downloader/downloader.py:750
 msgid "These cogs can be updated: "
 msgstr "Estos programas pueden ser actualizados: "
 
-#: redbot/cogs/downloader/downloader.py:1137
+#: redbot/cogs/downloader/downloader.py:752
 msgid "This cog can be updated: "
 msgstr "Este cog puede ser actualizado: "
 
-#: redbot/cogs/downloader/downloader.py:1142
+#: redbot/cogs/downloader/downloader.py:757
 msgid "\n"
 "These shared libraries can be updated: "
 msgstr "\n"
 "Estas librerías compartidas pueden ser actualizadas: "
 
-#: redbot/cogs/downloader/downloader.py:1144
+#: redbot/cogs/downloader/downloader.py:759
 msgid "\n"
 "This shared library can be updated: "
 msgstr "\n"
 "Esta librería compartida puede ser actualizada: "
 
-#: redbot/cogs/downloader/downloader.py:1147
+#: redbot/cogs/downloader/downloader.py:762
 msgid "No cogs can be updated."
 msgstr "No se puede actualizar ningún programa de programación."
 
-#: redbot/cogs/downloader/downloader.py:1151
+#: redbot/cogs/downloader/downloader.py:766
 msgid "All installed cogs are up to date."
 msgstr "Todos los programas instalados están actualizados."
 
-#: redbot/cogs/downloader/downloader.py:1162
+#: redbot/cogs/downloader/downloader.py:777
 #, docstring
 msgid "Update all cogs, or ones of your choosing.\n\n"
 "        Examples:\n"
@@ -584,7 +614,7 @@ msgid "Update all cogs, or ones of your choosing.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:1183
+#: redbot/cogs/downloader/downloader.py:798
 #, docstring
 msgid "Update all cogs from repos of your choosing.\n\n"
 "        Examples:\n"
@@ -597,7 +627,7 @@ msgid "Update all cogs from repos of your choosing.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:1208
+#: redbot/cogs/downloader/downloader.py:823
 #, docstring
 msgid "Update all cogs, or ones of your choosing to chosen revision of one repo.\n\n"
 "        Note that update doesn't mean downgrade and therefore `revision`\n"
@@ -615,45 +645,43 @@ msgid "Update all cogs, or ones of your choosing to chosen revision of one repo.
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:1290
+#: redbot/cogs/downloader/downloader.py:881
 msgid "There were no cogs to check."
 msgstr "No había ningún cog a revisar."
 
-#: redbot/cogs/downloader/downloader.py:1294
-#: redbot/cogs/downloader/downloader.py:1330
+#: redbot/cogs/downloader/downloader.py:886
+msgid "Cogs from provided repos are already up to date."
+msgstr "Los programas de repos proporcionados ya están actualizados."
+
+#: redbot/cogs/downloader/downloader.py:889
+msgid "Provided cogs are already up to date with this revision."
+msgstr "Los programadores suministrados ya están actualizados con esta revisión."
+
+#: redbot/cogs/downloader/downloader.py:891
+msgid "Cogs from provided repo are already up to date with this revision."
+msgstr "Los programas del repositorio proporcionado ya están actualizados con esta revisión."
+
+#: redbot/cogs/downloader/downloader.py:896
+msgid "Provided cogs are already up to date."
+msgstr "Los programas proporcionados ya están actualizados."
+
+#: redbot/cogs/downloader/downloader.py:898
+msgid "All installed cogs are already up to date."
+msgstr "Todos los cogs instalados ya están al dia."
+
+#: redbot/cogs/downloader/downloader.py:903
 msgid "\n"
 "These cogs are pinned and therefore weren't checked: "
 msgstr "\n"
 "Estos programadores están anclados y por lo tanto no fueron revisados: "
 
-#: redbot/cogs/downloader/downloader.py:1296
-#: redbot/cogs/downloader/downloader.py:1332
+#: redbot/cogs/downloader/downloader.py:905
 msgid "\n"
 "This cog is pinned and therefore wasn't checked: "
 msgstr "\n"
 "Este engranaje está fijado y por lo tanto no fue revisado: "
 
-#: redbot/cogs/downloader/downloader.py:1310
-msgid "Cogs from provided repos are already up to date."
-msgstr "Los programas de repos proporcionados ya están actualizados."
-
-#: redbot/cogs/downloader/downloader.py:1313
-msgid "Provided cogs are already up to date with this revision."
-msgstr "Los programadores suministrados ya están actualizados con esta revisión."
-
-#: redbot/cogs/downloader/downloader.py:1317
-msgid "Cogs from provided repo are already up to date with this revision."
-msgstr "Los programas del repositorio proporcionado ya están actualizados con esta revisión."
-
-#: redbot/cogs/downloader/downloader.py:1322
-msgid "Provided cogs are already up to date."
-msgstr "Los programas proporcionados ya están actualizados."
-
-#: redbot/cogs/downloader/downloader.py:1324
-msgid "All installed cogs are already up to date."
-msgstr "Todos los cogs instalados ya están al dia."
-
-#: redbot/cogs/downloader/downloader.py:1354
+#: redbot/cogs/downloader/downloader.py:928
 #, docstring
 msgid "List all available cogs from a single repo.\n\n"
 "        Example:\n"
@@ -663,37 +691,37 @@ msgid "List all available cogs from a single repo.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:1372
+#: redbot/cogs/downloader/downloader.py:946
 msgid "# Installed Cogs\n"
 "{text}"
 msgstr "# Cogs instalados:\n"
 "{text}"
 
-#: redbot/cogs/downloader/downloader.py:1374
+#: redbot/cogs/downloader/downloader.py:948
 msgid "# Installed Cog\n"
 "{text}"
 msgstr "# Cog instalado:\n"
 "{text}"
 
-#: redbot/cogs/downloader/downloader.py:1385
+#: redbot/cogs/downloader/downloader.py:959
 msgid "> Available Cogs\n"
 "No cogs are available."
 msgstr "> Cogs disponibles:\n"
 "No hay cogs disponibles."
 
-#: redbot/cogs/downloader/downloader.py:1387
+#: redbot/cogs/downloader/downloader.py:961
 msgid "> Available Cogs\n"
 "{text}"
 msgstr "> Cogs disponibles:\n"
 "{text}"
 
-#: redbot/cogs/downloader/downloader.py:1389
+#: redbot/cogs/downloader/downloader.py:963
 msgid "> Available Cog\n"
 "{text}"
 msgstr "> Cog disponible:\n"
 "{text}"
 
-#: redbot/cogs/downloader/downloader.py:1396
+#: redbot/cogs/downloader/downloader.py:970
 #, docstring
 msgid "List information about a single cog.\n\n"
 "        Example:\n"
@@ -704,179 +732,237 @@ msgid "List information about a single cog.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:1409
+#: redbot/cogs/downloader/downloader.py:983
 msgid "There is no cog `{cog_name}` in the repo `{repo.name}`"
 msgstr "No hay ningún módulo `{cog_name}` en el repositorio `{repo.name}`"
 
-#: redbot/cogs/downloader/downloader.py:1415
+#: redbot/cogs/downloader/downloader.py:990
+msgid "This cog does not specify the privileged intents it requires. It's likely that it requires at least Guild Members or Message Content intent to function."
+msgstr "Este módulo no especifica las intenciones privilegiadas que requiere. Es probable que requiera al menos que los miembros del gremio o el contenido del mensaje tengan la intención de funcionar."
+
+#: redbot/cogs/downloader/downloader.py:998
+#: redbot/cogs/downloader/downloader.py:1018
+#: redbot/cogs/downloader/downloader.py:1023
+#: redbot/cogs/downloader/downloader.py:1060
+#: redbot/cogs/downloader/downloader.py:1071
+msgid "None"
+msgstr "Ninguno"
+
+#: redbot/cogs/downloader/downloader.py:999
 msgid "Information on {cog_name}:\n"
 "{description}\n\n"
 "End user data statement:\n"
 "{end_user_data_statement}\n\n"
 "Made by: {author}\n"
-"Requirements: {requirements}"
+"Requirements: {requirements}\n"
+"Optional privileged intents:\n"
+"{optional_privileged_intents}\n\n"
+"Required privileged intents:\n"
+"{required_privileged_intents}"
 msgstr "Información sobre {cog_name}:\n"
 "{description}\n\n"
-"Declaración de datos de usuario final:\n"
+"Declaración de datos del usuario final:\n"
 "{end_user_data_statement}\n\n"
-"Requerido: {author}\n"
-"Requeridos: {requirements}"
+"Requerida por: {author}\n"
+"Requeridos: {requirements}\n"
+"Intenciones privilegiadas opcionales:\n"
+"{optional_privileged_intents}\n\n"
+"Intenciones privilegiadas requeridas:\n"
+"{required_privileged_intents}"
 
-#: redbot/cogs/downloader/downloader.py:1427
+#: redbot/cogs/downloader/downloader.py:1015
 msgid "Author of the cog didn't provide end user data statement."
 msgstr "El autor del módulo no proporcionó la declaración de datos del usuario final."
 
-#: redbot/cogs/downloader/downloader.py:1496
+#: redbot/cogs/downloader/downloader.py:1031
+#, docstring
+msgid "\n"
+"        List privileged intents required by installed cogs along with the reasons\n"
+"        grouped by the privileged intent and whether they are optional or required.\n"
+"        "
+msgstr ""
+
+#: redbot/cogs/downloader/downloader.py:1037
+msgid "There are no cogs installed."
+msgstr "No hay programadores instalados."
+
+#: redbot/cogs/downloader/downloader.py:1062
+msgid "## Privileged intents required by cogs to function"
+msgstr "## Intentos privados requeridos por los programadores para funcionar"
+
+#: redbot/cogs/downloader/downloader.py:1066
+msgid "## Cogs that likely require Guild Members or Message Content intent to function (reason unknown)"
+msgstr "## Cogs que probablemente requieran que los miembros del gremio o el contenido del mensaje funcionen (razón desconocida)"
+
+#: redbot/cogs/downloader/downloader.py:1073
+msgid "## Privileged intents that cogs can use to increase their functionality"
+msgstr "## Intentos privilegiados que los programadores pueden usar para aumentar su funcionalidad"
+
+#: redbot/cogs/downloader/downloader.py:1084
 msgid "\n"
 "Couldn't find these cogs in {repo.name}: "
 msgstr "\n"
 "No se han podido encontrar estos programas en {repo.name}: "
 
-#: redbot/cogs/downloader/downloader.py:1498
+#: redbot/cogs/downloader/downloader.py:1086
 msgid "\n"
 "Couldn't find this cog in {repo.name}: "
 msgstr "\n"
 "No he podido encontrar este cog en {repo.name}: "
 
-#: redbot/cogs/downloader/downloader.py:1502
+#: redbot/cogs/downloader/downloader.py:1090
 msgid "\n"
 "These cogs were already installed: "
 msgstr "\n"
 "Estos programas ya estaban instalados: "
 
-#: redbot/cogs/downloader/downloader.py:1504
+#: redbot/cogs/downloader/downloader.py:1092
 msgid "\n"
 "This cog was already installed: "
 msgstr "\n"
 "Este cog ya estaba instalado: "
 
-#: redbot/cogs/downloader/downloader.py:1508
+#: redbot/cogs/downloader/downloader.py:1096
 msgid "\n"
 "Some cogs with these names are already installed from different repos: "
 msgstr "\n"
 "Algunos programadores con estos nombres ya están instalados desde diferentes repos: "
 
-#: redbot/cogs/downloader/downloader.py:1510
+#: redbot/cogs/downloader/downloader.py:1098
 msgid "\n"
 "Cog with this name is already installed from a different repo: "
 msgstr "\n"
 "Un cog con este nombre ya está instalado desde un repositorio diferente: "
 
-#: redbot/cogs/downloader/downloader.py:1527
-msgid " (Minimum: {min_version})"
-msgstr " (Mínimo: {min_version})"
-
-#: redbot/cogs/downloader/downloader.py:1540
-msgid " (Minimum: {min_version}"
-msgstr " (Mínimo: {min_version}"
-
-#: redbot/cogs/downloader/downloader.py:1544
-msgid ", at most: {max_version}"
-msgstr ", como máximo: {max_version}"
-
-#: redbot/cogs/downloader/downloader.py:1553
+#: redbot/cogs/downloader/downloader.py:1112
 msgid "\n"
 "These cogs require higher python version than you have: "
 msgstr "\n"
 "Estos programadores requieren una versión de python mayor de la que tiene: "
 
-#: redbot/cogs/downloader/downloader.py:1555
+#: redbot/cogs/downloader/downloader.py:1114
 msgid "\n"
 "This cog requires higher python version than you have: "
 msgstr "\n"
 "Este cog necesita una versión de python superior a la que tiene: "
 
-#: redbot/cogs/downloader/downloader.py:1559
+#: redbot/cogs/downloader/downloader.py:1118
+msgid " (Minimum: {min_version})"
+msgstr " (Mínimo: {min_version})"
+
+#: redbot/cogs/downloader/downloader.py:1124
 msgid "\n"
 "These cogs require different Red version than you currently have ({current_version}): "
 msgstr "\n"
 "Estos cogs requieren una versión de Red diferente de la que tienes actualmente instalada ({current_version}): "
 
-#: redbot/cogs/downloader/downloader.py:1564
+#: redbot/cogs/downloader/downloader.py:1129
 msgid "\n"
 "This cog requires different Red version than you currently have ({current_version}): "
 msgstr "\n"
 "Este cog requiere una versión de Red diferente de la que tienes actualmente ({current_version}): "
 
-#: redbot/cogs/downloader/downloader.py:1635
+#: redbot/cogs/downloader/downloader.py:1136
+msgid " (Minimum: {min_version}"
+msgstr " (Mínimo: {min_version}"
+
+#: redbot/cogs/downloader/downloader.py:1140
+msgid ", at most: {max_version}"
+msgstr ", como máximo: {max_version}"
+
+#: redbot/cogs/downloader/downloader.py:1148
+msgid "\n"
+"These cogs require privileged intents that are disabled on your instance: "
+msgstr ""
+
+#: redbot/cogs/downloader/downloader.py:1150
+msgid "\n"
+"This cog requires privileged intents that are disabled on your instance: "
+msgstr ""
+
+#: redbot/cogs/downloader/downloader.py:1159
+msgid "{intent_name} (reason: {reason})"
+msgstr "{intent_name} (razón: {reason})"
+
+#: redbot/cogs/downloader/downloader.py:1186
 msgid "Cog update completed successfully."
 msgstr "Cog actualizado exitósamente."
 
-#: redbot/cogs/downloader/downloader.py:1650
+#: redbot/cogs/downloader/downloader.py:1202
 msgid "\n"
 "End user data statements of these cogs have changed: "
 msgstr "\n"
 "Las declaraciones de datos del usuario final de estos programas han cambiado: "
 
-#: redbot/cogs/downloader/downloader.py:1652
+#: redbot/cogs/downloader/downloader.py:1204
 msgid "\n"
 "You can use {command} to see the updated statements.\n"
 msgstr "\n"
 "Puedes usar {command} para ver las instrucciones actualizadas.\n"
 
-#: redbot/cogs/downloader/downloader.py:1658
+#: redbot/cogs/downloader/downloader.py:1210
 msgid "\n"
 "End user data statement of this cog has changed:"
 msgstr "\n"
 "La declaración de datos del usuario final de este cog ha cambiado:"
 
-#: redbot/cogs/downloader/downloader.py:1660
+#: redbot/cogs/downloader/downloader.py:1212
 msgid "\n"
 "You can use {command} to see the updated statement.\n"
 msgstr "\n"
 "Puedes usar {command} para ver las instrucciones actualizadas.\n"
 
-#: redbot/cogs/downloader/downloader.py:1667
+#: redbot/cogs/downloader/downloader.py:1219
 msgid "\n"
 "You may need to resync your slash commands with `{prefix}slash sync`."
 msgstr "\n"
 "Puede que necesites resincronizar tus comandos de barra slash con `{prefix}slash sync`."
 
-#: redbot/cogs/downloader/downloader.py:1673
+#: redbot/cogs/downloader/downloader.py:1225
 msgid "\n"
 "Failed to update cogs: "
 msgstr "\n"
 "Error al actualizar los cogs: "
 
-#: redbot/cogs/downloader/downloader.py:1675
+#: redbot/cogs/downloader/downloader.py:1227
 msgid "\n"
 "Failed to update cog: "
 msgstr "\n"
 "Error al actualizar el cog: "
 
-#: redbot/cogs/downloader/downloader.py:1678
+#: redbot/cogs/downloader/downloader.py:1230
 msgid "No cogs were updated."
 msgstr "No se han actualizado los programas."
 
-#: redbot/cogs/downloader/downloader.py:1681
+#: redbot/cogs/downloader/downloader.py:1233
 msgid "\n"
 "Some shared libraries were updated, you should restart the bot to bring the changes into effect."
 msgstr "\n"
 "Algunas librerías compartidas fueron actualizadas, debes reiniciar el bot para que los cambios surtan efecto."
 
-#: redbot/cogs/downloader/downloader.py:1686
+#: redbot/cogs/downloader/downloader.py:1238
 msgid "\n"
 "A shared library was updated, you should restart the bot to bring the changes into effect."
 msgstr "\n"
 "Una librería compartida fue actualizada, deberías reiniciar el bot para que los cambios hagan efecto."
 
-#: redbot/cogs/downloader/downloader.py:1703
+#: redbot/cogs/downloader/downloader.py:1258
 msgid "None of the updated cogs were previously loaded. Update complete."
 msgstr "Ninguno de los programas informáticos actualizados se cargaron previamente. Actualización completa."
 
-#: redbot/cogs/downloader/downloader.py:1708
+#: redbot/cogs/downloader/downloader.py:1263
 msgid "Would you like to reload the updated cogs?"
 msgstr "¿Quieres recargar los cogs actualizados?"
 
-#: redbot/cogs/downloader/downloader.py:1710
+#: redbot/cogs/downloader/downloader.py:1265
 msgid "Would you like to reload the updated cog?"
 msgstr "¿Le gustaría recargar el cog actualizado?"
 
-#: redbot/cogs/downloader/downloader.py:1736
+#: redbot/cogs/downloader/downloader.py:1291
 msgid "OK then."
 msgstr "De acuerdo."
 
-#: redbot/cogs/downloader/downloader.py:1766
+#: redbot/cogs/downloader/downloader.py:1321
 #, docstring
 msgid "Find which cog a command comes from.\n\n"
 "        This will only work with loaded cogs.\n\n"
@@ -887,57 +973,57 @@ msgid "Find which cog a command comes from.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/downloader/downloader.py:1780
+#: redbot/cogs/downloader/downloader.py:1335
 msgid "That command doesn't seem to exist."
 msgstr "Parece que ese comando no existe."
 
-#: redbot/cogs/downloader/downloader.py:1795
-#: redbot/cogs/downloader/downloader.py:1800
+#: redbot/cogs/downloader/downloader.py:1350
+#: redbot/cogs/downloader/downloader.py:1355
 msgid "Missing from installed repos"
 msgstr "Falta de repos instalados"
 
-#: redbot/cogs/downloader/downloader.py:1815
-#: redbot/cogs/downloader/downloader.py:1817
+#: redbot/cogs/downloader/downloader.py:1370
+#: redbot/cogs/downloader/downloader.py:1372
 msgid "Unknown"
 msgstr "Desconocido"
 
-#: redbot/cogs/downloader/downloader.py:1816
+#: redbot/cogs/downloader/downloader.py:1371
 msgid "None - this cog wasn't installed via downloader"
 msgstr "Ninguno - este módulo no fue instalado a través del descargador"
 
-#: redbot/cogs/downloader/downloader.py:1820
+#: redbot/cogs/downloader/downloader.py:1375
 msgid "This command is not provided by a cog."
 msgstr "Este comando no es proporcionado por un cog."
 
-#: redbot/cogs/downloader/downloader.py:1826
+#: redbot/cogs/downloader/downloader.py:1381
 msgid "Command:"
 msgstr "Comando:"
 
-#: redbot/cogs/downloader/downloader.py:1827
+#: redbot/cogs/downloader/downloader.py:1382
 msgid "Cog package name:"
 msgstr "Nombre del paquete del Cog:"
 
-#: redbot/cogs/downloader/downloader.py:1828
+#: redbot/cogs/downloader/downloader.py:1383
 msgid "Cog name:"
 msgstr "Nombre del cog:"
 
-#: redbot/cogs/downloader/downloader.py:1829
+#: redbot/cogs/downloader/downloader.py:1384
 msgid "Made by:"
 msgstr "Hecho por:"
 
-#: redbot/cogs/downloader/downloader.py:1830
+#: redbot/cogs/downloader/downloader.py:1385
 msgid "Repo name:"
 msgstr "Nombre del repositorio:"
 
-#: redbot/cogs/downloader/downloader.py:1831
+#: redbot/cogs/downloader/downloader.py:1386
 msgid "Repo URL:"
 msgstr "URL de repositorio:"
 
-#: redbot/cogs/downloader/downloader.py:1834
+#: redbot/cogs/downloader/downloader.py:1389
 msgid "Repo branch:"
 msgstr "Rama de reposo:"
 
-#: redbot/cogs/downloader/downloader.py:1839
+#: redbot/cogs/downloader/downloader.py:1394
 msgid "Command:          {command}\n"
 "Cog package name: {cog_pkg}\n"
 "Cog name:         {cog}\n"
@@ -951,23 +1037,19 @@ msgstr "Comando:          {command}\n"
 "Nombre del repositorio:        {repo_name}\n"
 "URL del Repo:         {repo_url}\n"
 
-#: redbot/cogs/downloader/downloader.py:1855
+#: redbot/cogs/downloader/downloader.py:1410
 msgid "Repo branch: {branch_name}\n"
 msgstr "Rama de repositorio: {branch_name}\n"
 
-#: redbot/cogs/downloader/downloader.py:1876
+#: redbot/cogs/downloader/downloader.py:1431
 msgid "Failed to update the following repositories:"
 msgstr "Error al actualizar los siguientes repositorios:"
 
-#: redbot/cogs/downloader/downloader.py:1878
+#: redbot/cogs/downloader/downloader.py:1433
 msgid "Failed to update the following repository:"
 msgstr "Error al actualizar el siguiente repositorio:"
 
-#: redbot/cogs/downloader/downloader.py:1881
+#: redbot/cogs/downloader/downloader.py:1436
 msgid "The repository's branch might have been removed or the repository is no longer accessible at set url. See logs for more information."
 msgstr "La rama del repositorio podría haber sido eliminada o el repositorio ya no está disponible en la url del conjunto. Vea los registros para más información."
-
-#: redbot/cogs/downloader/repo_manager.py:183
-msgid "Repo by the name \"{repo_name}\" does not exist."
-msgstr "El repositorio con el nombre \"{repo_name}\" no existe."
 

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2022-02-21 15:22+0000\n"
+"POT-Creation-Date: 2026-11-12 09:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: Italian\n"
 "MIME-Version: 1.0\n"
@@ -14,4 +14,8 @@ msgstr ""
 "X-Crowdin-Language: it\n"
 "X-Crowdin-File-ID: 684\n"
 "Language: it_IT\n"
+
+#: redbot/cogs/audio/core/utilities/menus/now_playing.py:32
+msgid "You are not the one who requested this player."
+msgstr "Non sei quello che ha richiesto questo giocatore."
 

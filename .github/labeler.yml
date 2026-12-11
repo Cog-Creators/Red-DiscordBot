@@ -204,6 +204,7 @@
   - docs/cog_guides/core.rst
 "Category: Core - Command-line Interfaces":
   - redbot/__main__.py
+  - redbot/_update/**/*
   - redbot/logging.py
   - redbot/core/_cli.py
   - redbot/core/_debuginfo.py
@@ -266,7 +267,6 @@
   - docs/framework_events.rst
   - docs/guide_cog_creation.rst
   - docs/guide_cog_creators.rst
-  - docs/guide_migration.rst
   - docs/guide_publish_cogs.rst
   - docs/guide_slash_and_interactions.rst
 "Category: Docs - Install Guides":
@@ -285,7 +285,10 @@
 "Category: Docs - User Guides":
   - docs/getting_started.rst
   - docs/intents.rst
+  - docs/public_bots.rst
   - docs/red_core_data_statement.rst
+  - docs/_html/intent-examples/**/*
+  - docs/.resources/intents/**/*
   # TODO: move these to `docs/.resources/getting_started` subfolder
   - docs/.resources/red-console.png
   - docs/.resources/code-grant.png
@@ -310,6 +313,7 @@
   - docs/_ext/**/*
   - docs/_html/**/*
   - docs/_static/**/*
+  - docs/_html/robots.txt
   - docs/make.bat
   - docs/Makefile
   - docs/prolog.txt
