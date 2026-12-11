@@ -52,11 +52,9 @@ jobs:
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_IDENTIFIER }}
 
       - name: Configure Git user
-        env:
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
         run: |
-          git config user.name "$APP_SLUG[bot]"
-          git config user.email "263745220+$APP_SLUG[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Commit changes
         env:
@@ -117,11 +115,9 @@ jobs:
           NEW_STABLE_VERSION: ${{ github.event.inputs.new_stable_version }}
 
       - name: Configure Git user
-        env:
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
         run: |
-          git config user.name "$APP_SLUG[bot]"
-          git config user.email "263745220+$APP_SLUG[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Commit changes
         env:
