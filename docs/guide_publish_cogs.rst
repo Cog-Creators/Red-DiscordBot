@@ -86,12 +86,12 @@ Keys specific to the cog info.json (case sensitive)
     (or outright refuse to load) and **Downloader will not allow the user to install it**.
   | **Downloader will let the user install a cog** when an *optional* privileged intent is missing.
 
-  | *The key* is one of the following privileged intent names: ``message_content``, ``members``, ``presences``.
+  | *The key of this dict* is one of the following privileged intent names: ``message_content``, ``members``, ``presences``.
   | The ``optional_privileged_intents`` key can only be specified when ``required_privileged_intents`` is present.
   | A privileged intent cannot be specified in both dicts.
   | A cog that "needs" the ``message_content`` intent *only* for its text-based commands MUST NOT list it in these dicts.
 
-  *The value* should be a statement explaining the reason the intent specified in the key is needed.
+  *The value of this dict* should be a statement explaining the reason the intent specified is needed.
   This statement should allow the user to understand what the intent is used for and *how* it is used
   such that they can describe it in their request for Privileged Intents sent to Discord.
   If you're aware of any specific caveats with what Discord accepts/rejects in the Privileged
@@ -99,12 +99,12 @@ Keys specific to the cog info.json (case sensitive)
   that can be used when requesting the Privileged Intents such as sample answers, screenshots,
   or videos, you may link them here.
 
-  | When the value ``{}``, the cog explicitly does not mark any intents for that field.
-  | When the key is not present (or the value is ``None``), the intents are considered unspecified.
-  | If the ``required_privileged_intents`` key is unspecified, the cog is assumed to require at
-    least one of ``message_content`` or ``members`` intents with an unknown reason. Downloader will
-    allow the cog to be installed but will warn users who are missing either of these intents that
-    the cog may fail to function.
+  | When the value of ``required_privileged_intents`` is ``{}``, the cog explicitly does not
+    require any intents.
+  | When ``required_privileged_intents`` not present (or the value is ``None``), the cog is assumed
+    to require at least one of ``message_content`` or ``members`` intents with an unknown reason.
+    Downloader will allow the cog to be installed but will warn users who are missing either of
+    these intents that the cog may fail to function.
 
   .. note::
 
