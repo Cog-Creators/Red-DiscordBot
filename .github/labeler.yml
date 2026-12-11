@@ -311,6 +311,8 @@
   # documentation configuration, extensions, scripts, templates, etc.
   - docs/conf.py
   - docs/_ext/**/*
+  - docs/_html/**/*
+  - docs/_static/**/*
   - docs/_html/robots.txt
   - docs/make.bat
   - docs/Makefile
