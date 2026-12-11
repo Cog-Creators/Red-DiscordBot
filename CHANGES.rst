@@ -1,9 +1,9 @@
 .. Red changelogs
 
 .. RED-CHANGELOG-BEGIN: 3.5.25
-.. RED-CHANGELOG-RELEASE-DATE: 2026-12-10
+.. RED-CHANGELOG-RELEASE-DATE: 2026-12-11
 
-Redbot 3.5.25 (2026-12-10)
+Redbot 3.5.25 (2026-12-11)
 ==========================
 
 .. changelog-contributors::
