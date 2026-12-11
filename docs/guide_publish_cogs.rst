@@ -80,9 +80,9 @@ Keys specific to the cog info.json (case sensitive)
 
 - | ``required_privileged_intents`` (dict mapping a privileged intent name to reason it's needed)
   | ``optional_privileged_intents`` (dict mapping a privileged intent name to reason it's needed) - Privileged intents
-  that affect this cog's ability to function. When the bot doesn't have all of the required privileged intents, it may not work correctly
-  (or outright refuse to load) and **Downloader will not allow the user to install it**. **Downloader will let the user install a cog**
-  when an optional privileged intent is missing.
+    that affect this cog's ability to function. When the bot doesn't have all of the required privileged intents, it may not work correctly
+    (or outright refuse to load) and **Downloader will not allow the user to install it**. **Downloader will let the user install a cog**
+    when an optional privileged intent is missing.
 
   | *The key* is one of the following privileged intent names: ``message_content``, ``members``, ``presences``.
   | Privileged intents present in ``required_privileged_intents`` cannot be present in the ``optional_privileged_intents``.
@@ -101,9 +101,9 @@ Keys specific to the cog info.json (case sensitive)
   | When the value ``{}``, the cog explicitly does not mark any intents for that field.
   | When the key is not present (or the value is ``None``), the intents are considered unspecified.
   | If the ``required_privileged_intents`` key is unspecified, the cog is assumed to require at
-  least one of ``message_content`` or ``members`` intents with an unknown reason. Downloader will
-  allow the cog to be installed but will warn users who are missing either of these intents that
-  the cog may fail to function.
+    least one of ``message_content`` or ``members`` intents with an unknown reason. Downloader will
+    allow the cog to be installed but will warn users who are missing either of these intents that
+    the cog may fail to function.
 
   .. note::
 
