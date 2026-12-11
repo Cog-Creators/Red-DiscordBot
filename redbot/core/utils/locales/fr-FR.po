@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2025-09-04 19:12+0000\n"
+"POT-Creation-Date: 2026-12-10 23:30+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -15,61 +15,69 @@ msgstr ""
 "X-Crowdin-File-ID: 197\n"
 "Language: fr_FR\n"
 
-#: redbot/core/utils/chat_formatting.py:654
+#: redbot/core/utils/__init__.py:618
+msgid "The cog requires the following privileged intents which are not enabled: "
+msgstr "Le cog nécessite les effets privilégiés suivants qui ne sont pas activés : "
+
+#: redbot/core/utils/__init__.py:621
+msgid "{intent_name} (reason: {reason})"
+msgstr ""
+
+#: redbot/core/utils/chat_formatting.py:656
 msgid "year"
 msgstr "an"
 
-#: redbot/core/utils/chat_formatting.py:654
+#: redbot/core/utils/chat_formatting.py:656
 msgid "years"
 msgstr "ans"
 
-#: redbot/core/utils/chat_formatting.py:655
+#: redbot/core/utils/chat_formatting.py:657
 msgid "month"
 msgstr "mois"
 
-#: redbot/core/utils/chat_formatting.py:655
+#: redbot/core/utils/chat_formatting.py:657
 msgid "months"
 msgstr "mois"
 
-#: redbot/core/utils/chat_formatting.py:656
+#: redbot/core/utils/chat_formatting.py:658
 msgid "day"
 msgstr "jour"
 
-#: redbot/core/utils/chat_formatting.py:656
+#: redbot/core/utils/chat_formatting.py:658
 msgid "days"
 msgstr "jours"
 
-#: redbot/core/utils/chat_formatting.py:657
+#: redbot/core/utils/chat_formatting.py:659
 msgid "hour"
 msgstr "heure"
 
-#: redbot/core/utils/chat_formatting.py:657
+#: redbot/core/utils/chat_formatting.py:659
 msgid "hours"
 msgstr "heures"
 
-#: redbot/core/utils/chat_formatting.py:658
+#: redbot/core/utils/chat_formatting.py:660
 msgid "minute"
 msgstr "minute"
 
-#: redbot/core/utils/chat_formatting.py:658
+#: redbot/core/utils/chat_formatting.py:660
 msgid "minutes"
 msgstr "minutes"
 
-#: redbot/core/utils/chat_formatting.py:659
+#: redbot/core/utils/chat_formatting.py:661
 msgid "second"
 msgstr "seconde"
 
-#: redbot/core/utils/chat_formatting.py:659
+#: redbot/core/utils/chat_formatting.py:661
 msgid "seconds"
 msgstr "secondes"
 
-#: redbot/core/utils/chat_formatting.py:667
+#: redbot/core/utils/chat_formatting.py:669
 msgid "negative"
-msgstr ""
+msgstr "negatif"
 
 #: redbot/core/utils/views.py:34
 msgid "Select a Page"
-msgstr ""
+msgstr "Sélectionner une page"
 
 #: redbot/core/utils/views.py:183
 msgid "Page {num}"
@@ -77,7 +85,7 @@ msgstr "Page {num}"
 
 #: redbot/core/utils/views.py:338 redbot/core/utils/views.py:702
 msgid "You are not authorized to interact with this."
-msgstr ""
+msgstr "Vous n'êtes pas autorisé à interagir avec cela."
 
 #: redbot/core/utils/views.py:380
 msgid "Set API Keys"
@@ -89,20 +97,21 @@ msgstr "Clés et jetons"
 
 #: redbot/core/utils/views.py:388
 msgid "Keys and tokens for {service}"
-msgstr ""
+msgstr "Clés et jetons pour {service}"
 
 #: redbot/core/utils/views.py:397
 msgid "Service"
-msgstr ""
+msgstr "Service"
 
 #: redbot/core/utils/views.py:438
 msgid "This modal is for bot owners only. Whoops!"
-msgstr ""
+msgstr "Ce modal est réservé aux propriétaires de bots. Oups !"
 
 #: redbot/core/utils/views.py:451
 msgid "{error_message}\n"
 "Please try again."
-msgstr ""
+msgstr "{error_message}\n"
+"Veuillez réessayer."
 
 #: redbot/core/utils/views.py:458 redbot/core/utils/views.py:465
 msgid "`{service}` API tokens have been set."
@@ -110,5 +119,5 @@ msgstr "`{service}` les tokens API ont été définis."
 
 #: redbot/core/utils/views.py:501
 msgid "This button is for bot owners only, oh well."
-msgstr ""
+msgstr "Ce bouton est réservé aux propriétaires de bot, oh bien."
 

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2025-08-10 21:55+0000\n"
+"POT-Creation-Date: 2026-12-09 20:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: Hindi\n"
 "MIME-Version: 1.0\n"
@@ -39,85 +39,85 @@ msgstr ""
 msgid "Mention spam (Autowarn)"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:82
+#: redbot/cogs/mod/kickban.py:83
 msgid "That user is not in a voice channel."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:89
+#: redbot/cogs/mod/kickban.py:90
 msgid "I require the {perms} permission(s) in that user's channel to do that."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:99
+#: redbot/cogs/mod/kickban.py:100
 msgid "You must have the {perms} permission(s) in that user's channel to use this command."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:121
+#: redbot/cogs/mod/kickban.py:122
 msgid "You must provide a reason for the ban."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:124 redbot/cogs/mod/kickban.py:487
-#: redbot/cogs/mod/kickban.py:664
+#: redbot/cogs/mod/kickban.py:125 redbot/cogs/mod/kickban.py:493
+#: redbot/cogs/mod/kickban.py:680
 msgid "Invalid days. Must be between 0 and 7."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:130 redbot/cogs/mod/kickban.py:638
+#: redbot/cogs/mod/kickban.py:131 redbot/cogs/mod/kickban.py:653
 msgid "I cannot let you do that. Self-harm is bad {}"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:135 redbot/cogs/mod/kickban.py:335
-#: redbot/cogs/mod/kickban.py:643 redbot/cogs/mod/kickban.py:750
-#: redbot/cogs/mod/kickban.py:840 redbot/cogs/mod/names.py:64
+#: redbot/cogs/mod/kickban.py:136 redbot/cogs/mod/kickban.py:341
+#: redbot/cogs/mod/kickban.py:659 redbot/cogs/mod/kickban.py:797
+#: redbot/cogs/mod/kickban.py:887 redbot/cogs/mod/names.py:64
 msgid "I cannot let you do that. You are not higher than the user in the role hierarchy."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:142 redbot/cogs/mod/kickban.py:343
-#: redbot/cogs/mod/kickban.py:651
+#: redbot/cogs/mod/kickban.py:143 redbot/cogs/mod/kickban.py:349
+#: redbot/cogs/mod/kickban.py:667
 msgid "I cannot do that due to Discord hierarchy rules."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:150
+#: redbot/cogs/mod/kickban.py:151
 msgid "You have been banned from {guild}."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:154 redbot/cogs/mod/kickban.py:354
-#: redbot/cogs/mod/kickban.py:686
+#: redbot/cogs/mod/kickban.py:155 redbot/cogs/mod/kickban.py:360
+#: redbot/cogs/mod/kickban.py:732
 msgid "**Reason**"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:155 redbot/cogs/mod/kickban.py:355
-#: redbot/cogs/mod/kickban.py:687
+#: redbot/cogs/mod/kickban.py:156 redbot/cogs/mod/kickban.py:361
+#: redbot/cogs/mod/kickban.py:733
 msgid "No reason was given."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:187 redbot/cogs/mod/kickban.py:504
+#: redbot/cogs/mod/kickban.py:186 redbot/cogs/mod/kickban.py:512
 msgid "User with ID {user_id} is already banned."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:198
+#: redbot/cogs/mod/kickban.py:203
 msgid "User with ID {user_id} was upgraded from a temporary to a permanent ban."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:214 redbot/cogs/mod/kickban.py:384
+#: redbot/cogs/mod/kickban.py:219 redbot/cogs/mod/kickban.py:390
 msgid "Done. That felt good."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:216 redbot/cogs/mod/kickban.py:363
+#: redbot/cogs/mod/kickban.py:221 redbot/cogs/mod/kickban.py:369
 msgid "I'm not allowed to do that."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:218 redbot/cogs/mod/kickban.py:578
+#: redbot/cogs/mod/kickban.py:223 redbot/cogs/mod/kickban.py:588
 msgid "User with ID {user_id} not found"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:228
+#: redbot/cogs/mod/kickban.py:233
 msgid "An unexpected error occurred."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:282
+#: redbot/cogs/mod/kickban.py:288
 msgid "Tempban finished"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:307
+#: redbot/cogs/mod/kickban.py:313
 #, docstring
 msgid "\n"
 "        Kick a user.\n\n"
@@ -131,19 +131,19 @@ msgid "\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:323
+#: redbot/cogs/mod/kickban.py:329
 msgid "You must provide a reason for the kick."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:328 redbot/cogs/mod/kickban.py:743
+#: redbot/cogs/mod/kickban.py:334 redbot/cogs/mod/kickban.py:790
 msgid "I cannot let you do that. Self-harm is bad {emoji}"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:350
+#: redbot/cogs/mod/kickban.py:356
 msgid "You have been kicked from {guild}."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:398
+#: redbot/cogs/mod/kickban.py:404
 #, docstring
 msgid "Ban a user from this server and optionally delete days of messages.\n\n"
 "        `days` is the amount of days of messages to cleanup on ban.\n\n"
@@ -158,7 +158,7 @@ msgid "Ban a user from this server and optionally delete days of messages.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:436
+#: redbot/cogs/mod/kickban.py:442
 #, docstring
 msgid "Mass bans user(s) from the server.\n\n"
 "        `days` is the amount of days of messages to cleanup on massban.\n\n"
@@ -170,37 +170,37 @@ msgid "Mass bans user(s) from the server.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:452
+#: redbot/cogs/mod/kickban.py:458
 msgid "You must provide a reason for the massban."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:456
+#: redbot/cogs/mod/kickban.py:462
 msgid "Banned {num} users from the server."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:460
+#: redbot/cogs/mod/kickban.py:466
 msgid "\n"
 "Errors:\n"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:463
+#: redbot/cogs/mod/kickban.py:469
 msgid "\n"
 "Following user IDs have been upgraded from a temporary to a permanent ban:\n"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:491
+#: redbot/cogs/mod/kickban.py:497
 msgid "I lack the permissions to do this."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:543 redbot/cogs/mod/kickban.py:547
+#: redbot/cogs/mod/kickban.py:551 redbot/cogs/mod/kickban.py:555
 msgid "Failed to ban user {user_id}: {reason}"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:583
+#: redbot/cogs/mod/kickban.py:593
 msgid "Could not ban user with ID {user_id}: missing permissions."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:616
+#: redbot/cogs/mod/kickban.py:626
 #, docstring
 msgid "Temporarily ban a user from this server.\n\n"
 "        `duration` is the amount of time the user should be banned for.\n"
@@ -215,108 +215,120 @@ msgid "Temporarily ban a user from this server.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:633
+#: redbot/cogs/mod/kickban.py:648
 msgid "You must provide a reason for the temporary ban."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:679
+#: redbot/cogs/mod/kickban.py:697
+msgid "User is already tempbanned (ban expires {relative_time}), do you want to proceed?"
+msgstr ""
+
+#: redbot/cogs/mod/kickban.py:702
+msgid "This will downgrade the ban to a tempban, do you want to proceed?"
+msgstr ""
+
+#: redbot/cogs/mod/kickban.py:708
+msgid "Okay, I will not be doing that then."
+msgstr ""
+
+#: redbot/cogs/mod/kickban.py:725
 msgid "You have been temporarily banned from {guild} until {date}."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:692
+#: redbot/cogs/mod/kickban.py:738
 msgid "Here is an invite for when your ban expires"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:712
+#: redbot/cogs/mod/kickban.py:759
 msgid "I can't do that for some reason."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:714
+#: redbot/cogs/mod/kickban.py:761
 msgid "Something went wrong while banning."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:726
+#: redbot/cogs/mod/kickban.py:773
 msgid "Done. Enough chaos for now."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:733
+#: redbot/cogs/mod/kickban.py:780
 #, docstring
 msgid "Kick a user and delete 1 day's worth of their messages."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:738
+#: redbot/cogs/mod/kickban.py:785
 msgid "You must provide a reason for the softban."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:764
+#: redbot/cogs/mod/kickban.py:811
 msgid "You have been banned and then unbanned as a quick way to delete your messages.\n"
 "You can now join the server again. {invite_link}"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:775
+#: redbot/cogs/mod/kickban.py:822
 msgid "My role is not high enough to softban that user."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:819
+#: redbot/cogs/mod/kickban.py:866
 msgid "Done. Enough chaos."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:827
+#: redbot/cogs/mod/kickban.py:874
 #, docstring
 msgid "Kick a member from a voice channel."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:829
+#: redbot/cogs/mod/kickban.py:876
 msgid "You must provide a reason for the voice kick."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:853
+#: redbot/cogs/mod/kickban.py:900
 msgid "I am unable to kick this member from the voice channel."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:856
+#: redbot/cogs/mod/kickban.py:903
 msgid "Something went wrong while attempting to kick that member."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:870
+#: redbot/cogs/mod/kickban.py:917
 msgid "User has been kicked from the voice channel."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:878
+#: redbot/cogs/mod/kickban.py:925
 #, docstring
 msgid "Unban a user from speaking and listening in the server's voice channels."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:880
+#: redbot/cogs/mod/kickban.py:927
 msgid "You must provide a reason for the voice unban."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:901
+#: redbot/cogs/mod/kickban.py:948
 msgid "That user isn't muted or deafened by the server."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:917
+#: redbot/cogs/mod/kickban.py:964
 msgid "User is now allowed to speak and listen in voice channels."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:923
+#: redbot/cogs/mod/kickban.py:970
 #, docstring
 msgid "Ban a user from speaking and listening in the server's voice channels."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:925
+#: redbot/cogs/mod/kickban.py:972
 msgid "You must provide a reason for the voice ban."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:948
+#: redbot/cogs/mod/kickban.py:995
 msgid "That user is already muted and deafened server-wide."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:962
+#: redbot/cogs/mod/kickban.py:1009
 msgid "User has been banned from speaking or listening in voice channels."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:971
+#: redbot/cogs/mod/kickban.py:1018
 #, docstring
 msgid "Unban a user from this server.\n\n"
 "        Requires specifying the target user's ID. To find this, you may either:\n"
@@ -325,37 +337,37 @@ msgid "Unban a user from this server.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:978
+#: redbot/cogs/mod/kickban.py:1025
 msgid "You must provide a reason for the unban."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:987
+#: redbot/cogs/mod/kickban.py:1034
 msgid "It seems that user isn't banned!"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:992
+#: redbot/cogs/mod/kickban.py:1039
 msgid "Something went wrong while attempting to unban that user."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:1006
+#: redbot/cogs/mod/kickban.py:1053
 msgid "Unbanned that user from this server."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:1012
+#: redbot/cogs/mod/kickban.py:1059
 msgid "I don't share another server with this user. I can't reinvite them."
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:1020
+#: redbot/cogs/mod/kickban.py:1067
 msgid "You've been unbanned from {server}.\n"
 "Here is an invite for that server: {invite_link}"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:1027
+#: redbot/cogs/mod/kickban.py:1074
 msgid "I failed to send an invite to that user. Perhaps you may be able to send it for me?\n"
 "Here's the invite link: {invite_link}"
 msgstr ""
 
-#: redbot/cogs/mod/kickban.py:1035
+#: redbot/cogs/mod/kickban.py:1082
 msgid "Something went wrong when attempting to send that user an invite. Here's the link so you can try: {invite_link}"
 msgstr ""
 
