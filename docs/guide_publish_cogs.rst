@@ -82,9 +82,9 @@ Keys specific to the cog info.json (case sensitive)
 - ``optional_privileged_intents`` (dict mapping a privileged intent name to reason it's needed)
 
   | Privileged intents that affect this cog's ability to function.
-  | When the bot doesn't have all of the required privileged intents, it may not work correctly
+  | When the bot doesn't have all of the *required* privileged intents, it may not work correctly
     (or outright refuse to load) and **Downloader will not allow the user to install it**.
-  | **Downloader will let the user install a cog** when an optional privileged intent is missing.
+  | **Downloader will let the user install a cog** when an *optional* privileged intent is missing.
 
   | *The key* is one of the following privileged intent names: ``message_content``, ``members``, ``presences``.
   | The ``optional_privileged_intents`` key can only be specified when ``required_privileged_intents`` is present.
