@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2025-03-04 22:39+0000\n"
+"POT-Creation-Date: 2026-05-28 16:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "MIME-Version: 1.0\n"
@@ -30,32 +30,32 @@ msgstr "Diese Funktionen enthält Befehle zum \"Aufräumen\" (Löschen) von Nach
 "    Dies ist eine Einschränkung der API.\n"
 "    "
 
-#: redbot/cogs/cleanup/cleanup.py:58
+#: redbot/cogs/cleanup/cleanup.py:55
 msgid "Try a smaller number instead."
 msgstr "Versuchen Sie stattdessen eine kleinere Zahl."
 
-#: redbot/cogs/cleanup/cleanup.py:61
+#: redbot/cogs/cleanup/cleanup.py:62
 msgid "Are you sure you want to delete {number} messages?"
 msgstr "Bist du dir sicher das {number} Nachrichten gelöscht werden?"
 
-#: redbot/cogs/cleanup/cleanup.py:75
+#: redbot/cogs/cleanup/cleanup.py:76
 msgid "Cancelled."
 msgstr "Abgebrochen."
 
-#: redbot/cogs/cleanup/cleanup.py:158
+#: redbot/cogs/cleanup/cleanup.py:159
 msgid "1 message was deleted."
 msgstr "1 Nachricht wurde gelöscht."
 
-#: redbot/cogs/cleanup/cleanup.py:161
+#: redbot/cogs/cleanup/cleanup.py:162
 msgid "{num} messages were deleted."
 msgstr "{num} Nachrichten wurden gelöscht."
 
-#: redbot/cogs/cleanup/cleanup.py:187
+#: redbot/cogs/cleanup/cleanup.py:188
 #, docstring
 msgid "Base command for deleting messages."
 msgstr "Basis-Befehl zum Löschen von Nachrichten."
 
-#: redbot/cogs/cleanup/cleanup.py:197
+#: redbot/cogs/cleanup/cleanup.py:198
 #, docstring
 msgid "Delete the last X messages matching the specified text in the current channel.\n\n"
 "        Example:\n"
@@ -74,7 +74,7 @@ msgstr "Lösche die letzten X-Nachrichten mit dem angegebenen Text im aktuellen 
 "        - `<delete_pinned>` Ob angepinnte Nachrichten gelöscht werden oder nicht. Standard ist False\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:257
+#: redbot/cogs/cleanup/cleanup.py:258
 #, docstring
 msgid "Delete the last X messages from a specified user in the current channel.\n\n"
 "        Examples:\n"
@@ -95,7 +95,7 @@ msgstr "Lösche die letzten X-Nachrichten eines bestimmten Benutzers im aktuelle
 "        - `<delete_pinned>` Ob angepinnte Nachrichten gelöscht werden oder nicht. Standard ist False\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:327
+#: redbot/cogs/cleanup/cleanup.py:328
 #, docstring
 msgid "Delete all messages after a specified message.\n\n"
 "        To get a message id, enable developer mode in Discord's\n"
@@ -116,11 +116,11 @@ msgstr "Alle Nachrichten nach einer bestimmten Nachricht löschen.\n\n"
 "        - `<delete_pinned>` Ob angepinnte Nachrichten gelöscht werden oder nicht. Standard ist False\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:348 redbot/cogs/cleanup/cleanup.py:403
+#: redbot/cogs/cleanup/cleanup.py:349 redbot/cogs/cleanup/cleanup.py:404
 msgid "Message not found."
 msgstr "Nachricht nicht gefunden."
 
-#: redbot/cogs/cleanup/cleanup.py:381
+#: redbot/cogs/cleanup/cleanup.py:382
 #, docstring
 msgid "Deletes X messages before the specified message.\n\n"
 "        To get a message id, enable developer mode in Discord's\n"
@@ -143,7 +143,7 @@ msgstr "Löscht X Nachrichten vor der angegebenen Nachricht.\n\n"
 "        - `<delete_pinned>` Ob angepinnte Nachrichten gelöscht werden oder nicht. Standard ist False\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:437
+#: redbot/cogs/cleanup/cleanup.py:438
 #, docstring
 msgid "Delete the messages between Message One and Message Two, providing the messages IDs.\n\n"
 "        The first message ID should be the older message and the second one the newer.\n\n"
@@ -164,7 +164,11 @@ msgstr "Löscht die Nachrichten zwischen Nachricht Eins und Nachricht Zwei und s
 "        - `<delete_pinned>` Ob angepinnte Nachrichten gelöscht werden oder nicht. Standard ist False\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:486
+#: redbot/cogs/cleanup/cleanup.py:457 redbot/cogs/cleanup/cleanup.py:463
+msgid "Could not find a message with the ID of {id}."
+msgstr "Konnte keine Nachricht mit der ID von {id} finden."
+
+#: redbot/cogs/cleanup/cleanup.py:487
 #, docstring
 msgid "Delete the last X messages in the current channel.\n\n"
 "        Example:\n"
@@ -181,7 +185,7 @@ msgstr "Lösche die letzten X-Nachrichten im aktuellen Kanal.\n\n"
 "        - `<delete_pinned>` Ob angepinnte Nachrichten gelöscht werden oder nicht. Standard ist False\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:525
+#: redbot/cogs/cleanup/cleanup.py:526
 #, docstring
 msgid "Clean up command messages and messages from the bot in the current channel.\n\n"
 "        Can only cleanup custom commands and alias commands if those cogs are loaded.\n\n"
@@ -196,7 +200,7 @@ msgstr "Bereinigen Sie Befehlsmeldungen und Nachrichten vom Bot im aktuellen Kan
 "        - `<delete_pinned>` Ob angepinnte Nachrichten gelöscht werden oder nicht. Standard ist False\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:614
+#: redbot/cogs/cleanup/cleanup.py:615
 #, docstring
 msgid "Clean up messages owned by the bot in the current channel.\n\n"
 "        By default, all messages are cleaned. If a second argument is specified,\n"
@@ -223,7 +227,7 @@ msgstr "Meldungen des Bots im aktuellen Kanal bereinigen.\n\n"
 "        - `<delete_pinned>` Ob angepinnte Nachrichten gelöscht werden oder nicht. Standard ist False\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:697
+#: redbot/cogs/cleanup/cleanup.py:698
 #, docstring
 msgid "Deletes duplicate messages in the channel from the last X messages and keeps only one copy.\n\n"
 "        Defaults to 50.\n\n"
@@ -236,12 +240,12 @@ msgstr "Löscht doppelte Nachrichten im Kanal aus den letzten X-Nachrichten und 
 "        - `<number>` Die Anzahl der Nachrichten, die auf Duplikate überprüft werden sollen. Muss eine positive Ganzzahl sein.\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:757
+#: redbot/cogs/cleanup/cleanup.py:758
 #, docstring
 msgid "Manage the settings for the cleanup command."
 msgstr "Verwalten Sie die Einstellungen für die Bereinigung Befehl."
 
-#: redbot/cogs/cleanup/cleanup.py:763
+#: redbot/cogs/cleanup/cleanup.py:764
 #, docstring
 msgid "Toggle clean up notification settings.\n\n"
 "        When enabled, a message will be sent per cleanup, showing how many messages were deleted.\n"
@@ -252,11 +256,11 @@ msgstr "Benachrichtigungseinstellungen ein-/ausschalten\n\n"
 "        Diese Nachricht wird nach 5 Sekunden gelöscht.\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:771
+#: redbot/cogs/cleanup/cleanup.py:772
 msgid "I will no longer notify of message deletions."
 msgstr "Ich werde keine Benachrichtigung bei Nachrichten Löschungen senden."
 
-#: redbot/cogs/cleanup/cleanup.py:774
+#: redbot/cogs/cleanup/cleanup.py:775
 msgid "I will now notify of message deletions."
 msgstr "Ich werde nun die Löschung der Nachricht melden."
 

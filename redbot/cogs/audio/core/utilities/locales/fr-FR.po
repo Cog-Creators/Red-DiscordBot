@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2025-09-26 17:45+0000\n"
+"POT-Creation-Date: 2026-12-11 03:18+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -30,7 +30,7 @@ msgid "Connection to Lavalink node has failed"
 msgstr "La connexion à Lavalink a échoué"
 
 #: redbot/cogs/audio/core/utilities/formatting.py:98
-#: redbot/cogs/audio/core/utilities/player.py:591
+#: redbot/cogs/audio/core/utilities/player.py:594
 #: redbot/cogs/audio/core/utilities/playlists.py:529
 msgid "Please check your console or logs for details."
 msgstr "Veuillez vérifier votre console ou les logs pour plus de détails."
@@ -50,28 +50,28 @@ msgid "Unable To Play Tracks"
 msgstr "Impossible de jouer des pistes"
 
 #: redbot/cogs/audio/core/utilities/formatting.py:116
-#: redbot/cogs/audio/core/utilities/player.py:442
-#: redbot/cogs/audio/core/utilities/player.py:524
+#: redbot/cogs/audio/core/utilities/player.py:445
+#: redbot/cogs/audio/core/utilities/player.py:527
 msgid "Queue size limit reached."
 msgstr "Limite de la file de lecture atteinte."
 
 #: redbot/cogs/audio/core/utilities/formatting.py:154
-#: redbot/cogs/audio/core/utilities/player.py:599
+#: redbot/cogs/audio/core/utilities/player.py:602
 msgid "Track Enqueued"
 msgstr "Piste ajoutée"
 
 #: redbot/cogs/audio/core/utilities/formatting.py:168
-#: redbot/cogs/audio/core/utilities/player.py:548
+#: redbot/cogs/audio/core/utilities/player.py:551
 msgid "This track is not allowed in this server."
 msgstr "Ce titre n'est pas autorisé sur le serveur."
 
 #: redbot/cogs/audio/core/utilities/formatting.py:185
-#: redbot/cogs/audio/core/utilities/player.py:570
+#: redbot/cogs/audio/core/utilities/player.py:573
 msgid "Track exceeds maximum length."
 msgstr "Cette piste dépasse la limite maximale."
 
 #: redbot/cogs/audio/core/utilities/formatting.py:200
-#: redbot/cogs/audio/core/utilities/player.py:602
+#: redbot/cogs/audio/core/utilities/player.py:605
 msgid "{time} until track playback: #{position} in queue"
 msgstr "{time} avant la lecture de la piste : #{position} dans la file d’attente"
 
@@ -117,10 +117,10 @@ msgstr " - Nom :   <{pname}>\n"
 " - Auteur : < {author} >\n\n"
 
 #: redbot/cogs/audio/core/utilities/local_tracks.py:109
-#: redbot/cogs/audio/core/utilities/player.py:234
-#: redbot/cogs/audio/core/utilities/player.py:244
-#: redbot/cogs/audio/core/utilities/player.py:326
-#: redbot/cogs/audio/core/utilities/player.py:650
+#: redbot/cogs/audio/core/utilities/player.py:237
+#: redbot/cogs/audio/core/utilities/player.py:247
+#: redbot/cogs/audio/core/utilities/player.py:329
+#: redbot/cogs/audio/core/utilities/player.py:653
 msgid "Invalid Environment"
 msgstr "Environnement invalide"
 
@@ -140,184 +140,184 @@ msgstr "{required_credits} {currency} requis, mais vous avez {bal}."
 msgid "music in {} servers"
 msgstr "musique dans {} serveurs"
 
-#: redbot/cogs/audio/core/utilities/player.py:135
-#: redbot/cogs/audio/core/utilities/player.py:139
-#: redbot/cogs/audio/core/utilities/player.py:144
+#: redbot/cogs/audio/core/utilities/player.py:138
+#: redbot/cogs/audio/core/utilities/player.py:142
+#: redbot/cogs/audio/core/utilities/player.py:147
 msgid "There's nothing in the queue."
 msgstr "Il n'y a rien dans la liste."
 
-#: redbot/cogs/audio/core/utilities/player.py:141
+#: redbot/cogs/audio/core/utilities/player.py:144
 msgid "Currently livestreaming {track}"
 msgstr "Actuellement en streaming {track}"
 
-#: redbot/cogs/audio/core/utilities/player.py:146
+#: redbot/cogs/audio/core/utilities/player.py:149
 msgid "{time} left on {track}"
 msgstr "{time} restant sur {track}"
 
-#: redbot/cogs/audio/core/utilities/player.py:154
-#: redbot/cogs/audio/core/utilities/player.py:189
+#: redbot/cogs/audio/core/utilities/player.py:157
+#: redbot/cogs/audio/core/utilities/player.py:192
 msgid "Track Skipped"
 msgstr "Piste passée"
 
-#: redbot/cogs/audio/core/utilities/player.py:167
+#: redbot/cogs/audio/core/utilities/player.py:170
 msgid "Track number must be equal to or greater than 1."
 msgstr "Le numéro de piste doit être égal ou supérieur à 1."
 
-#: redbot/cogs/audio/core/utilities/player.py:173
+#: redbot/cogs/audio/core/utilities/player.py:176
 msgid "There are only {queuelen} songs currently queued."
 msgstr "Il y a seulement {queuelen} musiques dans la liste d'attente, actuellement."
 
-#: redbot/cogs/audio/core/utilities/player.py:179
+#: redbot/cogs/audio/core/utilities/player.py:182
 msgid "{skip_to_track} Tracks Skipped"
 msgstr "{skip_to_track} pistes sautées"
 
-#: redbot/cogs/audio/core/utilities/player.py:235
+#: redbot/cogs/audio/core/utilities/player.py:238
 msgid "The owner needs to set the Spotify client ID and Spotify client secret, before Spotify URLs or codes can be used. \n"
 "See `{prefix}audioset spotifyapi` for instructions."
 msgstr "Le propriétaire doit rentrer le \"Client ID\" Spotify et le \"Client Secret\" Spotify avant de pouvoir utiliser les URL ou les codes Spotify. \n"
 "Voir `{prefix}audioset spotifyapi` pour les instructions."
 
-#: redbot/cogs/audio/core/utilities/player.py:245
+#: redbot/cogs/audio/core/utilities/player.py:248
 msgid "The owner needs to set the YouTube API key before Spotify URLs or codes can be used.\n"
 "See `{prefix}audioset youtubeapi` for instructions."
 msgstr "Le propriétaire doit définir la clé d'API YouTube avant de pouvoir utiliser les URLs ou les codes Spotify.\n"
 "Voir `{prefix}audioset youtubeapi` pour les instructions."
 
-#: redbot/cogs/audio/core/utilities/player.py:254
-#: redbot/cogs/audio/core/utilities/player.py:363
+#: redbot/cogs/audio/core/utilities/player.py:257
+#: redbot/cogs/audio/core/utilities/player.py:366
 #: redbot/cogs/audio/core/utilities/playlists.py:594
 msgid "Unable To Get Tracks"
 msgstr "Impossible d'obtenir les pistes"
 
-#: redbot/cogs/audio/core/utilities/player.py:255
-#: redbot/cogs/audio/core/utilities/player.py:364
+#: redbot/cogs/audio/core/utilities/player.py:258
+#: redbot/cogs/audio/core/utilities/player.py:367
 #: redbot/cogs/audio/core/utilities/playlists.py:595
 msgid "Wait until the playlist has finished loading."
 msgstr "Attendre jusqu'à ce que la playlist finisse de charger."
 
-#: redbot/cogs/audio/core/utilities/player.py:266
-#: redbot/cogs/audio/core/utilities/player.py:308
-#: redbot/cogs/audio/core/utilities/player.py:408
+#: redbot/cogs/audio/core/utilities/player.py:269
+#: redbot/cogs/audio/core/utilities/player.py:311
+#: redbot/cogs/audio/core/utilities/player.py:411
 #: redbot/cogs/audio/core/utilities/playlists.py:605
 #: redbot/cogs/audio/core/utilities/playlists.py:638
 msgid "Nothing found."
 msgstr "Aucun résultat."
 
-#: redbot/cogs/audio/core/utilities/player.py:269
-#: redbot/cogs/audio/core/utilities/player.py:310
-#: redbot/cogs/audio/core/utilities/player.py:423
+#: redbot/cogs/audio/core/utilities/player.py:272
+#: redbot/cogs/audio/core/utilities/player.py:313
+#: redbot/cogs/audio/core/utilities/player.py:426
 #: redbot/cogs/audio/core/utilities/playlists.py:607
 #: redbot/cogs/audio/core/utilities/playlists.py:640
 msgid "Track is not playable."
 msgstr "La piste n'est pas jouable."
 
-#: redbot/cogs/audio/core/utilities/player.py:270
-#: redbot/cogs/audio/core/utilities/player.py:311
-#: redbot/cogs/audio/core/utilities/player.py:425
+#: redbot/cogs/audio/core/utilities/player.py:273
+#: redbot/cogs/audio/core/utilities/player.py:314
+#: redbot/cogs/audio/core/utilities/player.py:428
 #: redbot/cogs/audio/core/utilities/playlists.py:608
 #: redbot/cogs/audio/core/utilities/playlists.py:641
 msgid "**{suffix}** is not a fully supported format and some tracks may not play."
 msgstr "**{suffix}** n'est pas un format supporté et certaines pistes peuvent ne pas être jouées."
 
-#: redbot/cogs/audio/core/utilities/player.py:300
-#: redbot/cogs/audio/core/utilities/player.py:393
-#: redbot/cogs/audio/core/utilities/player.py:657
+#: redbot/cogs/audio/core/utilities/player.py:303
+#: redbot/cogs/audio/core/utilities/player.py:396
+#: redbot/cogs/audio/core/utilities/player.py:660
 #: redbot/cogs/audio/core/utilities/playlists.py:425
 #: redbot/cogs/audio/core/utilities/playlists.py:626
 #: redbot/cogs/audio/core/utilities/playlists.py:655
 msgid "Unable to Get Track"
 msgstr "Impossible d'obtenir la piste"
 
-#: redbot/cogs/audio/core/utilities/player.py:301
+#: redbot/cogs/audio/core/utilities/player.py:304
 #: redbot/cogs/audio/core/utilities/playlists.py:426
 msgid "I'm unable to get a track from the Lavalink node at the moment, try again in a few minutes."
 msgstr "Je ne parviens actuellement pas à avoir une musique depuis Lavalink. Réessayez dans quelques minutes."
 
-#: redbot/cogs/audio/core/utilities/player.py:327
+#: redbot/cogs/audio/core/utilities/player.py:330
 msgid "The Spotify API key or client secret has not been set properly. \n"
 "Use `{prefix}audioset spotifyapi` for instructions."
 msgstr "La clé API de Spotify ou le secret client n'ont pas étés correctement définis. \n"
 "Utilisez `{prefix}audioset spotifyapi` pour connaître la marche à suivre."
 
-#: redbot/cogs/audio/core/utilities/player.py:351
+#: redbot/cogs/audio/core/utilities/player.py:354
 msgid "Unable To Find Tracks"
 msgstr "Impossible de trouver les pistes"
 
-#: redbot/cogs/audio/core/utilities/player.py:352
+#: redbot/cogs/audio/core/utilities/player.py:355
 msgid "This doesn't seem to be a supported Spotify URL or code."
 msgstr "Cela ne semble pas être une URL ou un code Spotify pris en charge."
 
-#: redbot/cogs/audio/core/utilities/player.py:378
+#: redbot/cogs/audio/core/utilities/player.py:381
 msgid "{query} is not an allowed query."
 msgstr "{query} n'est pas une requête autorisée."
 
-#: redbot/cogs/audio/core/utilities/player.py:394
+#: redbot/cogs/audio/core/utilities/player.py:397
 #: redbot/cogs/audio/core/utilities/playlists.py:627
 #: redbot/cogs/audio/core/utilities/playlists.py:656
 msgid "I'm unable to get a track from Lavalink node at the moment, try again in a few minutes."
 msgstr "Je ne parviens actuellement pas à me connecter à Lavalink pour l'instant. Réessayez dans quelques minutes."
 
-#: redbot/cogs/audio/core/utilities/player.py:416
+#: redbot/cogs/audio/core/utilities/player.py:419
 msgid "Local tracks will not work if the `Lavalink.jar` cannot see the track.\n"
 "This may be due to permissions or because Lavalink.jar is being run in a different machine than the local tracks."
 msgstr "Les pistes locales ne fonctionneront pas si `Lavalink.jar` ne peut pas voir la piste.\n"
 "Cela peut être dû à des permissions ou parce que Lavalink.jar est exécuté sur une machine différente de celle des pistes locales."
 
-#: redbot/cogs/audio/core/utilities/player.py:486
+#: redbot/cogs/audio/core/utilities/player.py:489
 msgid " {bad_tracks} tracks cannot be queued."
 msgstr " {bad_tracks} pistes ne peuvent pas être mises en attente."
 
-#: redbot/cogs/audio/core/utilities/player.py:492
+#: redbot/cogs/audio/core/utilities/player.py:495
 msgid "No Title"
 msgstr "Sans titre"
 
-#: redbot/cogs/audio/core/utilities/player.py:494
+#: redbot/cogs/audio/core/utilities/player.py:497
 msgid "Playlist Enqueued"
 msgstr "Playlist en file d’attente"
 
-#: redbot/cogs/audio/core/utilities/player.py:494
+#: redbot/cogs/audio/core/utilities/player.py:497
 msgid "Album Enqueued"
 msgstr "Album en attente"
 
-#: redbot/cogs/audio/core/utilities/player.py:502
+#: redbot/cogs/audio/core/utilities/player.py:505
 msgid "Added {num} tracks to the queue.{maxlength_msg}"
 msgstr "Ajout de {num} pistes à la file d'attente.{maxlength_msg}"
 
-#: redbot/cogs/audio/core/utilities/player.py:508
+#: redbot/cogs/audio/core/utilities/player.py:511
 msgid "{time} until start of playlist playback: starts at #{position} in queue"
 msgstr "{time} avant le début de la lecture de la playlist : commence à #{position} dans la liste"
 
-#: redbot/cogs/audio/core/utilities/player.py:588
+#: redbot/cogs/audio/core/utilities/player.py:591
 msgid "Nothing found"
 msgstr "Aucun résultat"
 
-#: redbot/cogs/audio/core/utilities/player.py:623
+#: redbot/cogs/audio/core/utilities/player.py:626
 msgid "Please wait, finding tracks..."
 msgstr "Veuillez patienter, recherche des pistes ..."
 
-#: redbot/cogs/audio/core/utilities/player.py:629
+#: redbot/cogs/audio/core/utilities/player.py:632
 msgid "Getting track {num}/{total}..."
 msgstr "Obtention de la piste {num}/{total}..."
 
-#: redbot/cogs/audio/core/utilities/player.py:630
+#: redbot/cogs/audio/core/utilities/player.py:633
 msgid "Matching track {num}/{total}..."
 msgstr "Piste correspondante {num}/{total}..."
 
-#: redbot/cogs/audio/core/utilities/player.py:631
+#: redbot/cogs/audio/core/utilities/player.py:634
 #: redbot/cogs/audio/core/utilities/playlists.py:341
 #: redbot/cogs/audio/core/utilities/playlists.py:414
 msgid "Loading track {num}/{total}..."
 msgstr "Chargement de piste {num}/{total} ..."
 
-#: redbot/cogs/audio/core/utilities/player.py:632
+#: redbot/cogs/audio/core/utilities/player.py:635
 msgid "Approximate time remaining: {seconds}"
 msgstr "Temps approximatif restant: {seconds}"
 
-#: redbot/cogs/audio/core/utilities/player.py:658
+#: redbot/cogs/audio/core/utilities/player.py:661
 msgid "I'm unable to get a track from Lavalink at the moment, try again in a few minutes."
 msgstr "Je ne parviens actuellement pas à me connecter à Lavalink pour l'instant. Réessayez dans quelques minutes."
 
-#: redbot/cogs/audio/core/utilities/player.py:667
+#: redbot/cogs/audio/core/utilities/player.py:670
 msgid "The connection was reset while loading the playlist."
 msgstr "La connexion a été réinitialisée lors du chargement de la playlist."
 
