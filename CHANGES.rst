@@ -38,7 +38,7 @@ Read before updating
         a remote cipher server and/or OAuth in the YT source, these can now be configured on the
         managed instance through ``[p]llset config cipherserver`` and ``[p]llset ytauth`` commands.
 
-#. Following operating systems are no longer supported as they have already reached their end of life:
+#. The following operating systems are no longer supported as they have already reached their end of life:
 
     - macOS 14 (Sonoma)
     - Fedora 42
@@ -88,7 +88,7 @@ Additions
 - |cool| **Core - Command-line Interfaces** - Added a ``redbot-setup restore`` command to restore Red from a backup created with ``redbot-setup backup`` (:issue:`2947`, :issue:`6709`)
 - |cool| **Core - Command-line Interfaces** - Added a ``redbot-update`` command for updating Red - it can present you with "Read before updating" section from changelogs (or the whole changelog), perform a cog update, make a temporary backup of your virtual environment and instances before performing the update, and it can perform steps necessary when upgrading to new major releases (e.g. updating from 3.5.25 to 3.6.0) like migrating Red to a newer Python version or checking cog compatibility with the new major release before performing the update (:issue:`3103`, :issue:`6710`, :issue:`6711`, :issue:`6734`, :issue:`6756`, :issue:`6765`, :issue:`6777`, :issue:`6779`)
 - |cool| **Cogs - Audio** - A remote cipher server can now be configured on cog's **managed** (internal) Lavalink instance with the ``[p]llset config cipherserver`` command, if a user needs it to be able to play tracks from YouTube (:issue:`6840`)
-- |cool| **Cogs - Audio** - The YouTube source on cog's **managed** (internal) Lavalink instance can now be configured to use OAuth for playback, if a user needs it to be able to play tracks from YouTube (:issue:`6842`)
+- |cool| **Cogs - Audio** - The YouTube source on cog's **managed** (internal) Lavalink instance can now be configured to use OAuth for playback if a user needs it to be able to play tracks from YouTube (:issue:`6842`)
 - |cool| **Cogs - Streams** - Added support for kick.com streams to the cog (:issue:`6240`, :issue:`6547`)
 - **Cogs - Trivia - Lists** - Added a trivia about chemistry (:issue:`4157`)
 - **Cogs - Warnings** - Added a ``[p]warnings server`` command to list all warnings in a server (:issue:`5164`, :issue:`5862`)
