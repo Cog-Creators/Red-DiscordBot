@@ -266,8 +266,6 @@ class DpyEvents(MixinMeta, metaclass=CompositeMetaClass):
         self._daily_global_playlist_cache.setdefault(
             self.bot.user.id, await self.config.daily_playlists()
         )
-        if self.local_folder_current_path is None:
-            self.local_folder_current_path = Path(await self.config.localpath())
 
         if ctx.command.callback.__name__ in DANGEROUS_COMMANDS and await ctx.bot.is_owner(
             ctx.author

@@ -875,6 +875,19 @@ class AudioAPIInterface:
         if results is None:
             results = LoadResult({"loadType": "LOAD_FAILED", "playlistInfo": {}, "tracks": []})
             valid_global_entry = False
+
+        # Just in case someone comes up with a creative input, we should make sure that Lavalink
+        # did not return a local track to our query when one was not requested as that would mean
+        # that LocalPath/Query must have rejected it as invalid during sanitization step.
+        if not query.is_local:
+            data = results._raw.copy()
+            data["tracks"] = [
+                track
+                for track in data["tracks"]
+                if track.get("info", {}).get("sourceName", "") != "local"
+            ]
+            results = LoadResult(data)
+
         update_global = (
             globaldb_toggle and not valid_global_entry and self.global_cache_api.has_api_key
         )
