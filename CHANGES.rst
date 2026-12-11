@@ -182,6 +182,7 @@ Fixes
 - **Core - Utils Package** - Fixed handling of the ``use_cached`` kwarg in `redbot.core.utils.tunnel.Tunnel.files_from_attach()` (:issue:`6806`)
 - **Core - Utils Package** - The `redbot.core.utils.tunnel.Tunnel.files_from_attach()` method now correctly copies attachment's spoiler status (:issue:`6806`)
 - **Core - Utils Package** - Fixed `pagify()` exceeding max page length when escaping mass mentions (:issue:`6817`, :issue:`6825`)
+- **Cogs - Dev** - Fixed bot token sanitization in ``[p]eval``, ``[p]repl``, and ``[p]debug`` commands (:issue:`6871`)
 
 Documentation changes
 ---------------------
