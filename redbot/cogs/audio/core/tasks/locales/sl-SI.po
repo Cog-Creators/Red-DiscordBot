@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2022-03-28 15:24+0000\n"
+"POT-Creation-Date: 2026-12-11 01:37+0000\n"
 "Last-Translator: \n"
 "Language-Team: Slovenian\n"
 "MIME-Version: 1.0\n"
@@ -15,15 +15,15 @@ msgstr ""
 "X-Crowdin-File-ID: 664\n"
 "Language: sl_SI\n"
 
-#: redbot/cogs/audio/core/tasks/startup.py:273
+#: redbot/cogs/audio/core/tasks/startup.py:274
 msgid "Couldn't get a valid track."
 msgstr "Ni bilo mogoče dobiti veljavne skladbe."
 
-#: redbot/cogs/audio/core/tasks/startup.py:281
+#: redbot/cogs/audio/core/tasks/startup.py:282
 msgid "Unable to Get Track"
 msgstr "Skladbe ni mogoče dobiti"
 
-#: redbot/cogs/audio/core/tasks/startup.py:282
+#: redbot/cogs/audio/core/tasks/startup.py:283
 msgid "I'm unable to get a track from the Lavalink node at the moment, try again in a few minutes."
 msgstr ""
 
