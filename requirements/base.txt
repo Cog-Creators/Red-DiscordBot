@@ -91,7 +91,7 @@ six==1.17.0
     # via python-dateutil
 textual==6.2.1
     # via -r base.in
-typing-extensions==4.13.2
+typing-extensions==4.16.0
     # via
     #   -r base.in
     #   multidict
