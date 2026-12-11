@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Dict, Tuple, Union
+from typing_extensions import sentinel
 
 from packaging.version import Version
 
@@ -16,17 +17,12 @@ if TYPE_CHECKING:
 __all__ = ("REPO_SCHEMA", "INSTALLABLE_SCHEMA", "update_mixin")
 
 
-class UseDefault:
-    """To be used as sentinel."""
-
-
-# sentinel value
-USE_DEFAULT = UseDefault()
+USE_DEFAULT = sentinel("USE_DEFAULT")
 RED_TAG_READY_PATTERN = re.compile(r"^red-(?:[3-9]|[1-9][0-9]+)\.(?:[1-9][0-9]*)-ready$")
 
 
 def ensure_tuple_of_str(
-    info_file: Path, key_name: str, value: Union[Any, UseDefault]
+    info_file: Path, key_name: str, value: Union[Any, USE_DEFAULT]
 ) -> Tuple[str, ...]:
     default: Tuple[str, ...] = ()
     if value is USE_DEFAULT:
@@ -53,7 +49,7 @@ def ensure_tuple_of_str(
     return tuple(value)
 
 
-def ensure_str(info_file: Path, key_name: str, value: Union[Any, UseDefault]) -> str:
+def ensure_str(info_file: Path, key_name: str, value: Union[Any, USE_DEFAULT]) -> str:
     default = ""
     if value is USE_DEFAULT:
         return default
@@ -71,7 +67,7 @@ def ensure_str(info_file: Path, key_name: str, value: Union[Any, UseDefault]) ->
 
 def create_ensure_red_version(default: Version) -> EnsureCallable:
     def ensure_red_version(
-        info_file: Path, key_name: str, value: Union[Any, UseDefault]
+        info_file: Path, key_name: str, value: Union[Any, USE_DEFAULT]
     ) -> Version:
         if value is USE_DEFAULT:
             return default
@@ -100,7 +96,7 @@ def create_ensure_red_version(default: Version) -> EnsureCallable:
 
 
 def ensure_python_version(
-    info_file: Path, key_name: str, value: Union[Any, UseDefault]
+    info_file: Path, key_name: str, value: Union[Any, USE_DEFAULT]
 ) -> Version:
     default = Version("3.5.1")
     if value is USE_DEFAULT:
@@ -138,7 +134,7 @@ def ensure_python_version(
 
 
 def ensure_bool(
-    info_file: Path, key_name: str, value: Union[Any, UseDefault], *, default: bool = False
+    info_file: Path, key_name: str, value: Union[Any, USE_DEFAULT], *, default: bool = False
 ) -> bool:
     if value is USE_DEFAULT:
         return default
@@ -155,7 +151,7 @@ def ensure_bool(
 
 
 def ensure_required_cogs_mapping(
-    info_file: Path, key_name: str, value: Union[Any, UseDefault]
+    info_file: Path, key_name: str, value: Union[Any, USE_DEFAULT]
 ) -> Dict[str, str]:
     default: Dict[str, str] = {}
     if value is USE_DEFAULT:
@@ -184,7 +180,7 @@ def ensure_required_cogs_mapping(
 
 
 def ensure_installable_type(
-    info_file: Path, key_name: str, value: Union[Any, UseDefault]
+    info_file: Path, key_name: str, value: Union[Any, USE_DEFAULT]
 ) -> installable.InstallableType:
     default = installable.InstallableType.COG
     if value is USE_DEFAULT:
@@ -206,7 +202,7 @@ def ensure_installable_type(
 
 
 def ensure_privileged_intents(
-    info_file: Path, key_name: str, value: Union[Any, UseDefault]
+    info_file: Path, key_name: str, value: Union[Any, USE_DEFAULT]
 ) -> Union[installable.PrivilegedIntents, None]:
     default = None
     if value is USE_DEFAULT:
@@ -244,7 +240,7 @@ def ensure_privileged_intents(
     return valid_privileged_intents
 
 
-def ensure_tags(info_file: Path, key_name: str, value: Union[Any, UseDefault]) -> Tuple[str, ...]:
+def ensure_tags(info_file: Path, key_name: str, value: Union[Any, USE_DEFAULT]) -> Tuple[str, ...]:
     default: Tuple[str, ...] = ()
     if value is USE_DEFAULT:
         return default
@@ -286,7 +282,7 @@ def ensure_tags(info_file: Path, key_name: str, value: Union[Any, UseDefault]) -
     return tuple(value)
 
 
-EnsureCallable = Callable[[Path, str, Union[Any, UseDefault]], Any]
+EnsureCallable = Callable[[Path, str, Union[Any, USE_DEFAULT]], Any]
 SchemaType = Dict[str, EnsureCallable]
 
 REPO_SCHEMA: SchemaType = {
