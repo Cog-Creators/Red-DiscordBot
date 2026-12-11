@@ -245,7 +245,7 @@ class Updater:
                 common.print_with_prefix_column(
                     common.ICON_INFO,
                     "There are no non-major updates available.\n",
-                    "There is a new major version available: ",
+                    "There is a new major release available: ",
                     Text(str(self.metadata.latest_major.version), style="bold"),
                 )
             return
@@ -421,8 +421,8 @@ class Updater:
                 common.ICON_ERROR,
                 "The latest version of Red requires a different Python version (",
                 Text(str(self.latest.requires_python), style="bold"),
-                ") from the version of the interpreter passed to with the --new-python-interpreter"
-                " option (",
+                ") from the version of the interpreter passed to the command with"
+                " the --new-python-interpreter option (",
                 Text(str(self.metadata.interpreter_version), style="bold"),
                 ")",
             )

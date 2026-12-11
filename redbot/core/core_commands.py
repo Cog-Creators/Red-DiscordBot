@@ -384,6 +384,20 @@ class CoreLogic:
         return is_owner or is_invite_public
 
 
+def _dm_or_admin_or_permissions():
+    async def predicate(ctx: commands.Context) -> bool:
+        if ctx.guild is None:
+            return True
+        author = ctx.author
+        if await ctx.bot.is_owner(author):
+            return True
+        if ctx.permissions.manage_guild or await ctx.bot.is_admin(author):
+            return True
+        return False
+
+    return commands.check(predicate)
+
+
 @i18n.cog_i18n(_)
 class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
     """
@@ -4187,8 +4201,8 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         else:
             await ctx.send(_("Prefixes set."))
 
+    @_dm_or_admin_or_permissions()
     @_set.command(name="serverprefix", aliases=["serverprefixes"])
-    @commands.admin_or_permissions(manage_guild=True)
     async def _set_serverprefix(
         self, ctx: commands.Context, server: Optional[discord.Guild], *prefixes: str
     ):
@@ -4210,11 +4224,29 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         - `[server]` - The server to set the prefix for. Defaults to current server.
         - `[prefixes...]` - The prefixes the bot will respond to on this server. Leave blank to clear server prefixes.
         """
-        if server is None:
-            server = ctx.guild
+        guild = ctx.guild if server is None else server
+        if not await ctx.bot.is_owner(ctx.author):
+            try:
+                author = (
+                    ctx.author
+                    if server is None
+                    else await ctx.bot.get_or_fetch_member(guild, ctx.author.id)
+                )
+            except discord.NotFound:
+                await ctx.send(_("You do not appear to be a member of the specified server."))
+                return
+
+            if not (author.guild_permissions.manage_guild or await ctx.bot.is_admin(author)):
+                await ctx.send(
+                    _(
+                        "You need to have Manage Guild permission or have an admin role"
+                        " in the server you're trying to set the server prefix for."
+                    )
+                )
+                return
 
         if not prefixes:
-            await ctx.bot.set_prefixes(guild=server, prefixes=[])
+            await ctx.bot.set_prefixes(guild=guild, prefixes=[])
             await ctx.send(_("Server prefixes have been reset."))
             return
         if any(prefix.startswith("/") for prefix in prefixes):
@@ -4229,7 +4261,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
             await ctx.send(_("You cannot have a prefix longer than 25 characters."))
             return
         prefixes = sorted(prefixes, reverse=True)
-        await ctx.bot.set_prefixes(guild=server, prefixes=prefixes)
+        await ctx.bot.set_prefixes(guild=guild, prefixes=prefixes)
         if len(prefixes) == 1:
             await ctx.send(_("Server prefix set."))
         else:

@@ -167,10 +167,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Get base branch
+        id: get-base-branch
         env:
           TAG_BASE_BRANCH: ${{ github.event.base_ref }}
         run: |
-          echo "BASE_BRANCH=${TAG_BASE_BRANCH#'refs/heads/'}" >> $GITHUB_ENV
+          echo "base_branch=${TAG_BASE_BRANCH#'refs/heads/'}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/create-github-app-token@v3
         id: app-token
@@ -182,7 +183,7 @@ jobs:
 
       - uses: actions/checkout@v7
         with:
-          ref: ${{ env.BASE_BRANCH }}
+          ref: ${{ steps.get-base-branch.outputs.base_branch }}
           token: ${{ steps.app-token.outputs.token }}
           persist-credentials: true
 
@@ -219,6 +220,7 @@ jobs:
 
       - name: Create the pull request
         env:
+          BASE_BRANCH: ${{ steps.get-base-branch.outputs.base_branch }}
           PR_BODY: |
             This is an automated PR.
             Please ensure that there are no errors or invalid files are in the PR.

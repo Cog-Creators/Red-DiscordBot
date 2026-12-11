@@ -5,6 +5,8 @@ build:
   tools:
     python: "3.8"
   jobs:
+    post_checkout:
+      - git fetch --force origin 'refs/tags/*:refs/tags/*'
     install:
       - pip install .[doc]
     post_build:

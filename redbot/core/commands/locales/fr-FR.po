@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2024-12-24 02:23+0000\n"
+"POT-Creation-Date: 2026-05-23 06:25+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -15,51 +15,51 @@ msgstr ""
 "X-Crowdin-File-ID: 188\n"
 "Language: fr_FR\n"
 
-#: redbot/core/commands/converter.py:90
+#: redbot/core/commands/converter.py:92
 msgid "`{unit}` is not a valid unit of time for this command"
 msgstr "`{unit}` n'est pas une unité de temps valide pour cette commande"
 
-#: redbot/core/commands/converter.py:151 redbot/core/commands/converter.py:219
+#: redbot/core/commands/converter.py:153 redbot/core/commands/converter.py:221
 msgid "The time set is way too high, consider setting something reasonable."
 msgstr "Le temps fixé est beaucoup trop élevé, envisager de configurer quelque chose de raisonnable."
 
-#: redbot/core/commands/converter.py:155
+#: redbot/core/commands/converter.py:157
 msgid "This amount of time is too large for this command. (Maximum: {maximum})"
 msgstr "Ce temps est trop grand pour cette commande. (Maximum : {maximum})"
 
-#: redbot/core/commands/converter.py:159 redbot/core/commands/converter.py:168
+#: redbot/core/commands/converter.py:161 redbot/core/commands/converter.py:170
 msgid "0 seconds"
-msgstr ""
+msgstr "0 secondes"
 
-#: redbot/core/commands/converter.py:164
+#: redbot/core/commands/converter.py:166
 msgid "This amount of time is too small for this command. (Minimum: {minimum})"
 msgstr "Ce temps est trop petit pour cette commande. (Minimum : {minimum})"
 
-#: redbot/core/commands/converter.py:256
+#: redbot/core/commands/converter.py:261
 msgid "'{input}' doesn't look like a valid user ID."
 msgstr "'{input}' ne ressemble pas à un identifiant d'utilisateur valide."
 
-#: redbot/core/commands/converter.py:279
+#: redbot/core/commands/converter.py:287
 msgid "`{arg}` is not a number."
 msgstr "`{arg}` n'est pas un nombre."
 
-#: redbot/core/commands/converter.py:281
+#: redbot/core/commands/converter.py:289
 msgid "`{arg}` is not a finite number."
 msgstr "`{arg}` n'est pas un nombre fini."
 
-#: redbot/core/commands/converter.py:304
+#: redbot/core/commands/converter.py:315
 msgid "Missing a key or value."
 msgstr "Une clé ou une valeur est manquante."
 
-#: redbot/core/commands/converter.py:310
+#: redbot/core/commands/converter.py:321
 msgid "Unexpected key `{key}`."
 msgstr "Clé inattendue `{key}`."
 
-#: redbot/core/commands/converter.py:544
+#: redbot/core/commands/converter.py:564
 msgid "Command \"{arg}\" not found."
 msgstr "Commande \"{arg}\" non trouvée."
 
-#: redbot/core/commands/converter.py:554
+#: redbot/core/commands/converter.py:577
 msgid "Cog \"{arg}\" not found."
 msgstr "Cog \"{arg}\" non trouvé."
 
@@ -83,7 +83,7 @@ msgstr "\n"
 
 #: redbot/core/commands/help.py:145
 msgid "Yes, reactions"
-msgstr "Oui, les réactions"
+msgstr "Oui, réactions"
 
 #: redbot/core/commands/help.py:146
 msgid "Yes, buttons"
@@ -95,7 +95,7 @@ msgstr "Oui, les boutons avec le menu de sélection"
 
 #: redbot/core/commands/help.py:148
 msgid "Yes, select menu only"
-msgstr "Oui, sélectionner le menu uniquement"
+msgstr "Oui, menu de sélection uniquement"
 
 #: redbot/core/commands/help.py:152
 msgid "Maximum characters per page: {page_char_limit}\n"
@@ -125,11 +125,11 @@ msgstr "Tapez {command1} pour plus d'informations sur une commande. Vous pouvez 
 
 #: redbot/core/commands/help.py:358
 msgid "Syntax:\n"
-msgstr ""
+msgstr "Syntaxe :\n"
 
 #: redbot/core/commands/help.py:360
 msgid "Aliases"
-msgstr "Alias"
+msgstr "Aliases"
 
 #: redbot/core/commands/help.py:360
 msgid "Alias"
@@ -137,11 +137,11 @@ msgstr "Alias"
 
 #: redbot/core/commands/help.py:381
 msgid "{aliases} and {number} more aliases."
-msgstr "{aliases} et {number} plus d'alias."
+msgstr "{aliases} et {number} alias supplémentaires."
 
 #: redbot/core/commands/help.py:385
 msgid "{aliases} and one more alias."
-msgstr "{aliases} et un autre alias."
+msgstr "{aliases} et un alias de plus."
 
 #: redbot/core/commands/help.py:432 redbot/core/commands/help.py:434
 #: redbot/core/commands/help.py:446
@@ -155,7 +155,7 @@ msgstr " (suite)"
 #: redbot/core/commands/help.py:508 redbot/core/commands/help.py:768
 #: redbot/core/commands/help.py:783 redbot/core/commands/help.py:804
 msgid "{ctx.me.display_name} Help Menu"
-msgstr "{ctx.me.display_name} Menu Aide"
+msgstr "{ctx.me.display_name} Menu d'Aide"
 
 #: redbot/core/commands/help.py:555
 msgid "*Page {page_num} of {page_count}*\n"
@@ -185,11 +185,15 @@ msgstr "Sujet d'aide pour {command_name} introuvable."
 msgid "Command {command_name} has no subcommand named {not_found}."
 msgstr "La commande {command_name} n'a pas de sous-commande nommée {not_found}."
 
-#: redbot/core/commands/help.py:903
+#: redbot/core/commands/help.py:904
 msgid "I couldn't send the help message to you in DM. Either you blocked me or you disabled DMs in this server."
-msgstr "Je n'ai pas pu vous envoyer le message d'aide en MP. Soit vous m'avez bloqué, soit vous avez désactivé les DMs dans ce serveur."
+msgstr "Je n'ai pas pu vous envoyer le message d'aide en DM. Soit vous m'avez bloqué, soit vous avez désactivé les DM sur ce serveur."
 
-#: redbot/core/commands/help.py:939
+#: redbot/core/commands/help.py:914
+msgid "I have sent the help message to your DMs."
+msgstr "J'ai envoyé le message d'aide à vos MPs."
+
+#: redbot/core/commands/help.py:944
 #, docstring
 msgid "\n"
 "    I need somebody\n"
@@ -198,9 +202,9 @@ msgid "\n"
 "    (Help!)\n"
 "    "
 msgstr "\n"
-"    I need somebody\n"
-"    (Help) not just anybody\n"
-"    (Help) you know I need someone\n"
-"    (Help!)\n"
+"J'ai besoin de quelqu'un\n"
+"(Aide) pas n'importe qui\n"
+"(Aide) tu sais que j'ai besoin de quelqu'un\n"
+"(Aide!)\n"
 "    "
 

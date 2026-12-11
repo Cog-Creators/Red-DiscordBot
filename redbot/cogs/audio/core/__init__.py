@@ -103,6 +103,7 @@ class Audio(
             url_keyword_blacklist=[],
             url_keyword_whitelist=[],
             java_exc_path="java",
+            yt_oauth_refresh_tokens={},
             **DEFAULT_LAVALINK_YAML,
             **DEFAULT_LAVALINK_SETTINGS,
         )

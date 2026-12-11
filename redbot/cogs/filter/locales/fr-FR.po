@@ -90,7 +90,7 @@ msgstr "La liste de filtres pour ce serveur est vide."
 
 #: redbot/cogs/filter/filter.py:164
 msgid "Are you sure you want to clear this server's filter list?"
-msgstr ""
+msgstr "Êtes-vous sûr de vouloir effacer la liste de filtres de ce serveur ?"
 
 #: redbot/cogs/filter/filter.py:170 redbot/cogs/filter/filter.py:227
 msgid "You took too long to respond."
@@ -111,7 +111,7 @@ msgstr "Envoie la liste des mots filtrés sur ce serveur."
 
 #: redbot/cogs/filter/filter.py:186
 msgid "There are no current words setup to be filtered in this server."
-msgstr ""
+msgstr "Il n'y a pas de configuration de mots à filtrer dans ce serveur."
 
 #: redbot/cogs/filter/filter.py:189
 msgid "Filtered in this server:"
@@ -126,7 +126,9 @@ msgstr "Je ne peux pas vous envoyer de messages privé."
 msgid "Base command to add or remove words from the channel filter.\n\n"
 "        Use double quotes to add or remove sentences.\n"
 "        "
-msgstr ""
+msgstr "Commande de base pour ajouter ou supprimer des mots du filtre de canal.\n\n"
+"        Utilisez des guillemets doubles pour ajouter ou supprimer des phrases.\n"
+"        "
 
 #: redbot/cogs/filter/filter.py:206
 #, docstring

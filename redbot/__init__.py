@@ -289,6 +289,15 @@ class VersionInfo:
         return version("Red-DiscordBot")
 
 
+def _install_meteorjson_orjson():
+    # .pth/.start files may not run depending on how someone starts Python
+    # so let's install it ourselves
+    if _sys.version_info >= (3, 10):
+        import _meteorjson_orjson
+
+        _meteorjson_orjson.install()
+
+
 def _ensure_no_colorama():
     # a hacky way to ensure that nothing initialises colorama
     # if we're not running with legacy Windows command line mode
@@ -320,12 +329,13 @@ def _update_logger_class():
 def _early_init():
     # This function replaces logger so we preferably (though not necessarily) want that to happen
     # before importing anything that calls `logging.getLogger()`, i.e. `asyncio`.
+    _install_meteorjson_orjson()
     _update_logger_class()
     _ensure_no_colorama()
 
 
 # This is bumped automatically by release workflow (`.github/workflows/scripts/bump_version.py`)
-_VERSION = "3.5.25.dev1"
+_VERSION = "3.6.0.dev1"
 
 __version__, version_info = VersionInfo._get_version()
 

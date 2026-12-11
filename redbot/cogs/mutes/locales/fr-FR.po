@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2024-04-21 01:02+0000\n"
+"POT-Creation-Date: 2026-11-12 09:41+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -19,7 +19,7 @@ msgstr ""
 msgid "`{unit}` is not a valid unit of time for this command"
 msgstr "`{unit}` n'est pas une unité de temps valide pour cette commande"
 
-#: redbot/cogs/mutes/converters.py:65 redbot/cogs/mutes/mutes.py:1016
+#: redbot/cogs/mutes/converters.py:65 redbot/cogs/mutes/mutes.py:1063
 msgid "The time provided is too long; use a more reasonable time."
 msgstr ""
 
@@ -96,165 +96,188 @@ msgstr "\n"
 "    Mute les utilisateurs temporairement ou indéfiniment.\n"
 "    "
 
-#: redbot/cogs/mutes/mutes.py:332 redbot/cogs/mutes/mutes.py:344
-#: redbot/cogs/mutes/mutes.py:348 redbot/cogs/mutes/mutes.py:439
-#: redbot/cogs/mutes/mutes.py:456 redbot/cogs/mutes/mutes.py:510
-#: redbot/cogs/mutes/mutes.py:530 redbot/cogs/mutes/mutes.py:535
+#: redbot/cogs/mutes/mutes.py:346 redbot/cogs/mutes/mutes.py:358
+#: redbot/cogs/mutes/mutes.py:362 redbot/cogs/mutes/mutes.py:453
+#: redbot/cogs/mutes/mutes.py:470 redbot/cogs/mutes/mutes.py:524
+#: redbot/cogs/mutes/mutes.py:544 redbot/cogs/mutes/mutes.py:553
 msgid "Automatic unmute"
 msgstr "Démute automatique"
 
-#: redbot/cogs/mutes/mutes.py:348 redbot/cogs/mutes/mutes.py:456
-#: redbot/cogs/mutes/mutes.py:657 redbot/cogs/mutes/mutes.py:1510
-#: redbot/cogs/mutes/mutes.py:1584
+#: redbot/cogs/mutes/mutes.py:362 redbot/cogs/mutes/mutes.py:470
+#: redbot/cogs/mutes/mutes.py:684 redbot/cogs/mutes/mutes.py:1557
+#: redbot/cogs/mutes/mutes.py:1631
 msgid "Server unmute"
 msgstr "Démuter le serveur"
 
-#: redbot/cogs/mutes/mutes.py:357
+#: redbot/cogs/mutes/mutes.py:371
 msgid "I am unable to unmute {user} for the following reason:\n"
 "{reason}"
 msgstr "Je ne suis pas en mesure de démute {user} pour la raison suivante :\n"
 "{reason}"
 
-#: redbot/cogs/mutes/mutes.py:443
+#: redbot/cogs/mutes/mutes.py:457
 msgid "\n"
 "Unmuted in channels: "
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:469
+#: redbot/cogs/mutes/mutes.py:483
 msgid "{member} could not be unmuted for the following reasons:\n"
 msgstr "Le micro de {member} ne peut être rétabli pour les raisons suivantes :\n"
 
-#: redbot/cogs/mutes/mutes.py:473
+#: redbot/cogs/mutes/mutes.py:487
 msgid "{reason} In the following channels: {channels}\n"
 msgstr "{reason} dans les canaux suivants : {channels}\n"
 
-#: redbot/cogs/mutes/mutes.py:519 redbot/cogs/mutes/mutes.py:734
+#: redbot/cogs/mutes/mutes.py:533 redbot/cogs/mutes/mutes.py:763
 #: redbot/cogs/mutes/voicemutes.py:224
 msgid "Voice unmute"
 msgstr "Rétablir la voix"
 
-#: redbot/cogs/mutes/mutes.py:522 redbot/cogs/mutes/mutes.py:737
-#: redbot/cogs/mutes/mutes.py:1653
+#: redbot/cogs/mutes/mutes.py:536 redbot/cogs/mutes/mutes.py:766
+#: redbot/cogs/mutes/mutes.py:1700
 msgid "Channel unmute"
 msgstr "Rétablir le son du canal"
 
-#: redbot/cogs/mutes/mutes.py:539
+#: redbot/cogs/mutes/mutes.py:558
 msgid "I am unable to unmute {user} in {channel} for the following reason:\n"
 "{reason}"
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:580
+#: redbot/cogs/mutes/mutes.py:604
 msgid "Unknown"
 msgstr "Inconnu"
 
-#: redbot/cogs/mutes/mutes.py:585
+#: redbot/cogs/mutes/mutes.py:609
 msgid "No reason provided."
 msgstr "Aucune raison n'a été fournie."
 
-#: redbot/cogs/mutes/mutes.py:595
+#: redbot/cogs/mutes/mutes.py:619
 msgid "Until"
 msgstr "Jusqu'à"
 
-#: redbot/cogs/mutes/mutes.py:596
+#: redbot/cogs/mutes/mutes.py:620
 msgid "Duration"
 msgstr "Durée"
 
-#: redbot/cogs/mutes/mutes.py:597
+#: redbot/cogs/mutes/mutes.py:621
 msgid "Guild"
 msgstr "Serveur"
 
-#: redbot/cogs/mutes/mutes.py:599
+#: redbot/cogs/mutes/mutes.py:623
 msgid "Moderator"
 msgstr "Modérateur"
 
-#: redbot/cogs/mutes/mutes.py:607
+#: redbot/cogs/mutes/mutes.py:631
 msgid "Moderator:"
 msgstr "Modérateur :"
 
-#: redbot/cogs/mutes/mutes.py:609
+#: redbot/cogs/mutes/mutes.py:633
 msgid "Until:"
 msgstr "Jusqu'à :"
 
-#: redbot/cogs/mutes/mutes.py:609
+#: redbot/cogs/mutes/mutes.py:633
 msgid "Duration:"
 msgstr "Durée :"
 
-#: redbot/cogs/mutes/mutes.py:613
+#: redbot/cogs/mutes/mutes.py:637
 msgid "Guild:"
 msgstr "Guilde :"
 
-#: redbot/cogs/mutes/mutes.py:652 redbot/cogs/mutes/mutes.py:657
+#: redbot/cogs/mutes/mutes.py:676 redbot/cogs/mutes/mutes.py:685
 msgid "Manually removed mute role"
 msgstr "Rôle muet enlevé manuellement"
 
-#: redbot/cogs/mutes/mutes.py:672 redbot/cogs/mutes/mutes.py:681
+#: redbot/cogs/mutes/mutes.py:701 redbot/cogs/mutes/mutes.py:710
 msgid "Manually applied mute role"
 msgstr "Rôle muet appliqué manuellement"
 
-#: redbot/cogs/mutes/mutes.py:681 redbot/cogs/mutes/mutes.py:1280
+#: redbot/cogs/mutes/mutes.py:710 redbot/cogs/mutes/mutes.py:1327
 msgid "Server mute"
 msgstr "Couper le son du serveur"
 
-#: redbot/cogs/mutes/mutes.py:744 redbot/cogs/mutes/mutes.py:753
+#: redbot/cogs/mutes/mutes.py:773 redbot/cogs/mutes/mutes.py:783
 msgid "Manually removed channel overwrites"
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:785
+#: redbot/cogs/mutes/mutes.py:815
 msgid "Previously muted in this server."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:791
+#: redbot/cogs/mutes/mutes.py:821
 #, docstring
 msgid "Mute settings."
 msgstr "Paramètres de mise en sourdine."
 
-#: redbot/cogs/mutes/mutes.py:798
+#: redbot/cogs/mutes/mutes.py:828
 #, docstring
-msgid "Set whether mute notifications should be sent to users in DMs."
-msgstr ""
+msgid "Set whether mute notifications should be sent to users in DMs.\n\n"
+"        This is independent of `[p]muteset sendunmutedm` which controls unmute DMs."
+msgstr "Définit si les notifications de muet doivent être envoyées aux utilisateurs en DMs.\n\n"
+"        Ceci est indépendant de `[p]muteset sendunmutedm` qui contrôle les DMs."
 
-#: redbot/cogs/mutes/mutes.py:801
+#: redbot/cogs/mutes/mutes.py:833
 msgid "I will now try to send mute notifications to users DMs."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:803
+#: redbot/cogs/mutes/mutes.py:835
 msgid "Mute notifications will no longer be sent to users DMs."
 msgstr "Les avertissements ne seront plus envoyés aux utilisateurs par message privé."
 
-#: redbot/cogs/mutes/mutes.py:809
+#: redbot/cogs/mutes/mutes.py:841
+#, docstring
+msgid "Set whether unmute notifications should be sent to users in DMs.\n\n"
+"        This is independent of `[p]muteset sendmutedm` which controls mute DMs."
+msgstr "Définit si les notifications de réactivation doivent être envoyées aux utilisateurs en DMs.\n\n"
+"        Ceci est indépendant de `[p]muteset sendmutedm` qui contrôle les DMs."
+
+#: redbot/cogs/mutes/mutes.py:846
+msgid "I will now try to send unmute notifications to users DMs."
+msgstr "Je vais maintenant essayer d'envoyer des notifications non muets aux utilisateurs DMs."
+
+#: redbot/cogs/mutes/mutes.py:848
+msgid "Unmute notifications will no longer be sent to users DMs."
+msgstr "Démuter les notifications ne seront plus envoyées aux utilisateurs MP."
+
+#: redbot/cogs/mutes/mutes.py:854
 #, docstring
 msgid "Decide whether the name of the moderator muting a user should be included in the DM to that user."
 msgstr "Décide si le nom du modérateur de l'avertissement doit être inclus en message privé avec l'utilisateur."
 
-#: redbot/cogs/mutes/mutes.py:813
+#: redbot/cogs/mutes/mutes.py:858
 msgid "I will include the name of the moderator who issued the mute when sending a DM to a user."
 msgstr "J'inclurais le nom du modérateur qui a émis l'avertissement lors de l'envoi d'un message privé à un utilisateur."
 
-#: redbot/cogs/mutes/mutes.py:819
+#: redbot/cogs/mutes/mutes.py:864
 msgid "I will not include the name of the moderator who issued the mute when sending a DM to a user."
 msgstr "Je n'inclurais pas le nom du modérateur qui a émis l'avertissement lors de l'envoi d'un message privé à un utilisateur."
 
-#: redbot/cogs/mutes/mutes.py:827
+#: redbot/cogs/mutes/mutes.py:872
 #, docstring
 msgid "\n"
 "        Shows the current mute settings for this guild.\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:835
+#: redbot/cogs/mutes/mutes.py:880
 msgid "Mute Role: {role}\n"
 "Notification Channel: {channel}\n"
 "Default Time: {time}\n"
-"Send DM: {dm}\n"
+"Send DM on mute: {dm}\n"
+"Send DM on unmute: {dm_on_unmute}\n"
 "Show moderator: {show_mod}"
-msgstr ""
+msgstr "Rôle muet : {role}\n"
+"Canal de Notification : {channel}\n"
+"Heure par défaut : {time}\n"
+"Envoyer un DM en muet : {dm}\n"
+"Envoyer un DM en mode non muet : {dm_on_unmute}\n"
+"Afficher le modérateur : {show_mod}"
 
-#: redbot/cogs/mutes/mutes.py:842 redbot/cogs/mutes/mutes.py:843
-#: redbot/cogs/mutes/mutes.py:844
+#: redbot/cogs/mutes/mutes.py:888 redbot/cogs/mutes/mutes.py:889
+#: redbot/cogs/mutes/mutes.py:890
 msgid "None"
 msgstr "Aucun"
 
-#: redbot/cogs/mutes/mutes.py:859
+#: redbot/cogs/mutes/mutes.py:906
 #, docstring
 msgid "\n"
 "        Set the notification channel for automatic unmute issues.\n\n"
@@ -263,15 +286,15 @@ msgid "\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:867
+#: redbot/cogs/mutes/mutes.py:914
 msgid "Notification channel for unmute issues has been cleared."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:871
+#: redbot/cogs/mutes/mutes.py:918
 msgid "I will post unmute issues in {channel}."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:878
+#: redbot/cogs/mutes/mutes.py:925
 #, docstring
 msgid "Sets the role to be applied when muting a user.\n\n"
 "        If no role is setup the bot will attempt to mute a user\n"
@@ -281,23 +304,23 @@ msgid "Sets the role to be applied when muting a user.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:890
+#: redbot/cogs/mutes/mutes.py:937
 msgid "Discord Timeouts will be used for mutes instead."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:894
+#: redbot/cogs/mutes/mutes.py:941
 msgid "You can't set this role as it is not lower than you in the role hierarchy."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:899 redbot/cogs/mutes/mutes.py:962
+#: redbot/cogs/mutes/mutes.py:946 redbot/cogs/mutes/mutes.py:1009
 msgid "Mute role set to {role}"
 msgstr "Le rôle Muet à été défini sur : {role}"
 
-#: redbot/cogs/mutes/mutes.py:903 redbot/cogs/mutes/mutes.py:966
+#: redbot/cogs/mutes/mutes.py:950 redbot/cogs/mutes/mutes.py:1013
 msgid "No notification channel has been setup, use {command_1} to be updated when there's an issue in automatic unmutes."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:914
+#: redbot/cogs/mutes/mutes.py:961
 #, docstring
 msgid "Create a Muted role.\n\n"
 "        This will create a role and apply overwrites to all available channels\n"
@@ -307,23 +330,23 @@ msgid "Create a Muted role.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:925
+#: redbot/cogs/mutes/mutes.py:972
 msgid "There is already a mute role setup in this server. Please remove it with {command} before trying to create a new one."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:944 redbot/cogs/mutes/mutes.py:990
+#: redbot/cogs/mutes/mutes.py:991 redbot/cogs/mutes/mutes.py:1037
 msgid "Mute role setup"
 msgstr "Configuration du rôle muet"
 
-#: redbot/cogs/mutes/mutes.py:949
+#: redbot/cogs/mutes/mutes.py:996
 msgid "I could not create a muted role in this server."
 msgstr "Je n'ai pas pu créer un rôle muet sur ce serveur."
 
-#: redbot/cogs/mutes/mutes.py:956
+#: redbot/cogs/mutes/mutes.py:1003
 msgid "I could not set overwrites for the following channels: {channels}"
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:998
+#: redbot/cogs/mutes/mutes.py:1045
 #, docstring
 msgid "\n"
 "        Set the default mute time for the mute command.\n\n"
@@ -331,51 +354,51 @@ msgid "\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1006
+#: redbot/cogs/mutes/mutes.py:1053
 msgid "Default mute time removed."
 msgstr "Temps muet par défaut supprimé."
 
-#: redbot/cogs/mutes/mutes.py:1010
+#: redbot/cogs/mutes/mutes.py:1057
 msgid "Please provide a valid time format."
 msgstr "Veuillez fournir un format de temps valide."
 
-#: redbot/cogs/mutes/mutes.py:1020
+#: redbot/cogs/mutes/mutes.py:1067
 msgid "Default mute time set to {time}."
 msgstr "Temps de mute défini par défaut sur {time}."
 
-#: redbot/cogs/mutes/mutes.py:1032
+#: redbot/cogs/mutes/mutes.py:1079
 msgid "This server does not have a mute role setup and I do not have permission to timeout users.  You can setup a mute role with {command_1} or {command_2} if you just want a basic role created setup.\n\n"
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1053
+#: redbot/cogs/mutes/mutes.py:1100
 #, docstring
 msgid "\n"
 "        Displays active mutes on this server.\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1060
+#: redbot/cogs/mutes/mutes.py:1107
 msgid "__Server Mutes__\n"
 msgstr "__Serveur Muet__\n"
 
-#: redbot/cogs/mutes/mutes.py:1076 redbot/cogs/mutes/mutes.py:1087
-#: redbot/cogs/mutes/mutes.py:1108
+#: redbot/cogs/mutes/mutes.py:1123 redbot/cogs/mutes/mutes.py:1134
+#: redbot/cogs/mutes/mutes.py:1155
 msgid "__Until__: {time_left}\n"
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1083
+#: redbot/cogs/mutes/mutes.py:1130
 msgid "__Server Timeouts__\n"
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1092
+#: redbot/cogs/mutes/mutes.py:1139
 msgid "__<#{channel_id}> Mutes__\n"
 msgstr "__<#{channel_id}> Silencieux__\n"
 
-#: redbot/cogs/mutes/mutes.py:1121
+#: redbot/cogs/mutes/mutes.py:1168
 msgid "There are no mutes on this server right now."
 msgstr "Il n'y a pas de \"mute\" sur ce serveur en ce moment."
 
-#: redbot/cogs/mutes/mutes.py:1134
+#: redbot/cogs/mutes/mutes.py:1181
 #, docstring
 msgid "Timeout users.\n\n"
 "        `<users...>` is a space separated list of usernames, ID's, or mentions.\n"
@@ -388,36 +411,36 @@ msgid "Timeout users.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1149 redbot/cogs/mutes/mutes.py:1231
-#: redbot/cogs/mutes/mutes.py:1385 redbot/cogs/mutes/voicemutes.py:88
+#: redbot/cogs/mutes/mutes.py:1196 redbot/cogs/mutes/mutes.py:1278
+#: redbot/cogs/mutes/mutes.py:1432 redbot/cogs/mutes/voicemutes.py:88
 msgid "You cannot mute me."
 msgstr "Vous ne pouvez pas me rendre muet."
 
-#: redbot/cogs/mutes/mutes.py:1151 redbot/cogs/mutes/mutes.py:1233
-#: redbot/cogs/mutes/mutes.py:1387 redbot/cogs/mutes/voicemutes.py:90
+#: redbot/cogs/mutes/mutes.py:1198 redbot/cogs/mutes/mutes.py:1280
+#: redbot/cogs/mutes/mutes.py:1434 redbot/cogs/mutes/voicemutes.py:90
 msgid "You cannot mute yourself."
 msgstr "Vous ne pouvez pas vous mettre muet vous-même."
 
-#: redbot/cogs/mutes/mutes.py:1162 redbot/cogs/mutes/mutes.py:1172
-#: redbot/cogs/mutes/mutes.py:1245 redbot/cogs/mutes/mutes.py:1255
-#: redbot/cogs/mutes/mutes.py:1396 redbot/cogs/mutes/mutes.py:1406
+#: redbot/cogs/mutes/mutes.py:1209 redbot/cogs/mutes/mutes.py:1219
+#: redbot/cogs/mutes/mutes.py:1292 redbot/cogs/mutes/mutes.py:1302
+#: redbot/cogs/mutes/mutes.py:1443 redbot/cogs/mutes/mutes.py:1453
 #: redbot/cogs/mutes/voicemutes.py:109 redbot/cogs/mutes/voicemutes.py:119
 msgid " for {length} until {duration}"
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1195
+#: redbot/cogs/mutes/mutes.py:1242
 msgid "{users} has been timed out in this server{time}."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1197
+#: redbot/cogs/mutes/mutes.py:1244
 msgid "{users} have been timed out in this server{time}."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1202
+#: redbot/cogs/mutes/mutes.py:1249
 msgid "None of the users provided could be muted properly."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1216
+#: redbot/cogs/mutes/mutes.py:1263
 #, docstring
 msgid "Mute users.\n\n"
 "        `<users...>` is a space separated list of usernames, ID's, or mentions.\n"
@@ -437,27 +460,27 @@ msgstr "Couper le son des utilisateurs.\n\n"
 "        `[p]mute @member1 @member2 spam 5 hpurs`\n"
 "        `[p]mute @member1 @member2 spam 3 days`        "
 
-#: redbot/cogs/mutes/mutes.py:1287
+#: redbot/cogs/mutes/mutes.py:1334
 msgid "{users} has been muted in this server{time}."
 msgstr "{users} a été mis en sourdine dans ce serveur{time}."
 
-#: redbot/cogs/mutes/mutes.py:1289
+#: redbot/cogs/mutes/mutes.py:1336
 msgid "{users} have been muted in this server{time}."
 msgstr "{users} ont été mis en sourdine dans ce serveur{time}."
 
-#: redbot/cogs/mutes/mutes.py:1301
+#: redbot/cogs/mutes/mutes.py:1348
 msgid "{member} could not be (un)muted for the following reasons:\n"
 msgstr "{member} ne peut être (un)muted pour les raisons suivantes:\n"
 
-#: redbot/cogs/mutes/mutes.py:1321
+#: redbot/cogs/mutes/mutes.py:1368
 msgid "Some users could not be properly muted or unmuted. Would you like to see who, where, and why?"
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1349
+#: redbot/cogs/mutes/mutes.py:1396
 msgid "OK then."
 msgstr "Ok alors."
 
-#: redbot/cogs/mutes/mutes.py:1371
+#: redbot/cogs/mutes/mutes.py:1418
 #, docstring
 msgid "Mute a user in the current text channel (or in the parent of the current thread).\n\n"
 "        `<users...>` is a space separated list of usernames, ID's, or mentions.\n"
@@ -470,23 +493,23 @@ msgid "Mute a user in the current text channel (or in the parent of the current 
 "        "
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1438
+#: redbot/cogs/mutes/mutes.py:1485
 msgid "Channel mute"
 msgstr "Canaux silencieux"
 
-#: redbot/cogs/mutes/mutes.py:1446 redbot/cogs/mutes/voicemutes.py:156
+#: redbot/cogs/mutes/mutes.py:1493 redbot/cogs/mutes/voicemutes.py:156
 msgid "{users} has been muted in this channel{time}."
 msgstr "{users} a été mis en sourdine dans ce salon{time}."
 
-#: redbot/cogs/mutes/mutes.py:1448 redbot/cogs/mutes/voicemutes.py:158
+#: redbot/cogs/mutes/mutes.py:1495 redbot/cogs/mutes/voicemutes.py:158
 msgid "{users} have been muted in this channel{time}."
 msgstr "{users} ont été mis en sourdine dans ce salon{time}."
 
-#: redbot/cogs/mutes/mutes.py:1453
+#: redbot/cogs/mutes/mutes.py:1500
 msgid "The following users could not be muted:\n"
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1468
+#: redbot/cogs/mutes/mutes.py:1515
 #, docstring
 msgid "Unmute users.\n\n"
 "        `<users...>` is a space separated list of usernames, ID's, or mentions.\n"
@@ -494,21 +517,21 @@ msgid "Unmute users.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1476 redbot/cogs/mutes/mutes.py:1548
-#: redbot/cogs/mutes/mutes.py:1622 redbot/cogs/mutes/voicemutes.py:184
+#: redbot/cogs/mutes/mutes.py:1523 redbot/cogs/mutes/mutes.py:1595
+#: redbot/cogs/mutes/mutes.py:1669 redbot/cogs/mutes/voicemutes.py:184
 msgid "You cannot unmute me."
 msgstr "Vous ne pouvez pas rétablir mon son."
 
-#: redbot/cogs/mutes/mutes.py:1478 redbot/cogs/mutes/mutes.py:1550
-#: redbot/cogs/mutes/mutes.py:1624 redbot/cogs/mutes/voicemutes.py:186
+#: redbot/cogs/mutes/mutes.py:1525 redbot/cogs/mutes/mutes.py:1597
+#: redbot/cogs/mutes/mutes.py:1671 redbot/cogs/mutes/voicemutes.py:186
 msgid "You cannot unmute yourself."
 msgstr "Vous ne pouvez pas rétablir votre son vous-même."
 
-#: redbot/cogs/mutes/mutes.py:1523 redbot/cogs/mutes/mutes.py:1597
+#: redbot/cogs/mutes/mutes.py:1570 redbot/cogs/mutes/mutes.py:1644
 msgid "{users} unmuted in this server."
 msgstr "{users} a été dé-mute sur ce serveur."
 
-#: redbot/cogs/mutes/mutes.py:1540
+#: redbot/cogs/mutes/mutes.py:1587
 #, docstring
 msgid "Force Unmute users who have had channel overwrite mutes in every channel.\n\n"
 "        `<users...>` is a space separated list of usernames, ID's, or mentions.\n"
@@ -516,7 +539,7 @@ msgid "Force Unmute users who have had channel overwrite mutes in every channel.
 "        "
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1614
+#: redbot/cogs/mutes/mutes.py:1661
 #, docstring
 msgid "Unmute a user in this channel (or in the parent of this thread).\n\n"
 "        `<users...>` is a space separated list of usernames, ID's, or mentions.\n"
@@ -527,23 +550,23 @@ msgstr "Démuter un utilisateur dans ce salon (ou dans le parent de ce thread).\
 "        `[reason]` est la raison du non muet.\n"
 "        "
 
-#: redbot/cogs/mutes/mutes.py:1663 redbot/cogs/mutes/voicemutes.py:234
+#: redbot/cogs/mutes/mutes.py:1710 redbot/cogs/mutes/voicemutes.py:234
 msgid "{users} unmuted in this channel."
 msgstr "{users} dé-mute dans ce salon."
 
-#: redbot/cogs/mutes/mutes.py:1668
+#: redbot/cogs/mutes/mutes.py:1715
 msgid "The following users could not be unmuted:\n"
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1747
+#: redbot/cogs/mutes/mutes.py:1794
 msgid "I lack the moderate members permission."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1791
+#: redbot/cogs/mutes/mutes.py:1838
 msgid "I lack the timeout members permission."
 msgstr ""
 
-#: redbot/cogs/mutes/mutes.py:1794
+#: redbot/cogs/mutes/mutes.py:1841
 msgid "this server"
 msgstr "ce serveur"
 

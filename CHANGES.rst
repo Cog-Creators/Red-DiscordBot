@@ -1,5 +1,223 @@
 .. Red changelogs
 
+.. RED-CHANGELOG-BEGIN: 3.5.25
+.. RED-CHANGELOG-RELEASE-DATE: 2026-12-11
+
+Redbot 3.5.25 (2026-12-11)
+==========================
+
+.. changelog-contributors::
+
+    AAA3A-AAA3A aikaterna amazingakai cool-aid-man Drapersniper ellwhy EternalllZM Evanroby fizzbeom Flame442 giplgwm Jackenmen Kowlin Kreusada ktriponis palmtree5 potatosips PredaaA raidensakura sean0407 Simo62bit Stonedestroyer TaakoOfficial tehbasshunter TrustyJAID
+
+Read before updating
+--------------------
+
+.. RED-CHANGELOG-READ-BEFORE-UPDATE-BEGIN
+
+#. This release fixes 3 security issues that have been reported to us.
+   We consider one of the reported issues to be pretty serious and urge users to unload the Audio cog
+   (with ``[p]unload audio`` command) immediately and only load it again once they performed the update.
+
+   We've also introduced a mitigation for a critical vulnerability in one of our dependencies (``orjson``).
+   This mitigation only gets applied when running Red on Python 3.10 or 3.11.
+
+   See the `Security changelog below <important-3525-1>` for more information on all of these security issues.
+#. Information for Audio users that are using an unmanaged (external) Lavalink instance (if you don't know what that is, you should skip this point):
+
+    -   Red 3.5.25 uses a new Lavalink jar that you will need to manually update from `our GitHub <https://github.com/Cog-Creators/Lavalink-Jars/releases/tag/3.7.13%2Bred.6>`__.
+
+    -   We've updated our default application.yml file and you should update your instance's ``application.yml`` accordingly.
+
+        More specifically, we bumped the version of YT source plugin and added the ability to configure
+        OAuth for the YT source using the new ``[p]llset ytauth`` commands rather than through the
+        configuration in ``application.yml``.
+        `Download Red 3.5.25's default application.yml file <https://github.com/Cog-Creators/Red-DiscordBot/releases/download/3.5.25/Red-DiscordBot-3.5.25-default-lavalink-application.yml>`__
+
+    -   If the reason for your use of an unmanaged Lavalink instance was because you needed to use
+        a remote cipher server and/or OAuth in the YT source, these can now be configured on the
+        managed instance through ``[p]llset config cipherserver`` and ``[p]llset ytauth`` commands.
+
+#. The following operating systems are no longer supported as they have already reached their end of life:
+
+    - macOS 14 (Sonoma)
+    - Fedora 42
+    - Fedora 43
+    - versions of RHEL/Alma Linux/Oracle Linux/Rocky Linux 9 older than 9.6
+
+.. RED-CHANGELOG-READ-BEFORE-UPDATE-END
+.. RED-CHANGELOG-USER-CHANGELOG-BEGIN
+
+End-user changelog
+------------------
+
+.. _important-3525-1:
+
+Security
+********
+
+- **Core - Bot Commands** - Fixed insufficient checking of user's privileges in the ``[p]set serverprefix`` command that made it possible to modify the command prefix of a different server where the user's privileges should not allow them to do so. `Full security advisory can be found on our GitHub <https://github.com/Cog-Creators/Red-DiscordBot/security/advisories/GHSA-6rh9-vc43-xpm4>`__.
+- **Core - Dependencies** - When installed with Python 3.10 or 3.11, Red now uses a patched fork of ``orjson`` - a dependency that contains unpatched critical vulnerabilities as `disclosed by Trail of Bits <https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/>`__. Red 3.5.25 running on Python 3.8.1-3.9.x remains vulnerable as the patched fork does not support those versions. We consider the risk of exploiting with *just* core cogs minimal but other 3rd-party cogs that use ``orjson`` may increase that risk. If possible, you should upgrade your Red install to Python 3.10 or 3.11 (:issue:`6866`)
+- **Cogs - Audio** - Fixed path traversal issues in cog's ``[p]play``, ``[p]local folder``, and ``[p]local search`` commands that can also lead to Denial of Service (DoS). Some of these issues are exploitable only when a localtracks folder exists/is configured. `Full security advisory can be found on our GitHub <https://github.com/Cog-Creators/Red-DiscordBot/security/advisories/GHSA-4c56-8939-6w48>`__.
+- **Cogs - Mutes** - Fixed a bug in the implementation of the ``[p]timeout`` command that, in certain cases, allowed a Discord user with a high privilege level within the server to timeout a member that is higher than or equal to them in the role hierarchy. `Full security advisory can be found on our GitHub <https://github.com/Cog-Creators/Red-DiscordBot/security/advisories/GHSA-m7x2-q932-3ww8>`__.
+
+Additions
+*********
+
+- |cool| Red has been updated to provide better support for managing Privileged Intents (:issue:`6828`, :issue:`6829`, :issue:`6834`)
+
+    Everything you need to know about the Privileged Intents (including how to apply) is now described in the `intents` document.
+
+    Highlights:
+
+        -   We now officially support enabling/disabling privileged intents through the ``redbot --edit`` command
+        -   The privileged intents can also be disabled by passing the (officially supported) ``--disable-privileged-intent`` flag when starting the bot
+        -   The `intents` document now describes in detail how to request Privileged Intents and provides a privacy policy template, sample answers for the questions in Discord's review, and general guidance
+        -   Added a ``[p]cog intents`` command to the Downloader cog which lists privileged intents required by installed cogs along with the reasons they are needed
+        -   Downloader's ``[p]cog info`` command now lists that cog's required privileged intents and intents that those cogs can use to increase their functionality ("Optional privileged intents")
+        -   The ``--disable-intent`` flag remains unsupported and will stop accepting privileged intents in Red 3.6.0
+        -   **Newly created** instances will have their *(Guild) Presences Intent* disabled by default
+
+    .. note::
+
+        In order for Downloader to provide you with accurate reasons of why a 3rd-party cog
+        needs a Privileged Intent, its author must specify those reasons in cog's metadata.
+        At the time of release, the vast majority of cogs had not yet declared this information
+        but you should expect this to improve as time goes on.
+
+- |cool| **Core - Command-line Interfaces** - Added a ``redbot-setup restore`` command to restore Red from a backup created with ``redbot-setup backup`` (:issue:`2947`, :issue:`6709`)
+- |cool| **Core - Command-line Interfaces** - Added a ``redbot-update`` command for updating Red - it can present you with "Read before updating" section from changelogs (or the whole changelog), perform a cog update, make a temporary backup of your virtual environment and instances before performing the update, and it can perform steps necessary when upgrading to new major releases (e.g. updating from 3.5.25 to 3.6.0) like migrating Red to a newer Python version or checking cog compatibility with the new major release before performing the update (:issue:`3103`, :issue:`6710`, :issue:`6711`, :issue:`6734`, :issue:`6756`, :issue:`6765`, :issue:`6777`, :issue:`6779`)
+- |cool| **Cogs - Audio** - A remote cipher server can now be configured on cog's **managed** (internal) Lavalink instance with the ``[p]llset config cipherserver`` command, if a user needs it to be able to play tracks from YouTube (:issue:`6840`)
+- |cool| **Cogs - Audio** - The YouTube source on cog's **managed** (internal) Lavalink instance can now be configured to use OAuth for playback if a user needs it to be able to play tracks from YouTube (:issue:`6842`)
+- |cool| **Cogs - Streams** - Added support for kick.com streams to the cog (:issue:`6240`, :issue:`6547`)
+- **Cogs - Trivia - Lists** - Added a trivia about chemistry (:issue:`4157`)
+- **Cogs - Warnings** - Added a ``[p]warnings server`` command to list all warnings in a server (:issue:`5164`, :issue:`5862`)
+
+Changes
+*******
+
+- |cool| **Core - Command-line Interfaces** - Updated ``redbot-setup backup`` command to fully backup Downloader's data which allows it to be restored with ``redbot-setup restore`` - restoring from backups created with Red 3.5.24 or older will not restore Downloader's data (:issue:`2947`, :issue:`6709`)
+- **Core - Command-line Interfaces** - Log formatting is now consistent between ``redbot`` and ``redbot-setup`` (:issue:`6695`)
+- **Core - Command-line Interfaces** - Red will now warn on startup when you use a different Python installation and/or virtual environment from the one you normally use for that instance (:issue:`6715`)
+- **Core - Command-line Interfaces** - The ``redbot-setup`` command will now continue to reask in a loop until user provides a valid path instead of exiting (:issue:`6696`)
+- **Core - Dependencies** - Red's dependencies have been bumped (:issue:`6858`, :issue:`6866`)
+- |cool| **Cogs - Audio** - Added button support to the ``[p]now`` command (:issue:`6133`, :issue:`6730`)
+- |cool| **Cogs - Audio** - The managed Lavalink server can now be run with Java 17, Java 21, or Java 25 (:issue:`6759`)
+- **Cogs - Audio** - Fixed the ``[p]disconnect`` command allowing any user to disconnect the bot from the VC even if someone else is currently in that VC using the bot (:issue:`6365`, :issue:`6385`)
+- **Cogs - Audio** - The ``[p]summon`` command now allows specifying the voice channel the bot should join (:issue:`5536`)
+- **Cogs - Audio** - Cog's ``[p]audioset spotifyapi`` and ``[p]audioset youtubeapi`` commands now send a modal to securely set API tokens (:issue:`6699`)
+- **Cogs - Audio** - Updated instructions in the ``[p]audioset spotifyapi`` command with the changes to Spotify's "Create app" form (:issue:`6699`)
+- |cool| **Cogs - Audio** - The YouTube source has been updated to fix some of the playback issues users were encountering (:issue:`6761`, :issue:`6844`)
+- **Cogs - Downloader** - Most of *internal* parts of the Downloader cog have been moved to Core - this change should be completely transparent to the user so if you run into any issues, please report them (:issue:`5940`, :issue:`6706`, :issue:`6721`)
+- **Cogs - Economy** - Added ``[p]bank add`` and ``[p]bank sub`` commands as a more intuitive alternative to ``[p]bank set``'s +/- amount prefix (:issue:`6740`)
+- **Cogs - Mod** - The ``[p]tempban`` command can now be used with IDs of users that have already left the server (:issue:`5915`, :issue:`5978`)
+- **Cogs - Mod** - The ``[p]tempban`` command can now downgrade a permanent ban to a temporary ban after confirmation (:issue:`5915`, :issue:`5978`)
+- **Cogs - Mutes** - The mute and unmute DMs can now be configured separately through ``[p]muteset sendmutedm`` and ``[p]muteset sendunumutedm`` commands (:issue:`6262`, :issue:`6731`)
+
+Deprecations
+************
+
+See also: `incompatible_changes/future`
+
+- **Core - Command-line Interfaces** - The unsupported ``--disable-intent`` flag will stop accepting privileged intents starting with Red 3.6.0 - you can instead use ``redbot --edit`` to configure instance's privileged intents permanently or specify the new ``--disable-privileged-intent`` flag at startup (:issue:`6828`)
+- **Core - Dependencies** - Red will require Python 3.11 or higher starting with Red 3.6.0 (:issue:`6735`)
+- **Core - OS Support** - Red will no longer support running on armv7l architecture starting with Red 3.6.0 (:issue:`6845`)
+- **Core - OS Support** - Red will no longer support running on Intel-based Macs (macOS x86_64) starting with Red 3.6.0 (:issue:`6845`)
+
+Removals
+********
+
+- **Core - OS Support** - macOS 14 (Sonoma) is no longer supported as it has already reached its end of life (:issue:`6843`)
+- **Core - OS Support** - Fedora 42 and Fedora 43 are no longer supported as they have already reached their end of life (:issue:`6757`, :issue:`6843`)
+- **Core - OS Support** - Versions of RHEL/Alma Linux/Oracle Linux/Rocky Linux 9 older than 9.6 are no longer supported as they have already reached their end of life (:issue:`6757`)
+
+Fixes
+*****
+
+- **Core** - Fixed the help message for hybrid command's slash command being sent in a separate message rather than as a response to the command (:issue:`5916`, :issue:`6724`)
+- **Core** - Fixed the deprecation warning about ``shutdown_timeout`` being logged (:issue:`6743`)
+- **Cogs - Audio** - Fixed the YouTube source remaining enabled when it was disabled through the ``[p]llset config sources youtube`` command (:issue:`6841`)
+- **Cogs - Audio** - Fixed the ``[p]play`` command not working with Spotify links that use regional codes (:issue:`6446`, :issue:`6700`)
+- **Cogs - Audio** - Fixed the ``[p]seek`` command not allowing "00:00" as input (:issue:`6789`, :issue:`6790`)
+- **Cogs - Audio** - Fixed cog's Track Error failing to send when the content of the error exceeds Discord's max message length (:issue:`6794`, :issue:`6827`)
+- **Cogs - Downloader** - The Downloader now correctly considers cog's max allowed version of Red that it can be installed on when that cog doesn't also specify a minimum required version (:issue:`6718`, :issue:`6710`)
+- **Cogs - Downloader** - Fixed the ``[p]cog update`` and ``[p]cog updatetoversion`` commands not notifying the user when cog's end user data statement has changed since last update in some cases (:issue:`6720`)
+- **Cogs - Mod** - Fixed a member's temporary ban not being fully upgraded to a permanent ban when using ``[p]ban``/``[p]massban`` in some cases (:issue:`6833`)
+- **Cogs - Filter** - Fixed handling of word boundaries for words starting/ending with characters outside the English alphabet (:issue:`3682`, :issue:`6725`)
+- **Cogs - Streams** - Fixed the links to Twitch's Developer Console in the cog's instructions on setting the Twitch API token (:issue:`6703`, :issue:`6851`)
+
+.. RED-CHANGELOG-USER-CHANGELOG-END
+
+Developer changelog
+-------------------
+
+Additions
+*********
+
+- **Core - Utils Package** - Added `redbot.core.utils.check_required_privileged_intents()` function that can be used to check cog's required privileged intents are enabled using data from the ``info.json`` file (:issue:`6855`)
+- **Cogs - Downloader** - Added new ``info.json`` keys: ``optional_privileged_intents`` and ``required_privileged_intents``; see `Info.json format documentation <info-json-format>` for more information (:issue:`6829`)
+
+Changes
+*******
+
+- **Core - Bot Commands** - The ``[p]set api`` command will now warn you when you wrap the token in angle brackets (``<``, ``>``) (:issue:`6253`, :issue:`6651`)
+- **Core - Command-line Interfaces** - Added an ``--enable-debug-events`` flag to ``redbot`` which enables discord.py raw socket events (``on_socket_raw_receive`` and ``on_socket_raw_send``) (:issue:`6660`)
+- **Core - Commands Package** - Updated all of the converters exposed by Red to have an ``__or__`` method allowing creating typing Union with the ``type | Converter`` syntax (:issue:`6748`)
+- **Core - Config** - Fixed `Group.all()` raising an exception when a `dict` was put in a value that is registered with a non-`dict` default (:issue:`6648`, :issue:`6812`)
+- **Cogs - Downloader** - Downloader has had a large refactor and most of its **private** APIs were either changed or moved - we list this as a courtesy but Downloader's APIs have always been private and will remain so for the time being (:issue:`5940`, :issue:`6706`, :issue:`6713`, :issue:`6721`)
+- |cool| **Cogs - Dev** - ``[p]eval``, ``[p]repl``, and ``[p]debug`` commands will now prefer rendering their results (return values) using ``repr()`` when the result is not an instance of `str` (:issue:`6726`)
+
+Deprecations
+************
+
+See also: `incompatible_changes/future`
+
+- **Cogs - Downloader** - Shared libraries, which have been deprecated in Red 3.2.0, are now marked for removal in Red 3.6.0 (:issue:`6845`)
+
+Fixes
+*****
+
+- **Core - Bot Class** - Fixed a regression in the `Red.send_interactive()` method causing it to not work with `discord.DMChannel` and `discord.PartialMessageable` objects (:issue:`6697`)
+- **Core - Commands Package** - Fixed `Command.can_run()` not restoring the old values of `Context.command <discord.ext.commands.Context.command>` and `Context.permission_state` in some cases (:issue:`6821`, :issue:`6824`)
+- **Core - Utils Package** - Fixed handling of the ``use_cached`` kwarg in `redbot.core.utils.tunnel.Tunnel.files_from_attach()` (:issue:`6806`)
+- **Core - Utils Package** - The `redbot.core.utils.tunnel.Tunnel.files_from_attach()` method now correctly copies attachment's spoiler status (:issue:`6806`)
+- **Core - Utils Package** - Fixed `pagify()` exceeding max page length when escaping mass mentions (:issue:`6817`, :issue:`6825`)
+- **Cogs - Dev** - Fixed bot token sanitization in ``[p]eval``, ``[p]repl``, and ``[p]debug`` commands (:issue:`6871`)
+
+Documentation changes
+---------------------
+
+Additions
+*********
+
+- |cool| Added Ubuntu 26.04 install guide (:issue:`6758`)
+
+Changes
+*******
+
+- Changed the recommended operating system for hosting Red from Ubuntu 24.04 LTS to Ubuntu 26.04 LTS (:issue:`6758`)
+- Updated install guides to use the latest LTS version of Java that is supported by each system (:issue:`6759`, :issue:`6785`)
+- Updated the Arch Linux install guide to use ``/var/tmp`` instead of ``/tmp`` for Python compilation to avoid running out of available space in tmpfs (:issue:`6808`)
+- Added a warning about openSUSE Leap 15.6 reaching EOL to the `install_guides/opensuse-leap-15` document - we will start supporting openSUSE Leap 16.0 and newer in Red 3.6.0 (:issue:`6787`)
+- Updated the `framework_apikeys` document with the new `SetApiView` and `SetApiModal` classes (:issue:`6114`, :issue:`6803`)
+- Added an explanation of what Discord is to repository's README (:issue:`6183`, :issue:`6650`)
+- Improved the wording of the `about_venv` document (:issue:`6701`)
+- Updated the `bot_application_guide` document with the latest changes to Developer Portal (:issue:`6661`)
+- Updated the screenshots of messages in Discord channels that were using Discord's old client design (:issue:`6661`)
+- The term `"major release" <version-guarantees>` is now consistently used when referring to ``X.Y.0`` releases (:issue:`6857`)
+- The `backup_red` document now describes what is included in the backup generated by ``redbot-setup backup`` (:issue:`6848`, :issue:`6864`)
+- Moved the section about V2 data usage from the `framework_config` document to the `incompatible_changes/v2_migration` document (:issue:`6737`)
+- Removed remaining references of Red V2 scattered throughout the documentation (:issue:`6737`)
+
+Fixes
+*****
+
+- Fixed the URL used as the Rocky Linux's End of Life reference in `end-user-guarantees` (:issue:`6825`)
+
+.. RED-CHANGELOG-END
+
+----
+
 .. RED-CHANGELOG-BEGIN: 3.5.24
 .. RED-CHANGELOG-RELEASE-DATE: 2026-03-06
 
@@ -19,7 +237,7 @@ Read before updating
 
 #. Information for Audio users that are using an external Lavalink instance (if you don't know what that is, you should skip this point):
 
-    Red 3.5.24 uses a new Lavalink jar that you will need to manually update from `our GitHub <https://github.com/Cog-Creators/Lavalink-Jars/releases/tag/3.7.13%2Bred.3>`__.
+    Red 3.5.24 uses a new Lavalink jar that you will need to manually update from `our GitHub <https://github.com/Cog-Creators/Lavalink-Jars/releases/tag/3.7.13%2Bred.5>`__.
 
     Note that Lavalink now requires Java 17 or newer.
 
@@ -46,6 +264,9 @@ Fixes
 
 Documentation changes
 ---------------------
+
+Changes
+*******
 
 - Updated the Audio cog documentation, command help, and errors to reflect that Java 11 is no longer supported
 - Updated `the 3.5.23 changelog <redbot-3-5-23-2026-03-04>` to include information about Java 11 no longer being supported
@@ -155,7 +376,14 @@ Fixes
 Documentation changes
 ---------------------
 
+Additions
+*********
+
 - Added `backup_red` document (:issue:`3421`, :issue:`6654`)
+
+Changes
+*******
+
 - Updated the `bot_application_guide` according to changes in Discord Developer Portal's interface (:issue:`6647`)
 
 .. RED-CHANGELOG-END
@@ -297,6 +525,9 @@ Fixes
 
 Documentation changes
 ---------------------
+
+Changes
+*******
 
 - Refreshed the `intents` document with descriptions of how the intents are used in Red, our stance on public bots, and replaced some of the historical details with more up-to-date information (:issue:`6578`)
 - Added more code examples to the `framework_i18n` document, including common pitfalls and an example of how to apply proper locale in non-command contexts (:issue:`6595`)
@@ -3752,7 +3983,7 @@ Changes
 Deprecations
 ************
 
-- **Core - Commands Package** - Updated deprecation times for ``APIToken``, and loops being passed to various functions to the first minor release (represented by ``X`` in ``3.X.0``) after 2020-08-05 (:issue:`3608`)
+- **Core - Commands Package** - Updated deprecation times for ``APIToken``, and loops being passed to various functions to the first `major release <version-guarantees>` after 2020-08-05 (:issue:`3608`)
 - **Cogs - Downloader** - Updated deprecation warnings for shared libs to reflect that they have been moved for an undefined time (:issue:`3608`)
 
 Fixes

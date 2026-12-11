@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2026-02-15 23:38+0000\n"
+"POT-Creation-Date: 2026-05-17 05:19+0000\n"
 "Last-Translator: \n"
 "Language-Team: Norwegian Bokmal\n"
 "MIME-Version: 1.0\n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Crowdin-File-ID: 48\n"
 "Language: nb_NO\n"
 
-#: redbot/cogs/streams/streams.py:43
+#: redbot/cogs/streams/streams.py:46
 #, docstring
 msgid "Various commands relating to streaming platforms.\n\n"
 "    You can check if a Twitch, YouTube or Picarto stream is\n"
@@ -26,105 +26,137 @@ msgstr "Forskjellige kommandoer for streaming-plattformer.\n\n"
 "    for øyeblikket live.\n"
 "    "
 
-#: redbot/cogs/streams/streams.py:123
+#: redbot/cogs/streams/streams.py:130
 msgid "You need a client secret key if you want to use the Twitch API on this cog.\n"
 "Follow these steps:\n"
 "1. Go to this page: {link}.\n"
 "2. Click \"Manage\" on your application.\n"
 "3. Click on \"New secret\".\n"
-"5. Copy your client ID and your client secret into:\n"
+"4. Copy your client ID and your client secret into:\n"
 "{command}\n\n"
 "Note: These tokens are sensitive and should only be used in a private channel or in DM with the bot."
-msgstr "Du trenger en nøkkel \"client secret key\" hvis du vil bruke Twitch API med denne cog.\n"
-"Følg disse instruksjonene:\n"
-"Gå til denne siden: {link}.\n"
-"Klikk \"Manage\" på applikasjonen.\n"
-"Klikk på \"New secret\".\n"
-"Kopier client ID og client secret til:\n"
+msgstr "Du trenger en klient hemmelig nøkkel hvis du vil bruke Twitch API på denne cog.\n"
+"Følg disse trinnene:\n"
+"1. Gå til denne siden: {link}.\n"
+"2. Klikk \"Manage\" på søknaden.\n"
+"3. Klikk på \"Nytt hemmelighet\".\n"
+"4. Kopier din klient-ID og din klient hemmelig om:\n"
 "{command}\n\n"
-"Merk: Disse tokens bør kun brukes i en privat kanal eller i DM med boten."
+"Merk: Disse tegnene er følsomme og skal kun brukes i en privat kanal eller i DM med boten."
 
-#: redbot/cogs/streams/streams.py:138 redbot/cogs/streams/streams.py:534
+#: redbot/cogs/streams/streams.py:145 redbot/cogs/streams/streams.py:167
+#: redbot/cogs/streams/streams.py:656 redbot/cogs/streams/streams.py:680
 msgid "<your_client_id_here>"
 msgstr "<your_client_id_here>"
 
-#: redbot/cogs/streams/streams.py:138 redbot/cogs/streams/streams.py:534
+#: redbot/cogs/streams/streams.py:145 redbot/cogs/streams/streams.py:167
+#: redbot/cogs/streams/streams.py:656 redbot/cogs/streams/streams.py:680
 msgid "<your_client_secret_here>"
 msgstr "<your_client_secret_here>"
 
-#: redbot/cogs/streams/streams.py:208
+#: redbot/cogs/streams/streams.py:153
+msgid "You need a client secret key if you want to use the Kick API on this cog.\n"
+"Follow these steps:\n"
+"1. Go to this page: {link}.\n"
+"2. Click \"Manage\" on your application.\n"
+"3. Copy your client ID and your client secret into:\n"
+"{command}\n\n"
+"Note: These tokens are sensitive and should only be used in a private channel or in DM with the bot."
+msgstr "Du trenger en klient hemmelig nøkkel hvis du vil bruke Kick API på denne cog.\n"
+"Følg disse trinnene:\n"
+"1. Gå til denne siden: {link}.\n"
+"2. Klikk \"Manage\" på applikasjonen.\n"
+"3. Kopier din klient-ID og din klient hemmelig om:\n"
+"{command}\n\n"
+"NB: Disse symbolene er følsomme og bør bare brukes i en privat kanal eller i DM med boten."
+
+#: redbot/cogs/streams/streams.py:292
 #, docstring
 msgid "Check if a Twitch channel is live."
 msgstr "Sjekk om en Twitch-kanal er direkte."
 
-#: redbot/cogs/streams/streams.py:223
+#: redbot/cogs/streams/streams.py:307
 #, docstring
 msgid "Check if a YouTube channel is live."
 msgstr "Sjekk om en YouTube-kanal er direkte."
 
-#: redbot/cogs/streams/streams.py:241
+#: redbot/cogs/streams/streams.py:325
 #, docstring
 msgid "Check if a Picarto channel is live."
 msgstr "Sjekk om en Picarto-kanal er direkte."
 
-#: redbot/cogs/streams/streams.py:253 redbot/cogs/streams/streams.py:289
+#: redbot/cogs/streams/streams.py:332
+#, docstring
+msgid "Check if a Kick channel is live."
+msgstr "Sjekk om en utkast-kanal er live."
+
+#: redbot/cogs/streams/streams.py:346 redbot/cogs/streams/streams.py:388
 msgid "That user is offline."
 msgstr "Den brukeren er frakoblet."
 
-#: redbot/cogs/streams/streams.py:255 redbot/cogs/streams/streams.py:491
+#: redbot/cogs/streams/streams.py:348 redbot/cogs/streams/streams.py:613
 msgid "That user doesn't seem to exist."
 msgstr "Den brukeren ser ikke ut til å eksistere."
 
-#: redbot/cogs/streams/streams.py:258 redbot/cogs/streams/streams.py:459
+#: redbot/cogs/streams/streams.py:351 redbot/cogs/streams/streams.py:575
 msgid "The Twitch token is either invalid or has not been set. See {command}."
 msgstr "Twitch-tokenet er enten ugyldig eller ikke har blitt satt. Se {command}."
 
-#: redbot/cogs/streams/streams.py:264 redbot/cogs/streams/streams.py:466
+#: redbot/cogs/streams/streams.py:357 redbot/cogs/streams/streams.py:582
 msgid "The YouTube API key is either invalid or has not been set. See {command}."
 msgstr "YouTube API-nøkkel er enten ugyldig eller har ikke blitt satt. Se {command}."
 
-#: redbot/cogs/streams/streams.py:270 redbot/cogs/streams/streams.py:474
+#: redbot/cogs/streams/streams.py:363 redbot/cogs/streams/streams.py:596
+msgid "The Kick API key is either invalid or has not been set. See {command}."
+msgstr "Kick API-nøkkelen er enten ugyldig eller ikke er angitt. Se {command}."
+
+#: redbot/cogs/streams/streams.py:369 redbot/cogs/streams/streams.py:589
 msgid "YouTube quota has been exceeded. Try again later or contact the owner if this continues."
 msgstr "YouTube-kvote er overskredet. Prøv igjen senere eller kontakt eieren hvis dette fortsetter."
 
-#: redbot/cogs/streams/streams.py:282 redbot/cogs/streams/streams.py:486
+#: redbot/cogs/streams/streams.py:381 redbot/cogs/streams/streams.py:608
 msgid "Something went wrong whilst trying to contact the stream service's API."
 msgstr "Noe gikk galt under forsøk på å kontakte strømmetjenestens API."
 
-#: redbot/cogs/streams/streams.py:301 redbot/cogs/streams/streams.py:810
+#: redbot/cogs/streams/streams.py:400 redbot/cogs/streams/streams.py:956
 msgid "Watch the stream"
 msgstr "Se på streamen"
 
-#: redbot/cogs/streams/streams.py:310
+#: redbot/cogs/streams/streams.py:409
 #, docstring
 msgid "Manage automated stream alerts."
 msgstr "Behandle automatiserte strømvarsler."
 
-#: redbot/cogs/streams/streams.py:322
+#: redbot/cogs/streams/streams.py:421
 #, docstring
 msgid "Manage Twitch stream notifications."
 msgstr "Administrer Twitch-stream varsler."
 
-#: redbot/cogs/streams/streams.py:334
+#: redbot/cogs/streams/streams.py:433
 #, docstring
 msgid "Toggle alerts in this or the given channel for a Twitch stream."
 msgstr "Aktiver varsler i denne eller den gitte kanalen for en Twitch-streams."
 
-#: redbot/cogs/streams/streams.py:337
+#: redbot/cogs/streams/streams.py:436
 msgid "Please supply the name of a *Twitch* channel, not a Discord channel."
 msgstr "Vennligst fyll inn navnet på en *Twitch*-kanal, ikke en Discord-kanal."
 
-#: redbot/cogs/streams/streams.py:351
+#: redbot/cogs/streams/streams.py:450
 #, docstring
 msgid "Toggle alerts in this channel for a YouTube stream."
 msgstr "Veksle varsler i denne kanalen for en YouTube-strøm."
 
-#: redbot/cogs/streams/streams.py:363
+#: redbot/cogs/streams/streams.py:462
 #, docstring
 msgid "Toggle alerts in this channel for a Picarto stream."
 msgstr "Veksle varsler i denne kanalen for en Picarto strømme."
 
-#: redbot/cogs/streams/streams.py:368
+#: redbot/cogs/streams/streams.py:474
+#, docstring
+msgid "Toggle alerts in this channel for a Kick stream."
+msgstr "Veksle varsler i denne kanalen for en Kick stream."
+
+#: redbot/cogs/streams/streams.py:479
 #, docstring
 msgid "Disable all stream alerts in this channel or server.\n\n"
 "        `[p]streamalert stop` will disable this channel's stream\n"
@@ -139,47 +171,47 @@ msgstr "Deaktiver alle stream-varsler i denne kanalen eller serveren.\n\n"
 "        denne serveren.\n"
 "        "
 
-#: redbot/cogs/streams/streams.py:398
+#: redbot/cogs/streams/streams.py:509
 msgid "All the stream alerts in this server have been disabled."
 msgstr "Alle kringkastingsvarsler i denne serveren har blitt deaktivert."
 
-#: redbot/cogs/streams/streams.py:400
+#: redbot/cogs/streams/streams.py:511
 msgid "All the stream alerts in this channel have been disabled."
 msgstr "Alle strømsvarsler i denne kanalen har blitt deaktivert."
 
-#: redbot/cogs/streams/streams.py:406
+#: redbot/cogs/streams/streams.py:517
 #, docstring
 msgid "List all active stream alerts in this server."
 msgstr "List alle aktive stream-varsler på denne serveren."
 
-#: redbot/cogs/streams/streams.py:409
+#: redbot/cogs/streams/streams.py:520
 msgid "Active alerts:\n\n"
 msgstr "Aktive varsler:\n\n"
 
-#: redbot/cogs/streams/streams.py:417
+#: redbot/cogs/streams/streams.py:528
 msgid "There are no active alerts in this server."
 msgstr "Det er ingen aktive varsler i denne serveren."
 
-#: redbot/cogs/streams/streams.py:499
+#: redbot/cogs/streams/streams.py:621
 #, docstring
 msgid "Manage stream alert settings."
 msgstr "Administrer stream varslingsinnstillinger."
 
-#: redbot/cogs/streams/streams.py:505
+#: redbot/cogs/streams/streams.py:627
 #, docstring
 msgid "Set stream check refresh time."
 msgstr "Angi stream-sjekk oppdateringstid."
 
-#: redbot/cogs/streams/streams.py:507
+#: redbot/cogs/streams/streams.py:629
 msgid "You cannot set the refresh timer to less than 60 seconds"
 msgstr "Du kan ikke sette oppdateringsholderen til under 60 sekunder"
 
-#: redbot/cogs/streams/streams.py:517
+#: redbot/cogs/streams/streams.py:639
 #, docstring
 msgid "Explain how to set the twitch token."
 msgstr "Forklar hvordan du kan sette twitch token."
 
-#: redbot/cogs/streams/streams.py:518
+#: redbot/cogs/streams/streams.py:640
 msgid "To set the twitch API tokens, follow these steps:\n"
 "1. Go to this page: {link}.\n"
 "2. Click *Register Your Application*.\n"
@@ -199,12 +231,37 @@ msgstr "Følg disse trinnene for å angi twitch API-tokens:\n"
 "Merk: Disse tokens bør kun brukes i en privat kanal\n"
 "eller i DM med boten.\n"
 
-#: redbot/cogs/streams/streams.py:543
+#: redbot/cogs/streams/streams.py:665
+#, docstring
+msgid "Explain how to set the Kick token."
+msgstr "Forklar hvordan du kan sette Kick token."
+
+#: redbot/cogs/streams/streams.py:666
+msgid "To get one, do the following:\n"
+"1. Go to this page: {link}.\n"
+"2. Click on *Create new*.\n"
+"3. Fill the name and description, for *Redirection URL* add *http://localhost*.\n"
+"4. Click on *Create Application*.\n"
+"5. Copy your client ID and your client secret into:\n"
+"{command}\n\n"
+"Note: These tokens are sensitive and should only be used in a private channel\n"
+"or in DM with the bot.\n"
+msgstr "Slik gjør du dette:\n"
+"1. Gå til denne siden: {link}.\n"
+"2. Klikk på *Lag ny*.\n"
+"3. Fyll inn navn og beskrivelse, for *Omadressering URL* legg til *http://localhost*.\n"
+"4. Klikk på *Lag program*.\n"
+"5. Kopier din klient-ID og din klient hemmelig i:\n"
+"{command}\n\n"
+"Merk: Disse tegnene er følsomme og skal kun brukes i en privat kanal\n"
+"eller i DM med boten.\n"
+
+#: redbot/cogs/streams/streams.py:689
 #, docstring
 msgid "Explain how to set the YouTube token."
 msgstr "Forklar hvordan du kan angi YouTube token."
 
-#: redbot/cogs/streams/streams.py:545
+#: redbot/cogs/streams/streams.py:691
 msgid "To get one, do the following:\n"
 "1. Create a project\n"
 "(see {link1} for details)\n"
@@ -226,16 +283,16 @@ msgstr "For å få en, gjør følgende:\n"
 "Merk: Disse tokens bør kun brukes i en privat kanal\n"
 "eller i DM med boten.\n"
 
-#: redbot/cogs/streams/streams.py:562
+#: redbot/cogs/streams/streams.py:708
 msgid "<your_api_key_here>"
 msgstr "<your_api_key_here>"
 
-#: redbot/cogs/streams/streams.py:571
+#: redbot/cogs/streams/streams.py:717
 #, docstring
 msgid "Manage custom messages for stream alerts."
 msgstr "Behandle egen melding for stream-varsler."
 
-#: redbot/cogs/streams/streams.py:577
+#: redbot/cogs/streams/streams.py:723
 #, docstring
 msgid "Set stream alert message when mentions are enabled.\n\n"
 "        Use `{mention}` in the message to insert the selected mentions.\n"
@@ -250,11 +307,11 @@ msgstr "Sett strøms varslingsmelding når nevninger er aktivert.\n\n"
 "        For eksempel: `[p]streamset message mention {mention}, {stream.display_name} is live!`\n"
 "        "
 
-#: redbot/cogs/streams/streams.py:587 redbot/cogs/streams/streams.py:601
+#: redbot/cogs/streams/streams.py:733 redbot/cogs/streams/streams.py:747
 msgid "Stream alert message set!"
 msgstr "Strøm varsling melding satt!"
 
-#: redbot/cogs/streams/streams.py:592
+#: redbot/cogs/streams/streams.py:738
 #, docstring
 msgid "Set stream alert message when mentions are disabled.\n\n"
 "        Use `{stream}` in the message to insert the channel or username.\n"
@@ -267,170 +324,173 @@ msgstr "Sett strøms varslingsmelding når nevninger er deaktivert.\n\n"
 "        For eksempel: `[p]streamset message nomention {stream.display_name} is live!`\n"
 "        "
 
-#: redbot/cogs/streams/streams.py:606
+#: redbot/cogs/streams/streams.py:752
 #, docstring
 msgid "Reset the stream alert messages in this server."
 msgstr "Tilbakestill strømsvarselsmeldingene på denne serveren."
 
-#: redbot/cogs/streams/streams.py:610
+#: redbot/cogs/streams/streams.py:756
 msgid "Stream alerts in this server will now use the default alert message."
 msgstr "Strøm varsler i denne serveren bruker nå standard varslingsmelding."
 
-#: redbot/cogs/streams/streams.py:615
+#: redbot/cogs/streams/streams.py:761
 #, docstring
 msgid "Manage mention settings for stream alerts."
 msgstr "Behandle nevnelsesinnstillinger for strømlinjevarsler."
 
-#: redbot/cogs/streams/streams.py:621
+#: redbot/cogs/streams/streams.py:767
 #, docstring
 msgid "Toggle the `@​everyone` mention."
 msgstr "Veksle nevnelsen til `@everyone`."
 
-#: redbot/cogs/streams/streams.py:627
+#: redbot/cogs/streams/streams.py:773
 msgid "{everyone} will no longer be mentioned for stream alerts."
 msgstr "{everyone} vil ikke lenger bli nevnt for strømvarsler."
 
-#: redbot/cogs/streams/streams.py:634
+#: redbot/cogs/streams/streams.py:780
 msgid "When a stream is live, {everyone} will be mentioned."
 msgstr "Når en streamer er live, vil {everyone} bli nevnt."
 
-#: redbot/cogs/streams/streams.py:642
+#: redbot/cogs/streams/streams.py:788
 #, docstring
 msgid "Toggle the `@​here` mention."
 msgstr "Veksle følgende ommening `@here`."
 
-#: redbot/cogs/streams/streams.py:648
+#: redbot/cogs/streams/streams.py:794
 msgid "{here} will no longer be mentioned for stream alerts."
 msgstr "{here} vil ikke lenger bli nevnt for strømvarsler."
 
-#: redbot/cogs/streams/streams.py:655
+#: redbot/cogs/streams/streams.py:801
 msgid "When a stream is live, {here} will be mentioned."
 msgstr "Når en streamer er live, vil {here} bli nevnt."
 
-#: redbot/cogs/streams/streams.py:663
+#: redbot/cogs/streams/streams.py:809
 #, docstring
 msgid "Toggle a role mention."
 msgstr "Veksle en rolle omtale."
 
-#: redbot/cogs/streams/streams.py:668
+#: redbot/cogs/streams/streams.py:814
 msgid "{role} will no longer be mentioned for stream alerts."
 msgstr "{role} vil ikke lenger bli nevnt for strømvarsler."
 
-#: redbot/cogs/streams/streams.py:674
+#: redbot/cogs/streams/streams.py:820
 msgid "When a stream or community is live, {role} will be mentioned."
 msgstr "Når en streamer er live, vil {role} bli nevnt."
 
-#: redbot/cogs/streams/streams.py:678
+#: redbot/cogs/streams/streams.py:824
 msgid "Since the role is not mentionable, it will be momentarily made mentionable when announcing a streamalert. Please make sure I have the correct permissions to manage this role, or else members of this role won't receive a notification."
 msgstr "Siden rollen ikke er nevnt, vil den kunne nevnes momentant når den annonseres et strømlinjeprogram. Vennligst sørg for at jeg har riktige rettigheter for å administrere denne rollen, eller andre medlemmer av denne rollen vil ikke motta en varsling."
 
-#: redbot/cogs/streams/streams.py:689
+#: redbot/cogs/streams/streams.py:835
 #, docstring
 msgid "Toggle alert deletion for when streams go offline."
 msgstr "Veksle sletting av varsler for når strømmene går frakoblet."
 
-#: redbot/cogs/streams/streams.py:692
+#: redbot/cogs/streams/streams.py:838
 msgid "The notifications will be deleted once streams go offline."
 msgstr "Varslene vil bli slettet når strømmene går frakoblet."
 
-#: redbot/cogs/streams/streams.py:694
+#: redbot/cogs/streams/streams.py:840
 msgid "Notifications will no longer be deleted."
 msgstr "Varsler vil ikke lenger bli slettet."
 
-#: redbot/cogs/streams/streams.py:699
+#: redbot/cogs/streams/streams.py:845
 #, docstring
 msgid "Toggle excluding rerun streams from alerts."
 msgstr "Slå av/på omringingsstrømmer fra varsler."
 
-#: redbot/cogs/streams/streams.py:704
+#: redbot/cogs/streams/streams.py:850
 msgid "Streams of type 'rerun' will be included in alerts."
 msgstr "Strømninger av typen 'kjør om igjen' vil bli inkludert i varsler."
 
-#: redbot/cogs/streams/streams.py:707
+#: redbot/cogs/streams/streams.py:853
 msgid "Streams of type 'rerun' will no longer send an alert."
 msgstr "Strømmer av typen 'kjør om igjen' vil ikke lenger sende et varsel."
 
-#: redbot/cogs/streams/streams.py:712
+#: redbot/cogs/streams/streams.py:858
 #, docstring
 msgid "Toggle excluding YouTube streams schedules from alerts."
 msgstr "Slå av/på YouTube-strømmer tidsplaner fra varsler."
 
-#: redbot/cogs/streams/streams.py:717
+#: redbot/cogs/streams/streams.py:863
 msgid "Streams schedules will be included in alerts."
 msgstr "Stream-planer vil bli inkludert i varsler."
 
-#: redbot/cogs/streams/streams.py:720
+#: redbot/cogs/streams/streams.py:866
 msgid "Streams schedules will no longer send an alert."
 msgstr "Streamer tidsplaner vil ikke lenger sende et varsel."
 
-#: redbot/cogs/streams/streams.py:725
+#: redbot/cogs/streams/streams.py:871
 #, docstring
 msgid "Toggle whether to use buttons for stream alerts."
 msgstr "Aktiver om du vil bruke knapper ''buttons'' under varsler."
 
-#: redbot/cogs/streams/streams.py:730
+#: redbot/cogs/streams/streams.py:876
 msgid "I will no longer use buttons in stream alerts."
 msgstr "Jeg vil ikke lenger bruke knapper ''buttons'' i strømvarsler."
 
-#: redbot/cogs/streams/streams.py:733
+#: redbot/cogs/streams/streams.py:879
 msgid "I will use buttons in stream alerts."
 msgstr "Jeg vil sette knapper ''buttons'' under varsel-meldingen."
 
-#: redbot/cogs/streams/streams.py:741
+#: redbot/cogs/streams/streams.py:887
 msgid "I'll now send a notification in the {channel.mention} channel when {stream.name} is live."
 msgstr "Jeg sender fra nå et varsel i {channel.mention} når {stream.name} er live."
 
-#: redbot/cogs/streams/streams.py:751
+#: redbot/cogs/streams/streams.py:897
 msgid "I won't send notifications about {stream.name} in the {channel.mention} channel anymore"
 msgstr "Jeg vil ikke sende varsler om {stream.name} i {channel.mention} lenger"
 
-#: redbot/cogs/streams/streams.py:920
+#: redbot/cogs/streams/streams.py:1069
 msgid "{mention}, {display_name} is live!"
 msgstr "{mention}, {display_name} er live!"
 
-#: redbot/cogs/streams/streams.py:940
+#: redbot/cogs/streams/streams.py:1089
 msgid "{display_name} is live!"
 msgstr "{display_name} er live!"
 
-#: redbot/cogs/streams/streamtypes.py:227
+#: redbot/cogs/streams/streamtypes.py:233
 msgid "This stream will start <t:{time}:R>"
 msgstr ""
 
-#: redbot/cogs/streams/streamtypes.py:231
+#: redbot/cogs/streams/streamtypes.py:237
 msgid "This stream was scheduled for <t:{time}:R>"
 msgstr ""
 
-#: redbot/cogs/streams/streamtypes.py:446
+#: redbot/cogs/streams/streamtypes.py:452
+#: redbot/cogs/streams/streamtypes.py:610
 msgid "Untitled broadcast"
 msgstr "Frakoblet sending"
 
-#: redbot/cogs/streams/streamtypes.py:448
+#: redbot/cogs/streams/streamtypes.py:454
 msgid " - Rerun"
 msgstr " - kjøre om igjen"
 
-#: redbot/cogs/streams/streamtypes.py:451
-#: redbot/cogs/streams/streamtypes.py:497
+#: redbot/cogs/streams/streamtypes.py:457
+#: redbot/cogs/streams/streamtypes.py:503
 msgid "Followers"
 msgstr "Følgere"
 
-#: redbot/cogs/streams/streamtypes.py:452
-#: redbot/cogs/streams/streamtypes.py:498
+#: redbot/cogs/streams/streamtypes.py:458
+#: redbot/cogs/streams/streamtypes.py:504
+#: redbot/cogs/streams/streamtypes.py:613
 msgid "Total views"
 msgstr "Visninger totalt"
 
-#: redbot/cogs/streams/streamtypes.py:457
+#: redbot/cogs/streams/streamtypes.py:463
+#: redbot/cogs/streams/streamtypes.py:618
 msgid "Playing: "
 msgstr "Spiller: "
 
-#: redbot/cogs/streams/streamtypes.py:503
+#: redbot/cogs/streams/streamtypes.py:509
 msgid "None"
 msgstr "Ingen"
 
-#: redbot/cogs/streams/streamtypes.py:506
+#: redbot/cogs/streams/streamtypes.py:512
 msgid "NSFW | "
 msgstr "NSFW | "
 
-#: redbot/cogs/streams/streamtypes.py:510
+#: redbot/cogs/streams/streamtypes.py:516
 msgid "{adult}Category: {category} | Tags: {tags}"
 msgstr "{adult}Kategori: {category} ＋ Tagger: {tags}"
 

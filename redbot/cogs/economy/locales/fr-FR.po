@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2023-06-14 02:57+0000\n"
+"POT-Creation-Date: 2026-05-23 05:08+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -124,11 +124,11 @@ msgid "Set the balance of a user's bank account.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/economy/economy.py:262
+#: redbot/cogs/economy/economy.py:262 redbot/cogs/economy/economy.py:312
 msgid "{author} added {num} {currency} to {user}'s account."
 msgstr "{author} a ajouté {num} {currency} au compte de {user}."
 
-#: redbot/cogs/economy/economy.py:270
+#: redbot/cogs/economy/economy.py:270 redbot/cogs/economy/economy.py:343
 msgid "{author} removed {num} {currency} from {user}'s account."
 msgstr "{author} a retiré {num} {currency} du compte de {user}."
 
@@ -136,7 +136,41 @@ msgstr "{author} a retiré {num} {currency} du compte de {user}."
 msgid "{author} set {user}'s account balance to {num} {currency}."
 msgstr "{author} définit le solde du compte de {user} à {num} {currency}."
 
-#: redbot/cogs/economy/economy.py:292
+#: redbot/cogs/economy/economy.py:293
+#, docstring
+msgid "Add currency to a user's bank account.\n\n"
+"        Example:\n"
+"        - `[p]bank add @Twentysix 100` - Increases balance by 100\n\n"
+"        **Arguments**\n\n"
+"        - `<to>` The user to give currency to.\n"
+"        - `<creds>` The amount of currency to add.\n"
+"        "
+msgstr "Ajouter une devise au compte bancaire d'un utilisateur.\n\n"
+"        Exemple:\n"
+"        - `[p]banque ajouter @Twentysix 100` - Augmente la balance de 100\n\n"
+"        **Arguments**\n\n"
+"        - `<to>` L'utilisateur auquel donner de la monnaie.\n"
+"        - `<creds>` Le montant de la monnaie à ajouter.\n"
+"        "
+
+#: redbot/cogs/economy/economy.py:324
+#, docstring
+msgid "Remove currency from a user's bank account.\n\n"
+"        Example:\n"
+"        - `[p]bank sub @Twentysix 50` - Decreases balance by 50\n\n"
+"        **Arguments**\n\n"
+"        - `<to>` The user to remove currency from.\n"
+"        - `<creds>` The amount of currency to remove.\n"
+"        "
+msgstr "Retirer une devise du compte bancaire d'un utilisateur.\n\n"
+"        Exemple :\n"
+"        - `[p]sous banque @Twentysix 50` - Diminue le solde de 50\n\n"
+"        **Arguments**\n\n"
+"        - `<to>` L'utilisateur à supprimer la devise.\n"
+"        - `<creds>` Le montant de la monnaie à supprimer.\n"
+"        "
+
+#: redbot/cogs/economy/economy.py:354
 #, docstring
 msgid "Get some free currency.\n\n"
 "        The amount awarded and frequency can be configured.\n"
@@ -145,13 +179,13 @@ msgstr "Obtenez des devises gratuites.\n\n"
 "        Le montant attribué et la fréquence peuvent être configurés.\n"
 "        "
 
-#: redbot/cogs/economy/economy.py:312 redbot/cogs/economy/economy.py:368
+#: redbot/cogs/economy/economy.py:374 redbot/cogs/economy/economy.py:430
 msgid "You've reached the maximum amount of {currency}! Please spend some more 😬\n\n"
 "You currently have {new_balance} {currency}."
 msgstr "Vous avez atteint le montant maximum de {currency} ! Veuillez dépenser plus 😬\n\n"
 "Vous avez actuellement {new_balance} {currency}."
 
-#: redbot/cogs/economy/economy.py:326 redbot/cogs/economy/economy.py:384
+#: redbot/cogs/economy/economy.py:388 redbot/cogs/economy/economy.py:446
 msgid "{author.mention} Here, take some {currency}. Enjoy! (+{amount} {currency}!)\n\n"
 "You currently have {new_balance} {currency}.\n\n"
 "You are currently #{pos} on the global leaderboard!"
@@ -159,11 +193,11 @@ msgstr "{author.mention} Tenez, voici un peu de {currency}. Amusez-vous bien ! (
 "Vous avez actuellement {new_balance} {currency}.\n\n"
 "Vous êtes actuellement #{pos} sur le classement global !"
 
-#: redbot/cogs/economy/economy.py:345 redbot/cogs/economy/economy.py:402
+#: redbot/cogs/economy/economy.py:407 redbot/cogs/economy/economy.py:464
 msgid "{author.mention} Too soon. Your next payday is {relative_time}."
 msgstr "{author.mention} Trop tôt. Pour le prochain payday, vous devez attendre {relative_time}."
 
-#: redbot/cogs/economy/economy.py:410
+#: redbot/cogs/economy/economy.py:472
 #, docstring
 msgid "Print the leaderboard.\n\n"
 "        Defaults to top 10.\n\n"
@@ -177,40 +211,40 @@ msgid "Print the leaderboard.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/economy/economy.py:427
+#: redbot/cogs/economy/economy.py:489
 msgid "Page {page_num}/{page_len}."
 msgstr "Page {page_num}/{page_len}."
 
-#: redbot/cogs/economy/economy.py:433
+#: redbot/cogs/economy/economy.py:495
 msgid "Economy Leaderboard"
 msgstr "Classement Economique"
 
-#: redbot/cogs/economy/economy.py:452
+#: redbot/cogs/economy/economy.py:514
 msgid "There are no accounts in the bank."
 msgstr "Il n'y a pas de comptes dans cette banque."
 
-#: redbot/cogs/economy/economy.py:456
+#: redbot/cogs/economy/economy.py:518
 msgid "Name"
 msgstr "Nom"
 
-#: redbot/cogs/economy/economy.py:457
+#: redbot/cogs/economy/economy.py:519
 msgid "Score"
 msgstr "Score"
 
-#: redbot/cogs/economy/economy.py:523
+#: redbot/cogs/economy/economy.py:585
 msgid "No balances found."
 msgstr "Aucune balance trouvée."
 
-#: redbot/cogs/economy/economy.py:528
+#: redbot/cogs/economy/economy.py:590
 #, docstring
 msgid "Show the payouts for the slot machine."
 msgstr "Montrer les gains de la machine à sous."
 
-#: redbot/cogs/economy/economy.py:532
+#: redbot/cogs/economy/economy.py:594
 msgid "I can't send direct messages to you."
 msgstr "Je ne peux pas vous envoyer de messages privé."
 
-#: redbot/cogs/economy/economy.py:537
+#: redbot/cogs/economy/economy.py:599
 #, docstring
 msgid "Use the slot machine.\n\n"
 "        Example:\n"
@@ -220,44 +254,44 @@ msgid "Use the slot machine.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/economy/economy.py:564
+#: redbot/cogs/economy/economy.py:626
 msgid "You're on cooldown, try again in a bit."
 msgstr "Vous devez attendre, réessayez dans un moment."
 
-#: redbot/cogs/economy/economy.py:567
+#: redbot/cogs/economy/economy.py:629
 msgid "That's an invalid bid amount, sorry :/"
 msgstr "C'est un montant invalide pour une mise, désolé :/"
 
-#: redbot/cogs/economy/economy.py:570
+#: redbot/cogs/economy/economy.py:632
 msgid "You ain't got enough money, friend."
 msgstr "Vous n'avez pas assez d'argent, l'ami."
 
-#: redbot/cogs/economy/economy.py:625
+#: redbot/cogs/economy/economy.py:687
 msgid "You've reached the maximum amount of {currency}! Please spend some more 😬\n"
 "{old_balance} -> {new_balance}!"
 msgstr "Vous avez atteint le montant maximum de {currency} ! Veuillez dépenser plus 😬\n"
 "{old_balance} -> {new_balance}!"
 
-#: redbot/cogs/economy/economy.py:640
+#: redbot/cogs/economy/economy.py:702
 msgid "Nothing!"
 msgstr "Rien !"
 
-#: redbot/cogs/economy/economy.py:644
+#: redbot/cogs/economy/economy.py:706
 msgid "Your bid: {bid}"
 msgstr "Votre mise : {bid}"
 
-#: redbot/cogs/economy/economy.py:645
+#: redbot/cogs/economy/economy.py:707
 msgid "\n"
 "{old_balance} - {bid} (Your bid) + {pay} (Winnings) → {new_balance}!"
 msgstr "\n"
 "{old_balance} - {bid} (Votre mise) + {pay} (Gains) → {new_balance} !"
 
-#: redbot/cogs/economy/economy.py:662
+#: redbot/cogs/economy/economy.py:724
 #, docstring
 msgid "Base command to manage Economy settings."
 msgstr "Commande de base pour gérer les paramètres de l'Economie."
 
-#: redbot/cogs/economy/economy.py:666
+#: redbot/cogs/economy/economy.py:728
 #, docstring
 msgid "\n"
 "        Shows the current economy settings\n"
@@ -266,7 +300,7 @@ msgstr "\n"
 "        Montre les paramètres économiques actuels\n"
 "        "
 
-#: redbot/cogs/economy/economy.py:681
+#: redbot/cogs/economy/economy.py:743
 msgid "---Economy Settings---\n"
 "Minimum slot bid: {slot_min}\n"
 "Maximum slot bid: {slot_max}\n"
@@ -280,11 +314,11 @@ msgstr "--- Paramètres Économiques---\n"
 "Montant du jour de paie : {payday_amount}\n"
 "Délai de récupération du jour de paie : {payday_time}"
 
-#: redbot/cogs/economy/economy.py:698
+#: redbot/cogs/economy/economy.py:760
 msgid "---Role Payday Amounts---\n"
 msgstr "---Montants du Role Jour de paye--\n"
 
-#: redbot/cogs/economy/economy.py:702
+#: redbot/cogs/economy/economy.py:764
 #, docstring
 msgid "Set the minimum slot machine bid.\n\n"
 "        Example:\n"
@@ -294,15 +328,15 @@ msgid "Set the minimum slot machine bid.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/economy/economy.py:719
+#: redbot/cogs/economy/economy.py:781
 msgid "Warning: Minimum bid is greater than the maximum bid ({max_bid}). Slots will not work."
 msgstr "Attention : l'enchère minimale est supérieure à l'enchère maximale ({max_bid}). Les enchères ne fonctionneront pas."
 
-#: redbot/cogs/economy/economy.py:730
+#: redbot/cogs/economy/economy.py:792
 msgid "Minimum bid is now {bid} {currency}."
 msgstr "La mise minimum est maintenant de {bid} {currency}."
 
-#: redbot/cogs/economy/economy.py:737
+#: redbot/cogs/economy/economy.py:799
 #, docstring
 msgid "Set the maximum slot machine bid.\n\n"
 "        Example:\n"
@@ -312,15 +346,15 @@ msgid "Set the maximum slot machine bid.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/economy/economy.py:754
+#: redbot/cogs/economy/economy.py:816
 msgid "Warning: Maximum bid is less than the minimum bid ({min_bid}). Slots will not work."
 msgstr "Attention : l'enchère maximale est inférieure à l'enchère minimale ({min_bid}). Les enchères ne fonctionneront pas."
 
-#: redbot/cogs/economy/economy.py:765
+#: redbot/cogs/economy/economy.py:827
 msgid "Maximum bid is now {bid} {currency}."
 msgstr "La mise maximum est maintenant de {bid} {currency}."
 
-#: redbot/cogs/economy/economy.py:774
+#: redbot/cogs/economy/economy.py:836
 #, docstring
 msgid "Set the cooldown for the slot machine.\n\n"
 "        Examples:\n"
@@ -332,11 +366,11 @@ msgid "Set the cooldown for the slot machine.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/economy/economy.py:791
+#: redbot/cogs/economy/economy.py:853
 msgid "Cooldown is now {num} seconds."
 msgstr "Le cooldown est maintenant de {num} secondes."
 
-#: redbot/cogs/economy/economy.py:797
+#: redbot/cogs/economy/economy.py:859
 #, docstring
 msgid "Set the cooldown for the payday command.\n\n"
 "        Examples:\n"
@@ -348,11 +382,11 @@ msgid "Set the cooldown for the payday command.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/economy/economy.py:815
+#: redbot/cogs/economy/economy.py:877
 msgid "Value modified. At least {num} seconds must pass between each payday."
 msgstr "Valeur modifiée. Au moins {num} secondes doivent passer entre chaque payday."
 
-#: redbot/cogs/economy/economy.py:822
+#: redbot/cogs/economy/economy.py:884
 #, docstring
 msgid "Set the amount earned each payday.\n\n"
 "        Example:\n"
@@ -362,15 +396,15 @@ msgid "Set the amount earned each payday.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/economy/economy.py:835
+#: redbot/cogs/economy/economy.py:897
 msgid "Amount must be greater than zero and less than {maxbal}."
 msgstr "Le montant doit être supérieur à zéro et inférieur à {maxbal}."
 
-#: redbot/cogs/economy/economy.py:845
+#: redbot/cogs/economy/economy.py:907
 msgid "Every payday will now give {num} {currency}."
 msgstr "Chaque payday donnera désormais {num} {currency}."
 
-#: redbot/cogs/economy/economy.py:852
+#: redbot/cogs/economy/economy.py:914
 #, docstring
 msgid "Set the amount earned each payday for a role.\n\n"
 "        Set to `0` to remove the payday amount you set for that role.\n\n"
@@ -383,19 +417,19 @@ msgid "Set the amount earned each payday for a role.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/economy/economy.py:870
+#: redbot/cogs/economy/economy.py:932
 msgid "The bank requires that you set the payday to be less than its maximum balance of {maxbal}."
 msgstr ""
 
-#: redbot/cogs/economy/economy.py:877
+#: redbot/cogs/economy/economy.py:939
 msgid "The bank must be per-server for per-role paydays to work."
 msgstr "La banque doit être par serveur pour que les paydays par rôle fonctionnent."
 
-#: redbot/cogs/economy/economy.py:883
+#: redbot/cogs/economy/economy.py:945
 msgid "The payday value attached to role has been removed. Users with this role will now receive the default pay of {num} {currency}."
 msgstr "La valeur du jour de paye attachée au rôle a été supprimée. Les utilisateurs avec ce rôle recevront désormais le paiement par défaut de {num} {currency}."
 
-#: redbot/cogs/economy/economy.py:892
+#: redbot/cogs/economy/economy.py:954
 msgid "Every payday will now give {num} {currency} to people with the role {role_name}."
 msgstr "Chaque payday donnera désormais {num} {currency} aux personnes ayant le rôle {role_name}."
 
