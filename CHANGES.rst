@@ -102,7 +102,7 @@ Deprecations
 See also: `incompatible_changes/future`
 
 - **Core - Command-line Interfaces** - The unsupported ``--disable-intent`` flag will stop accepting privileged intents starting with Red 3.6.0 - you can instead use ``redbot --edit`` to configure instance's privileged intents permanently or specify the new ``--disable-privileged-intent`` flag at startup (:issue:`6828`)
-- **Core - Dependencies** - Red will require Python 3.11 or higher starting with Red 3.6.0 (:issue:`6850`)
+- **Core - Dependencies** - Red will require Python 3.11 or higher starting with Red 3.6.0 (:issue:`6735`)
 - **Core - OS Support** - Red will no longer support running on armv7l architecture starting with Red 3.6.0 (:issue:`6845`)
 - **Core - OS Support** - Red will no longer support running on Intel-based Macs (macOS x86_64) starting with Red 3.6.0 (:issue:`6845`)
 
