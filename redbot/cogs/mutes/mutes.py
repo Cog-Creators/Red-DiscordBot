@@ -1224,7 +1224,7 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
         issues_list = []
         for member in users:
             ret = MuteResponse(success=False, reason=None, user=member)
-            if member.guild_permissions >= ctx.author.guild_permissions:
+            if not await self.is_allowed_by_hierarchy(ctx.guild, ctx.author, member):
                 ret.reason = _(MUTE_UNMUTE_ISSUES["hierarchy_problem"])
                 issues_list.append(ret)
                 continue

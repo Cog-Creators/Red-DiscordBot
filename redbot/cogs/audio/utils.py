@@ -8,9 +8,11 @@ import time
 
 from enum import Enum, unique
 from pathlib import Path
-from typing import Any, MutableMapping, Tuple, Union
+from typing import Any, Dict, Final, Literal, MutableMapping, Optional, Tuple, Union
 
+import aiohttp
 import discord
+import lavalink
 import psutil
 from red_commons.logging import getLogger
 
@@ -65,6 +67,63 @@ DEFAULT_LAVALINK_SETTINGS = {
     "java__Xms": MIN_JAVA_RAM,
     "java__Xmx": MAX_JAVA_RAM,
 }
+
+YT_OAUTH_CLIENT_TV: Final = "TV"
+YT_OAUTH_CLIENT_ANDROID_VR: Final = "ANDROID_VR"
+# fixed OAuth client values used by the apps LL imitates
+# taken from:
+# https://github.com/lavalink-devs/youtube-source/blob/7e11ffa8e378047f92cf6f61306be769d3bddb80/common/src/main/java/dev/lavalink/youtube/http/OauthClient.java#L6
+YT_OAUTH_CLIENT_IDS = {
+    YT_OAUTH_CLIENT_TV: {
+        "client_id": "861556708454-d6dlm3lh05idd8npek18k6be8ba3oc68.apps.googleusercontent.com",
+        "client_secret": "SboVhoG9s0rNafixCSGGKXAT",
+        "scope": "http://gdata.youtube.com https://www.googleapis.com/auth/youtube",
+        "device_model": "ytlr::",
+    },
+    YT_OAUTH_CLIENT_ANDROID_VR: {
+        "client_id": "652469312169-4lvs9bnhr9lpns9v451j5oivd81vjvu1.apps.googleusercontent.com",
+        "client_secret": "3fTWrBJI5Uojm1TK7_iJCW5Z",
+        "scope": "https://www.googleapis.com/auth/youtube",
+        "device_model": "PICO4",
+    },
+}
+
+
+async def setup_yt_oauth_refresh_tokens(refresh_tokens: Dict[str, Optional[str]]) -> None:
+    for client_name, refresh_token in refresh_tokens.items():
+        if client_name not in YT_OAUTH_CLIENT_IDS:
+            continue
+        await update_yt_oauth_refresh_token(client_name, refresh_token)
+
+
+async def update_yt_oauth_refresh_token(
+    client_name: Literal["TV", "ANDROID_VR"], refresh_token: Optional[str]
+) -> None:
+    if refresh_token is None:
+        return
+
+    if client_name == YT_OAUTH_CLIENT_TV:
+        path = "/youtube"
+    elif client_name == YT_OAUTH_CLIENT_ANDROID_VR:
+        path = "/youtube/vr"
+    else:
+        raise ValueError("unexpected client name")
+
+    payload = {"refreshToken": refresh_token or None}
+    for node in lavalink.get_all_nodes():
+        try:
+            await node.request("POST", path, json=payload)
+        except lavalink.HTTPResponseError as exc:
+            if exc.status == 404:
+                # the given path is not registered - plugin disabled
+                continue
+            if (
+                exc.status == 400
+                and exc.data.get("message") == "The YouTube source manager is not registered."
+            ):
+                # while built-in YT source exists, this message is returned instead
+                continue
+            raise
 
 
 def sizeof_fmt(num: Union[float, int]) -> str:

@@ -16,6 +16,33 @@ The system it's restored to can be different from the system that was backed up.
     :local:
     :depth: 2
 
+What is included in a backup
+****************************
+
+A backup contains all of the data that Red and its cogs store in the instance's data path.
+This includes the settings and data of Core Red and of every cog,
+regardless of the data storage backend the instance uses (it is converted to JSON for the backup).
+
+A backup also contains the **list** of repos that were added to Downloader
+(their names, URLs and branches), but **not** the repos and cogs themselves.
+
+The following are **not** included in a backup:
+
+- Repos and cogs installed through Downloader, and the libraries they installed.
+  These are downloaded again from the repos listed in the backup when you restore it.
+- Cogs that you placed in the cogs folder manually,
+  as well as cogs located in any other path that was added with ``[p]addpath``.
+- Audio's Lavalink jar (it is downloaded again when Audio loads) and Audio's logs.
+- Any files that are stored outside of the instance's data path.
+
+.. warning::
+
+    Since repos and cogs are downloaded again when restoring, a repo that no longer exists
+    (or that you no longer have access to) cannot be restored,
+    and the cogs from such a repo have to be reinstalled by you in a different way.
+    The same applies if the commit that a cog was installed from can no longer be found in its repo.
+    If you rely on a repo or on a manually added cog, keep a separate copy of it.
+
 Creating backups
 ****************
 

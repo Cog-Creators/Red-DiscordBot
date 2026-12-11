@@ -60,7 +60,7 @@ class LocalTrackUtilities(MixinMeta, metaclass=CompositeMetaClass):
         audio_data = LocalPath(None, self.local_folder_current_path)
         try:
             if query.local_track_path is not None:
-                query.local_track_path.path.relative_to(audio_data.to_string())
+                query.local_track_path.relative_to(audio_data.to_string())
             else:
                 return []
         except ValueError:

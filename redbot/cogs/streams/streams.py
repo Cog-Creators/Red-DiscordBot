@@ -650,7 +650,7 @@ class Streams(commands.Cog):
             "Note: These tokens are sensitive and should only be used in a private channel\n"
             "or in DM with the bot.\n"
         ).format(
-            link="https://dev.twitch.tv/dashboard/apps",
+            link="https://dev.twitch.tv/console/apps",
             localhost=inline("http://localhost"),
             command="`{}set api twitch client_id {} client_secret {}`".format(
                 ctx.clean_prefix, _("<your_client_id_here>"), _("<your_client_secret_here>")

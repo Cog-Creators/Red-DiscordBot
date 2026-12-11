@@ -7,6 +7,7 @@ from red_commons.logging import getLogger
 from redbot.core import data_manager
 from redbot.core.i18n import Translator
 from ...manager import ServerManager
+from ...utils import setup_yt_oauth_refresh_tokens
 from ..abc import MixinMeta
 from ..cog_utils import CompositeMetaClass
 
@@ -142,4 +143,6 @@ class LavalinkTasks(MixinMeta, metaclass=CompositeMetaClass):
             return
         if external:
             await asyncio.sleep(5)
+
+        await setup_yt_oauth_refresh_tokens(configs["yt_oauth_refresh_tokens"])
         self._restore_task = asyncio.create_task(self.restore_players())
