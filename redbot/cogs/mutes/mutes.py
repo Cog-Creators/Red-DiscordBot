@@ -61,6 +61,9 @@ MUTE_UNMUTE_ISSUES = {
     ),
     "mute_is_too_long": _("Timeouts cannot be longer than 28 days."),
     "timeouts_require_time": _("You must provide a time for the timeout to end."),
+    "not_timed_out": _("That user is not currently timed out."),
+    "timeout_remove_permission": _("I do not have permission to remove this user's timeout."),
+    "unexpected_error": _("Unexpected error: {error}"),
     "is_not_voice_mute": _(
         "That user is channel muted in their current voice channel, not just voice muted."
         " If you want to fully unmute this user in the channel,"
@@ -1219,7 +1222,16 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
                 time = _(" for {length} until {duration}").format(
                     length=length, duration=discord.utils.format_dt(until)
                 )
+            else:
+                await ctx.send(
+                    _(
+                        "You must provide a duration for the timeout. "
+                        "To remove a timeout, use {command}."
+                    ).format(command=f"{ctx.clean_prefix}untimeout")
+                )
+                return
 
+        audit_reason = get_audit_reason(ctx.author, reason, shorten=True)
         success_list = []
         issues_list = []
         for member in users:
@@ -1234,10 +1246,14 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
                 continue
 
             try:
-                await member.edit(timed_out_until=until, reason=reason)
+                await member.edit(timed_out_until=until, reason=audit_reason)
                 success_list.append(member)
-            except Exception:
-                pass
+            except discord.Forbidden:
+                ret.reason = _(MUTE_UNMUTE_ISSUES["permissions_issue_guild"])
+                issues_list.append(ret)
+            except discord.HTTPException as e:
+                ret.reason = _(MUTE_UNMUTE_ISSUES["unexpected_error"]).format(error=str(e))
+                issues_list.append(ret)
         if success_list:
             msg = _("{users} has been timed out in this server{time}.")
             if len(success_list) > 1:
@@ -1247,6 +1263,64 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
             )
         else:
             await ctx.send(_("None of the users provided could be muted properly."))
+        if issues_list:
+            await self.handle_issues(ctx, issues_list)
+
+    @commands.command(usage="<users...> [reason]")
+    @commands.guild_only()
+    @commands.mod_or_permissions(moderate_members=True)
+    @commands.bot_has_permissions(moderate_members=True)
+    async def untimeout(
+        self,
+        ctx: commands.Context,
+        users: commands.Greedy[discord.Member],
+        *,
+        reason: Optional[str] = None,
+    ):
+        """Remove a timeout from users.
+
+        `<users...>` is a space separated list of usernames, ID's, or mentions.
+        `[reason]` is the reason for removing the timeout.
+
+        Examples:
+        `[p]untimeout @member1 @member2 appealed`
+        `[p]untimeout @member1`
+        """
+        if not users:
+            return await ctx.send_help()
+        if ctx.me in users:
+            return await ctx.send(_("You cannot unmute me."))
+        if ctx.author in users:
+            return await ctx.send(_("You cannot unmute yourself."))
+        audit_reason = get_audit_reason(ctx.author, reason, shorten=True)
+        success_list = []
+        issues_list = []
+        for member in users:
+            ret = MuteResponse(success=False, reason=None, user=member)
+            if member.guild_permissions >= ctx.author.guild_permissions:
+                ret.reason = _(MUTE_UNMUTE_ISSUES["hierarchy_problem"])
+                issues_list.append(ret)
+                continue
+            if not member.is_timed_out():
+                ret.reason = _(MUTE_UNMUTE_ISSUES["not_timed_out"])
+                issues_list.append(ret)
+                continue
+            try:
+                await member.edit(timed_out_until=None, reason=audit_reason)
+                success_list.append(member)
+            except discord.Forbidden:
+                ret.reason = _(MUTE_UNMUTE_ISSUES["timeout_remove_permission"])
+                issues_list.append(ret)
+            except discord.HTTPException as e:
+                ret.reason = _(MUTE_UNMUTE_ISSUES["unexpected_error"]).format(error=str(e))
+                issues_list.append(ret)
+        if success_list:
+            msg = _("{users} has had their timeout removed.")
+            if len(success_list) > 1:
+                msg = _("{users} have had their timeouts removed.")
+            await ctx.send(msg.format(users=humanize_list([f"`{u}`" for u in success_list])))
+        else:
+            await ctx.send(_("None of the users provided could have their timeout removed."))
         if issues_list:
             await self.handle_issues(ctx, issues_list)
 
