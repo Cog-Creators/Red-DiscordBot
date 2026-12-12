@@ -19,6 +19,7 @@ from typing import (
     Tuple,
     Union,
 )
+from typing_extensions import sentinel
 from urllib.parse import urlparse
 
 import lavalink
@@ -86,19 +87,7 @@ _PARTIALLY_SUPPORTED_MUSIC_EXT += _PARTIALLY_SUPPORTED_VIDEO_EXT
 log = getLogger("red.cogs.Audio.audio_dataclasses")
 
 
-# DEP-WARN: replace this function's usage with Path.is_relative_to
-# once we don't have to support Python 3.8
-def _is_relative_to(path: Path, other: Path) -> bool:
-    return other == path or other in path.parents
-
-
-# DEP-WARN: replace with typing_extensions.sentinel once we don't have to support Python 3.8
-class _InvalidPathType(enum.Enum):
-    InvalidPath = "InvalidPath"
-    """To be used as sentinel."""
-
-
-INVALID_PATH = _InvalidPathType.InvalidPath
+INVALID_PATH = sentinel("INVALID_PATH")
 
 
 class LocalPath:
@@ -109,7 +98,7 @@ class LocalPath:
 
     Parameters
     ----------
-    path: Union[`LocalPath`, `str`, None]
+    path: Union[`LocalPath`, `str`, None, INVALID_PATH]
         A potential path to a file or directory that may exist in localtracks folder.
         This path can be user input before any sanitization was performed it
         and it will be safely processed before it's set as the path attribute of the instance.
@@ -129,7 +118,7 @@ class LocalPath:
 
     def __init__(
         self,
-        path: Union["LocalPath", str, None, _InvalidPathType],
+        path: Union["LocalPath", str, None, INVALID_PATH],
         localtrack_folder: Path,
         *,
         forced: bool = False,
@@ -157,7 +146,7 @@ class LocalPath:
         # We explicitly do not want symlink resolution to happen at this point (we want it to be
         # possible to play anything that's inside the localtracks folder, even if the localtracks
         # folder or anything in it is a symlink).
-        self.path: Union[Path, _InvalidPathType]
+        self.path: Union[Path, INVALID_PATH]
         if forced:
             self.path = _lt_folder
         elif path is INVALID_PATH:
@@ -166,7 +155,7 @@ class LocalPath:
             self.path = self.localtrack_folder
         # Accept absolute paths that either are the localtracks folder or reside under it.
         # We have to normalize the path so that any ".." gets expanded.
-        elif _is_relative_to(_path := Path(os.path.normpath(path)), self.localtrack_folder):
+        elif (_path := Path(os.path.normpath(path))).is_relative_to(self.localtrack_folder):
             self.path = _path
         else:
             # strip the localtracks prefix from the path, if present
@@ -183,7 +172,7 @@ class LocalPath:
             self.path = Path(os.path.normpath(self.localtrack_folder / path))
             # Once we have a normalized path, we just have to check whether it's relative to
             # to the localtracks folder in order to avoid path traversal vulnerabilities.
-            if not _is_relative_to(self.path, self.localtrack_folder):
+            if not self.path.is_relative_to(self.localtrack_folder):
                 self.path = INVALID_PATH
 
         try:
