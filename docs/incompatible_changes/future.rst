@@ -58,12 +58,12 @@ For Developers
 Removals
 ~~~~~~~~
 
-``SimpleMenu.select_menu`` attribute
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+`SimpleMenu`'s ``select_menu`` attribute
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. deprecated-removed:: 3.5.14 60
 
-The `SimpleMenu.select_menu` attribute has been deprecated.
+The `SimpleMenu`'s ``select_menu`` attribute has been deprecated.
 
 Any behaviour enabled by the usage of this attribute should no longer be depended on.
 If you need this for something and cannot replace it with the other functionality,
