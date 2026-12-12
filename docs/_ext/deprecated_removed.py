@@ -86,20 +86,37 @@ class DeprecatedRemoved(SphinxDirective):
         deprecation_version = self.arguments[0]
         minimum_days = int(self.arguments[1])
         tag_date = _TAGS.get_tag_date(deprecation_version)
-        text = (
-            f"Will be deprecated in version {deprecation_version},"
-            " and removed in the first minor version that gets released"
-            f" after {minimum_days} days since deprecation"
-            if tag_date is None
-            else f"Deprecated since version {deprecation_version},"
-            " will be removed in the first minor version that gets released"
-            f" after {tag_date + datetime.timedelta(days=minimum_days)}"
-        )
 
         # More Sphinx stuff
         if self.content:
             self.state.nested_parse(self.content, self.content_offset, node)
         classes = ["versionmodified"]
+
+        text_node_children = [
+            nodes.Text(
+                f"Will be deprecated in version {deprecation_version}, and"
+                if tag_date is None
+                else f"Deprecated since version {deprecation_version}, will be"
+            ),
+            nodes.Text(" removed in the first "),
+            addnodes.pending_xref(
+                "",
+                nodes.inline("", "major release", classes=["std", "std-ref"]),
+                refdomain="std",
+                reftarget="version-guarantees",
+                reftype="ref",
+                refexplicit=True,
+            ),
+            nodes.Text(" that gets released after "),
+            nodes.Text(
+                f"{minimum_days} days since deprecation"
+                if tag_date is None
+                else f"{tag_date + datetime.timedelta(days=minimum_days)}"
+            ),
+            nodes.Text(": " if len(node) else "."),
+        ]
+        text_node = nodes.inline("", "", *text_node_children, classes=classes)
+
         if len(node):
             if isinstance(node[0], nodes.paragraph) and node[0].rawsource:
                 content = nodes.inline(node[0].rawsource, translatable=True)
@@ -108,11 +125,9 @@ class DeprecatedRemoved(SphinxDirective):
                 content += node[0].children
                 node[0].replace_self(nodes.paragraph("", "", content, translatable=False))
 
-            node[0].insert(0, nodes.inline("", f"{text}: ", classes=classes))
+            node[0].insert(0, text_node)
         else:
-            para = nodes.paragraph(
-                "", "", nodes.inline("", f"{text}.", classes=classes), translatable=False
-            )
+            para = nodes.paragraph("", "", text_node, translatable=False)
             node.append(para)
 
         ret = [node]

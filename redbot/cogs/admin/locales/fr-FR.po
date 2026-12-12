@@ -316,7 +316,7 @@ msgstr "Êtes-vous certain de vouloir nettoyer la liste des auto-rôles de ce se
 
 #: redbot/cogs/admin/admin.py:529
 msgid "You took too long to respond."
-msgstr "Vous avez pris trop de temps à répondre."
+msgstr "Vous avez mis trop de temps à répondre."
 
 #: redbot/cogs/admin/admin.py:538
 msgid "I cannot clear the selfroles because the selfrole '{role.name}' is higher than or equal to your highest role in the Discord hierarchy."

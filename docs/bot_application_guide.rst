@@ -1,14 +1,14 @@
-===========================================
+======================
 Creating a bot account
-===========================================
+======================
 
 To use Red you will require a bot account and to enable privileged intents. Both these steps will be covered below.
 
 .. _creating-a-bot-account:
 
--------------------------------
+----------------------------
 Creating the bot application
--------------------------------
+----------------------------
 
 In order to use Red, we must first create a Discord Bot account.
 
@@ -26,7 +26,7 @@ Creating a Bot account is a pretty straightforward process.
     .. image::  /.resources/bot-guide/discord_create_app_form.png
         :alt: The new application form filled in.
 
-5. Navigate to the "Install" tab on the left side of the screen.
+5. Open the "Overview" category and navigate to the "Installation" tab on the left side of the screen.
 
     .. image:: /.resources/bot-guide/discord_installation_tab.png
         :alt: The installation tab in the application page.
@@ -50,8 +50,6 @@ Creating a Bot account is a pretty straightforward process.
 
 9. Acquire the token using the "Reset Token" button, then "Copy" after it is revealed.
 
-    - **This is not the Client Secret at the General Information page**
-
     .. warning::
 
         Do not share your token as it is like your password.
@@ -61,12 +59,13 @@ Continue to the next section to enable privileged intents.
 
 .. _enabling-privileged-intents:
 
--------------------------------
+---------------------------
 Enabling Privileged Intents
--------------------------------
+---------------------------
 .. warning::
-    :ref:`Red Bot requires all intents. <intents>`
-    \This section is required.
+    In its default (highly recommended) configuration, Red requires enabling
+    the Guild (Server) Members Intent and Message Content Intent.
+    You can read more about this in the :doc:`intents` document.
 
 1. Make sure you're logged on to the `Discord website <https://discord.com>`_.
 2. Navigate to the `application page <https://discord.com/developers/applications>`_
@@ -74,16 +73,19 @@ Enabling Privileged Intents
 4. Navigate to the bot tab on the left side of the screen.
 
     .. image:: /.resources/bot-guide/discord_bot_tab.png
-        :alt: The bot tab in the application page.
+        :alt: The bot tab in the application overview page.
 
-5. Scroll down to the "Privileged Gateway Intents" section, enable all three privileged intents and save your changes.
+5. Scroll down to the "Privileged Gateway Intents" section, enable the Server Members Intent and Message Content Intent, then save your changes.
 
     .. image:: /.resources/bot-guide/discord_privileged_intents.png
         :alt: The privileged gateway intents selector.
 
 .. warning::
 
-    Red bots with over 100 servers require `bot verification <https://support.discord.com/hc/en-us/articles/360040720412>`_ which is not covered in this guide.
-    Remember that :ref:`we do not support public bots <intents>`. We encourage you to read that page before scaling up your bot.
+    If your bot is accessible to 10,000 or more users across all the servers it's in,
+    Discord will ask you to submit a request for review of your bot's use of the Privileged Intents.
+    This usually happens within 24 hours of your bot reaching the 10,000-user threshold.
+
+    We explain what Privileged Intents are and how to apply for them in the :doc:`intents` document.
 
 *Parts of this guide have been adapted from* `discord.py intro <https://discordpy.readthedocs.io/en/stable/discord.html#discord-intro>`_ *and* `discord.py privileged intents <https://discordpy.readthedocs.io/en/stable/intents.html#privileged-intents>`_.

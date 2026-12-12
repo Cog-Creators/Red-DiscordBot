@@ -44,7 +44,7 @@ class LocalTrackCommands(MixinMeta, metaclass=CompositeMetaClass):
             await ctx.invoke(self.command_local_play)
         else:
             folder = folder.strip()
-            _dir = LocalPath.joinpath(self.local_folder_current_path, folder)
+            _dir = LocalPath(folder, self.local_folder_current_path)
             if not _dir.exists():
                 return await self.send_embed_msg(
                     ctx,
@@ -126,7 +126,7 @@ class LocalTrackCommands(MixinMeta, metaclass=CompositeMetaClass):
             ctx,
             (
                 Query.process_input(
-                    Path(await self.config.localpath()).absolute(),
+                    LocalPath(None, self.local_folder_current_path),
                     self.local_folder_current_path,
                     search_subfolders=True,
                 )

@@ -38,6 +38,7 @@ from typing import (
 
 import aiohttp
 import discord
+from packaging.version import Version
 from redbot.core.data_manager import storage_type
 
 from . import (
@@ -53,7 +54,7 @@ from . import (
 )
 from ._diagnoser import IssueDiagnoser
 from .utils import AsyncIter, can_user_send_messages_in
-from .utils._internal_utils import fetch_latest_red_version_info
+from .utils._internal_utils import fetch_latest_red_version
 from .utils.predicates import MessagePredicate
 from .utils.chat_formatting import (
     box,
@@ -355,6 +356,20 @@ class CoreLogic:
         return is_owner or is_invite_public
 
 
+def _dm_or_admin_or_permissions():
+    async def predicate(ctx: commands.Context) -> bool:
+        if ctx.guild is None:
+            return True
+        author = ctx.author
+        if await ctx.bot.is_owner(author):
+            return True
+        if ctx.permissions.manage_guild or await ctx.bot.is_admin(author):
+            return True
+        return False
+
+    return commands.check(predicate)
+
+
 @i18n.cog_i18n(_)
 class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
     """
@@ -394,11 +409,13 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         custom_info = await self.bot._config.custom_info()
 
         try:
-            pypi_version, __ = await fetch_latest_red_version_info()
+            latest = await fetch_latest_red_version()
         except (aiohttp.ClientError, TimeoutError) as exc:
             log.error("Failed to fetch latest version information from PyPI.", exc_info=exc)
             pypi_version = None
-        outdated = pypi_version and pypi_version > red_version_info
+        else:
+            pypi_version = latest.version
+        outdated = pypi_version and pypi_version > Version(__version__)
 
         if embed_links:
             dpy_version = "[{}]({})".format(discord.__version__, dpy_repo)
@@ -3677,8 +3694,26 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         else:
             if ctx.bot_permissions.manage_messages:
                 await ctx.message.delete()
+
+            angle_bracket_warning = None
+
+            for token_name, token in tokens.items():
+                if token.startswith("<") and token.endswith(">"):
+                    angle_bracket_warning = _(
+                        "You may have failed to properly format your `{token_name}`. If you were told to enter a token"
+                        " with an example such as `[p]set api {service} {token_name} <your_{token_name}_here>`, and your {token_name}"
+                        " was `HREDFGWE`, make sure to run `[p]set api {service} {token_name} HREDFGWE` and not "
+                        "`[p]set api {service} {token_name} <HREDFGWE>`."
+                    ).format(token_name=token_name, service=service)
+                    break
+
             await ctx.bot.set_shared_api_tokens(service, **tokens)
-            await ctx.send(_("`{service}` API tokens have been set.").format(service=service))
+
+            message = _("`{service}` API tokens have been set.").format(service=service)
+            if angle_bracket_warning:
+                message += "\n\n" + _("**Warning:** ") + angle_bracket_warning
+
+            await ctx.send(message)
 
     @_set_api.command(name="list")
     async def _set_api_list(self, ctx: commands.Context):
@@ -4138,8 +4173,8 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         else:
             await ctx.send(_("Prefixes set."))
 
+    @_dm_or_admin_or_permissions()
     @_set.command(name="serverprefix", aliases=["serverprefixes"])
-    @commands.admin_or_permissions(manage_guild=True)
     async def _set_serverprefix(
         self, ctx: commands.Context, server: Optional[discord.Guild], *prefixes: str
     ):
@@ -4161,11 +4196,29 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         - `[server]` - The server to set the prefix for. Defaults to current server.
         - `[prefixes...]` - The prefixes the bot will respond to on this server. Leave blank to clear server prefixes.
         """
-        if server is None:
-            server = ctx.guild
+        guild = ctx.guild if server is None else server
+        if not await ctx.bot.is_owner(ctx.author):
+            try:
+                author = (
+                    ctx.author
+                    if server is None
+                    else await ctx.bot.get_or_fetch_member(guild, ctx.author.id)
+                )
+            except discord.NotFound:
+                await ctx.send(_("You do not appear to be a member of the specified server."))
+                return
+
+            if not (author.guild_permissions.manage_guild or await ctx.bot.is_admin(author)):
+                await ctx.send(
+                    _(
+                        "You need to have Manage Guild permission or have an admin role"
+                        " in the server you're trying to set the server prefix for."
+                    )
+                )
+                return
 
         if not prefixes:
-            await ctx.bot.set_prefixes(guild=server, prefixes=[])
+            await ctx.bot.set_prefixes(guild=guild, prefixes=[])
             await ctx.send(_("Server prefixes have been reset."))
             return
         if any(prefix.startswith("/") for prefix in prefixes):
@@ -4180,7 +4233,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
             await ctx.send(_("You cannot have a prefix longer than 25 characters."))
             return
         prefixes = sorted(prefixes, reverse=True)
-        await ctx.bot.set_prefixes(guild=server, prefixes=prefixes)
+        await ctx.bot.set_prefixes(guild=guild, prefixes=prefixes)
         if len(prefixes) == 1:
             await ctx.send(_("Server prefix set."))
         else:

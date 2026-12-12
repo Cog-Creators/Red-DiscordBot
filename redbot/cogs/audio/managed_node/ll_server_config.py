@@ -11,8 +11,6 @@ __all__ = (
     "change_dict_naming_convention",
 )
 
-YT_PLUGIN_REPOSITORY: Final[str] = "https://maven.lavalink.dev/releases"
-
 DEFAULT_LAVALINK_YAML = {
     # The nesting structure of this dict is very important, it's a 1:1 mirror of application.yaml in JSON
     "yaml__server__address": "localhost",
@@ -49,11 +47,11 @@ DEFAULT_LAVALINK_YAML = {
     "yaml__plugins__youtube__allowDirectPlaylistIds": True,
     "yaml__plugins__youtube__clients": [
         "MUSIC",
-        "WEBEMBEDDED",
-        "ANDROID_VR",
-        "ANDROID_MUSIC",
-        "TVHTML5EMBEDDED",
         "TV",
+        "ANDROID_VR",
+        "WEBEMBEDDED",
+        "ANDROID_MUSIC",
+        "TVHTML5_SIMPLY",
         "IOS",
         "WEB",
         "MWEB",
@@ -78,14 +76,14 @@ DEFAULT_LAVALINK_YAML = {
     "yaml__plugins__youtube__clientOptions__MWEB__playlistLoading": True,
     "yaml__plugins__youtube__clientOptions__MWEB__searching": True,
     "yaml__plugins__youtube__clientOptions__MWEB__videoLoading": True,
-    "yaml__plugins__youtube__clientOptions__TV__playback": False,
+    "yaml__plugins__youtube__clientOptions__TV__playback": True,
     "yaml__plugins__youtube__clientOptions__TV__playlistLoading": False,
     "yaml__plugins__youtube__clientOptions__TV__searching": False,
     "yaml__plugins__youtube__clientOptions__TV__videoLoading": False,
-    "yaml__plugins__youtube__clientOptions__TVHTML5EMBEDDED__playback": False,
-    "yaml__plugins__youtube__clientOptions__TVHTML5EMBEDDED__playlistLoading": False,
-    "yaml__plugins__youtube__clientOptions__TVHTML5EMBEDDED__searching": True,
-    "yaml__plugins__youtube__clientOptions__TVHTML5EMBEDDED__videoLoading": True,
+    "yaml__plugins__youtube__clientOptions__TVHTML5_SIMPLY__playback": True,
+    "yaml__plugins__youtube__clientOptions__TVHTML5_SIMPLY__playlistLoading": False,
+    "yaml__plugins__youtube__clientOptions__TVHTML5_SIMPLY__searching": True,
+    "yaml__plugins__youtube__clientOptions__TVHTML5_SIMPLY__videoLoading": True,
     "yaml__plugins__youtube__clientOptions__WEB__playback": True,
     "yaml__plugins__youtube__clientOptions__WEB__playlistLoading": True,
     "yaml__plugins__youtube__clientOptions__WEB__searching": True,
@@ -94,6 +92,11 @@ DEFAULT_LAVALINK_YAML = {
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__playlistLoading": False,
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__searching": False,
     "yaml__plugins__youtube__clientOptions__WEBEMBEDDED__videoLoading": True,
+    "yaml__plugins__youtube__oauth__enabled": True,
+    "yaml__plugins__youtube__oauth__tv__skipInitialization": True,
+    "yaml__plugins__youtube__oauth__vr__skipInitialization": True,
+    "yaml__plugins__youtube__remoteCipher__url": None,
+    "yaml__plugins__youtube__remoteCipher__userAgent": "Red Bot (https://github.com/Cog-Creators/Red-DiscordBot)",
 }
 
 
@@ -128,9 +131,16 @@ def generate_server_config(config_data: Dict[str, Any]) -> Dict[str, Any]:
         sources["youtube"] = False
         yt_plugin = {
             "dependency": f"dev.lavalink.youtube:youtube-plugin:{version_pins.YT_PLUGIN_VERSION}",
-            "repository": YT_PLUGIN_REPOSITORY,
+            "repository": version_pins.YT_PLUGIN_REPOSITORY,
         }
         plugins.append(yt_plugin)
+    else:
+        data["plugins"]["youtube"]["enabled"] = False
+
+    yt_plugin_config = data["plugins"]["youtube"]
+    remote_cipher_config = yt_plugin_config.pop("remoteCipher", {})
+    if remote_cipher_config.get("url") is not None:
+        yt_plugin_config["remoteCipher"] = remote_cipher_config
 
     return data
 

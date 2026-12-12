@@ -39,10 +39,12 @@ stylediff:
 
 # Translations
 gettext:
-	$(PYTHON) -m redgettext --command-docstrings --verbose --recursive redbot --exclude-files "redbot/pytest/**/*"
+	$(PYTHON) -m redgettext --command-docstrings --verbose --recursive redbot
 upload_translations:
 	crowdin upload sources
 download_translations:
+	# get rid of any files that are no longer on Crowdin
+	find -name '*.po' -delete 
 	crowdin download
 
 # Dependencies
