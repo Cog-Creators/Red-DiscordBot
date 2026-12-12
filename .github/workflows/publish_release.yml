@@ -10,7 +10,7 @@ jobs:
   release_information:
     if: github.repository == 'Cog-Creators/Red-DiscordBot'
     name: GO HERE BEFORE APPROVING
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
     steps:
@@ -61,7 +61,7 @@ jobs:
 
   build:
     name: Build package
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
     steps:
@@ -92,7 +92,7 @@ jobs:
 
   generate_default_ll_server_config:
     name: Generate default application.yml
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
     steps:
@@ -128,7 +128,7 @@ jobs:
       - generate_default_ll_server_config
     environment: Release
     name: Release to PyPI
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write  # Needed to upload artifacts to release
       id-token: write  # Needed to publish to PyPI
@@ -164,7 +164,7 @@ jobs:
     environment: Prepare Release
     needs: release_to_pypi
     name: Update Red version number to dev
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Get base branch
         id: get-base-branch
