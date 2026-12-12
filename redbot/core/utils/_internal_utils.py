@@ -4,6 +4,7 @@ import asyncio
 import collections.abc
 import contextlib
 import importlib.metadata
+import inspect
 import json
 import logging
 import os
@@ -13,6 +14,7 @@ import tarfile
 import time
 import warnings
 import datetime
+import sys
 from io import BytesIO
 from pathlib import Path
 from tarfile import TarInfo
@@ -81,6 +83,7 @@ __all__ = (
     "RichSpeedColumn",
     "detailed_progress",
     "cli_level_to_log_level",
+    "iscoroutinefunction",
 )
 
 _T = TypeVar("_T")
@@ -713,3 +716,12 @@ def log_level_to_cli_level(log_level: int) -> int:
     else:
         level = 0
     return level
+
+
+# `inspect.iscoroutinefunction()` only became equivalent
+# to (now deprecated) `inspect.iscoroutinefunction()` in Python 3.12
+# https://github.com/python/cpython/issues/122858#issuecomment-2466239748
+if sys.version_info >= (3, 12):
+    iscoroutinefunction = inspect.iscoroutinefunction
+else:
+    iscoroutinefunction = asyncio.iscoroutinefunction
