@@ -895,7 +895,7 @@ Changes
 Deprecations
 ************
 
-- **Core - Utils Package** - Deprecated `SimpleMenu.select_menu` attribute (:issue:`6480`)
+- **Core - Utils Package** - Deprecated `SimpleMenu`'s ``select_menu`` attribute (:issue:`6480`)
 
 Fixes
 *****
