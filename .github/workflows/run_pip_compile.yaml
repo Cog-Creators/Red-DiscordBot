@@ -13,7 +13,7 @@ jobs:
     strategy:
       matrix:
         os:
-          - ubuntu-24.04
+          - ubuntu-latest
           - windows-latest
           - macos-latest
     steps:
@@ -52,7 +52,7 @@ jobs:
   merge_requirements:
     name: Merge requirements files.
     needs: generate_requirements
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout the repository.
         uses: actions/checkout@v7

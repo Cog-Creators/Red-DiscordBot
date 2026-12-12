@@ -14,7 +14,7 @@ jobs:
     name: Download translations from Crowdin
     environment: Prepare Release
     needs: pr_stable_bump
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/create-github-app-token@v3
         id: app-token
@@ -85,7 +85,7 @@ jobs:
   pr_stable_bump:
     name: Create a PR with stable version bump
     environment: Prepare Release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       new_version: ${{ steps.bump_version_stable.outputs.new_version }}
     steps:
