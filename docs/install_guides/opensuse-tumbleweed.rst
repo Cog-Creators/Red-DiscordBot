@@ -2,15 +2,17 @@
 .. os-image-location::
 
     [opensuse-tumbleweed]
-    download_type = 'checksum-file'
-    url = 'https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-Cloud.qcow2.sha256'
-    filename_pattern = '.*\.qcow2'
+    download_type = 'xml'
+    url = 'https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-Cloud.qcow2.meta4'
+    url_xpath = '/_:metalink/_:file/_:url/text()'
+    checksum_xpath = '/_:metalink/_:file/_:hash[@type="sha-256"]/text()'
 
     [opensuse-tumbleweed-arm]
-    download_type = 'checksum-file'
+    download_type = 'xml'
     arch = 'aarch64'
-    url = 'https://download.opensuse.org/ports/aarch64/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.aarch64-Cloud.qcow2.sha256'
-    filename_pattern = '.*\.qcow2'
+    url = 'https://download.opensuse.org/ports/aarch64/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.aarch64-Cloud.qcow2.meta4'
+    url_xpath = '/_:metalink/_:file/_:url/text()'
+    checksum_xpath = '/_:metalink/_:file/_:hash[@type="sha-256"]/text()'
 
 =====================================
 Installing Red on openSUSE Tumbleweed
