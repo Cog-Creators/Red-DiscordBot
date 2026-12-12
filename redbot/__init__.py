@@ -355,3 +355,12 @@ if not any(_re.match("^-(-debug|d+|-verbose|v+)$", i) for i in _sys.argv):
         module="discord",
         message="'audioop' is deprecated and slated for removal",
     )
+    # DEP-WARN - this should be fixed in next d.py release
+    # Ref: https://github.com/Rapptz/discord.py/pull/10438
+    _warnings.filterwarnings(
+        "ignore",
+        category=DeprecationWarning,
+        module="discord",
+        message=r"'asyncio\.iscoroutinefunction' is deprecated and slated for removal in"
+        r" Python 3\.16; use inspect\.iscoroutinefunction\(\) instead",
+    )
