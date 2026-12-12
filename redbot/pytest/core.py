@@ -3,6 +3,7 @@ from collections import namedtuple
 from pathlib import Path
 import weakref
 
+import discord
 import pytest
 from redbot.core import Config
 from redbot.core.bot import Red
@@ -172,11 +173,9 @@ def red(config_fr):
 
     cli_flags = parse_cli_flags(["ignore_me"])
 
-    description = "Red v3 - Alpha"
-
     Config.get_core_conf = lambda *args, **kwargs: config_fr
 
-    red = Red(cli_flags=cli_flags, description=description, dm_help=None, owner_ids=set())
+    red = Red(cli_flags=cli_flags, intents=discord.Intents.default())
 
     yield red
 

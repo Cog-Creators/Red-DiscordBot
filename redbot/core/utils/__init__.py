@@ -32,8 +32,16 @@ from discord.ext import commands as dpy_commands
 from discord.utils import maybe_coroutine
 
 from redbot.core import commands
+from redbot.core.errors import CogLoadError
+from redbot.core.i18n import Translator
+from redbot.core.utils._internal_utils import PRIVILEGED_INTENTS as _PRIVILEGED_INTENTS
+from redbot.core.utils.chat_formatting import humanize_list
+
+_ = Translator(__name__, __file__)
 
 if TYPE_CHECKING:
+    from redbot.core.bot import Red
+
     GuildMessageable = Union[
         commands.GuildContext,
         discord.TextChannel,
@@ -50,6 +58,7 @@ __all__ = (
     "bounded_gather_iter",
     "deduplicate_iterables",
     "AsyncIter",
+    "check_required_privileged_intents",
     "get_end_user_data_statement",
     "get_end_user_data_statement_or_raise",
     "can_user_send_messages_in",
@@ -533,6 +542,90 @@ class AsyncIter(AsyncIterator[_T], Awaitable[List[_T]]):  # pylint: disable=dupl
             raise TypeError("Mapping must be a callable.")
         self._map = func
         return self
+
+
+def check_required_privileged_intents(bot: Red, file: Union[Path, str]) -> None:
+    """
+    This function attempts to get the ``required_privileged_intents`` key from cog's ``info.json``
+    and raises ``CogLoadError`` if any of those intents are not enabled.
+
+    Example
+    -------
+
+    You can use this function in cog package's ``setup()`` function
+    to conveniently reuse required privileged intents from ``info.json`` file
+    placed in the same directory:
+
+    .. code-block:: python
+
+        from redbot.core.utils import check_required_privileged_intents
+
+
+        async def setup(bot):
+            check_required_privileged_intents(bot, __file__)
+            ...
+
+    In order to ensure that the check actually validates the required privileged intents,
+    this function raises if ``info.json`` file doesn't exist, can't be parsed,
+    or doesn't have the ``required_privileged_intents`` key.
+
+    Parameters
+    ----------
+    file: Union[pathlib.Path, str]
+        The ``__file__`` variable for the cog's ``__init__.py`` file.
+
+    Raises
+    ------
+    CogLoadError
+        When the bot does not have some of the required privileged intents enabled.
+    FileNotFoundError
+        When ``info.json`` does not exist.
+    KeyError
+        When ``info.json`` does not have the ``required_privileged_intents`` key.
+    ValueError
+        When the value under the ``required_privileged_intents`` key is not a dictionary,
+        the dictionary's keys are not one of the valid privileged intents, or the dictionary's
+        values are not strings.
+    json.JSONDecodeError
+        When ``info.json`` can't be decoded with ``json.load()``
+    UnicodeError
+        When ``info.json`` can't be decoded due to bad encoding.
+    Exception
+        Any other exception raised from ``pathlib`` and ``json`` modules
+        when attempting to parse the ``info.json`` for the ``required_privileged_intents`` key.
+    """
+    file = Path(file).parent.absolute()
+    info_json = file / "info.json"
+    with info_json.open(encoding="utf-8") as fp:
+        required_privileged_intents = json.load(fp)["required_privileged_intents"]
+
+    if not isinstance(required_privileged_intents, dict):
+        raise ValueError("The required_privileged_intents key is not a dictionary.")
+
+    missing_intents = {}
+    for intent_name, reason in required_privileged_intents.items():
+        if intent_name not in _PRIVILEGED_INTENTS:
+            raise ValueError(f"{intent_name} is not a valid privileged intent name.")
+        if not isinstance(reason, str):
+            raise ValueError(
+                f"The value provided for {intent_name} privileged intent is not a string."
+            )
+        if not getattr(bot.intents, intent_name):
+            missing_intents[intent_name] = reason
+
+    if missing_intents:
+        raise CogLoadError(
+            _("The cog requires the following privileged intents which are not enabled: ")
+            + humanize_list(
+                [
+                    _("{intent_name} (reason: {reason})").format(
+                        intent_name=_PRIVILEGED_INTENTS[intent_name],
+                        reason=reason,
+                    )
+                    for intent_name, reason in missing_intents.items()
+                ]
+            )
+        )
 
 
 def get_end_user_data_statement(file: Union[Path, str]) -> Optional[str]:

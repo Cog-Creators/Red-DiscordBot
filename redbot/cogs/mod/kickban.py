@@ -16,6 +16,7 @@ from redbot.core.utils.chat_formatting import (
     format_perms_list,
 )
 from redbot.core.utils.mod import get_audit_reason
+from redbot.core.utils.views import ConfirmView
 from .abc import MixinMeta
 from .utils import is_allowed_by_hierarchy
 
@@ -115,7 +116,7 @@ class KickBanMixin(MixinMeta):
         author = ctx.author
         guild = ctx.guild
 
-        removed_temp = False
+        upgradable = False
 
         if reason is None and await self.config.guild(guild).require_reason():
             return False, _("You must provide a reason for the ban.")
@@ -178,9 +179,7 @@ class KickBanMixin(MixinMeta):
                 pass
             else:
                 if user.id in tempbans:
-                    async with self.config.guild(guild).current_tempbans() as tempbans:
-                        tempbans.remove(user.id)
-                    removed_temp = True
+                    upgradable = True
                 else:
                     return (
                         False,
@@ -190,42 +189,48 @@ class KickBanMixin(MixinMeta):
             ban_type = "hackban"
 
         audit_reason = get_audit_reason(author, reason, shorten=True)
-
-        if removed_temp:
-            log.info(
-                "%s (%s) upgraded the tempban for %s to a permaban.", author, author.id, user.id
-            )
-            success_message = _(
-                "User with ID {user_id} was upgraded from a temporary to a permanent ban."
-            ).format(user_id=user.id)
-        else:
-            user_handle = str(user) if isinstance(user, discord.abc.User) else "Unknown"
-            try:
-                await guild.ban(user, reason=audit_reason, delete_message_seconds=days * 86400)
+        # get the data again to avoid overriding changes made after we got the data
+        async with self.config.guild(guild).current_tempbans() as tempbans:
+            if user.id in tempbans:
+                tempbans.remove(user.id)
+            if upgradable:
                 log.info(
-                    "%s (%s) %sned %s (%s), deleting %s days worth of messages.",
+                    "%s (%s) upgraded the tempban for %s to a permaban.",
                     author,
                     author.id,
-                    ban_type,
-                    user_handle,
-                    user.id,
-                    days,
-                )
-                success_message = _("Done. That felt good.")
-            except discord.Forbidden:
-                return False, _("I'm not allowed to do that.")
-            except discord.NotFound:
-                return False, _("User with ID {user_id} not found").format(user_id=user.id)
-            except Exception:
-                log.exception(
-                    "%s (%s) attempted to %s %s (%s), but an error occurred.",
-                    author,
-                    author.id,
-                    ban_type,
-                    user_handle,
                     user.id,
                 )
-                return False, _("An unexpected error occurred.")
+                success_message = _(
+                    "User with ID {user_id} was upgraded from a temporary to a permanent ban."
+                ).format(user_id=user.id)
+            else:
+                user_handle = str(user) if isinstance(user, discord.abc.User) else "Unknown"
+                try:
+                    await guild.ban(user, reason=audit_reason, delete_message_seconds=days * 86400)
+                    log.info(
+                        "%s (%s) %sned %s (%s), deleting %s days worth of messages.",
+                        author,
+                        author.id,
+                        ban_type,
+                        user_handle,
+                        user.id,
+                        days,
+                    )
+                    success_message = _("Done. That felt good.")
+                except discord.Forbidden:
+                    return False, _("I'm not allowed to do that.")
+                except discord.NotFound:
+                    return False, _("User with ID {user_id} not found").format(user_id=user.id)
+                except Exception:
+                    log.exception(
+                        "%s (%s) attempted to %s %s (%s), but an error occurred.",
+                        author,
+                        author.id,
+                        ban_type,
+                        user_handle,
+                        user.id,
+                    )
+                    return False, _("An unexpected error occurred.")
 
         if create_modlog_case:
             await modlog.create_case(
@@ -261,10 +266,11 @@ class KickBanMixin(MixinMeta):
             if await self.bot.cog_disabled_in_guild(self, guild):
                 continue
 
-            guild_tempbans = guild_data["current_tempbans"]
-            if not guild_tempbans:
+            if not guild_data["current_tempbans"]:
                 continue
             async with self.config.guild(guild).current_tempbans.get_lock():
+                # get the data again to avoid overriding changes made after we got the data
+                guild_tempbans = await self.config.guild(guild).current_tempbans()
                 if await self._check_guild_tempban_expirations(guild, guild_tempbans):
                     await self.config.guild(guild).current_tempbans.set(guild_tempbans)
 
@@ -492,18 +498,20 @@ class KickBanMixin(MixinMeta):
 
         tempbans = await self.config.guild(guild).current_tempbans()
 
+        upgradable = set()
+
         for user_id in user_ids:
-            if user_id in tempbans:
-                # We need to check if a user is tempbanned here because otherwise they won't be processed later on.
-                continue
             try:
                 await guild.fetch_ban(discord.Object(user_id))
             except discord.NotFound:
                 pass
             else:
-                errors[user_id] = _("User with ID {user_id} is already banned.").format(
-                    user_id=user_id
-                )
+                if user_id in tempbans:
+                    upgradable.add(user_id)
+                else:
+                    errors[user_id] = _("User with ID {user_id} is already banned.").format(
+                        user_id=user_id
+                    )
 
         user_ids = remove_processed(user_ids)
 
@@ -557,9 +565,11 @@ class KickBanMixin(MixinMeta):
         for user_id in user_ids:
             user = discord.Object(id=user_id)
             audit_reason = get_audit_reason(author, reason, shorten=True)
+            # get the data again to avoid overriding changes made after we got the data
             async with self.config.guild(guild).current_tempbans() as tempbans:
                 if user_id in tempbans:
                     tempbans.remove(user_id)
+                if user_id in upgradable:
                     upgrades.append(str(user_id))
                     log.info(
                         "%s (%s) upgraded the tempban for %s to a permaban.",
@@ -607,7 +617,7 @@ class KickBanMixin(MixinMeta):
     async def tempban(
         self,
         ctx: commands.Context,
-        member: discord.Member,
+        member: Union[discord.Member, RawUserIdConverter],
         duration: Optional[commands.TimedeltaConverter] = None,
         days: Optional[int] = None,
         *,
@@ -628,6 +638,11 @@ class KickBanMixin(MixinMeta):
         """
         guild = ctx.guild
         author = ctx.author
+        in_server = True
+
+        if isinstance(member, int):
+            in_server = False
+            member = self.bot.get_user(member) or discord.Object(id=member)
 
         if reason is None and await self.config.guild(guild).require_reason():
             await ctx.send(_("You must provide a reason for the temporary ban."))
@@ -638,18 +653,19 @@ class KickBanMixin(MixinMeta):
                 _("I cannot let you do that. Self-harm is bad {}").format("\N{PENSIVE FACE}")
             )
             return
-        elif not await is_allowed_by_hierarchy(self.bot, self.config, guild, author, member):
-            await ctx.send(
-                _(
-                    "I cannot let you do that. You are "
-                    "not higher than the user in the role "
-                    "hierarchy."
+        elif in_server:
+            if not await is_allowed_by_hierarchy(self.bot, self.config, guild, author, member):
+                await ctx.send(
+                    _(
+                        "I cannot let you do that. You are "
+                        "not higher than the user in the role "
+                        "hierarchy."
+                    )
                 )
-            )
-            return
-        elif guild.me.top_role <= member.top_role or member == guild.owner:
-            await ctx.send(_("I cannot do that due to Discord hierarchy rules."))
-            return
+                return
+            elif guild.me.top_role <= member.top_role or member == guild.owner:
+                await ctx.send(_("I cannot do that due to Discord hierarchy rules."))
+                return
 
         guild_data = await self.config.guild(guild).all()
 
@@ -665,9 +681,39 @@ class KickBanMixin(MixinMeta):
             return
         invite = await self.get_invite_for_reinvite(ctx, int(duration.total_seconds() + 86400))
 
-        await self.config.member(member).banned_until.set(unban_time.timestamp())
+        try:
+            await guild.fetch_ban(member)
+        except discord.NotFound:
+            pass
+        else:
+            current_tempbans = await self.config.guild(guild).current_tempbans()
+            banned_until = False
+            if member.id in current_tempbans:
+                banned_until = await self.config.member_from_ids(
+                    guild.id, member.id
+                ).banned_until()
+            if not ctx.assume_yes:
+                content = (
+                    _(
+                        "User is already tempbanned (ban expires {relative_time}),"
+                        " do you want to proceed?"
+                    ).format(relative_time=f"<t:{int(banned_until)}:R>")
+                    if banned_until
+                    else _("This will downgrade the ban to a tempban, do you want to proceed?")
+                )
+                view = ConfirmView(ctx.author)
+                view.message = await ctx.send(content, view=view)
+                await view.wait()
+                if not view.result:
+                    await ctx.send(_("Okay, I will not be doing that then."))
+                    return
+
+        await self.config.member_from_ids(guild.id, member.id).banned_until.set(
+            unban_time.timestamp()
+        )
         async with self.config.guild(guild).current_tempbans() as current_tempbans:
-            current_tempbans.append(member.id)
+            if member.id not in current_tempbans:
+                current_tempbans.append(member.id)
 
         with contextlib.suppress(discord.HTTPException):
             # We don't want blocked DMs preventing us from banning
@@ -702,7 +748,8 @@ class KickBanMixin(MixinMeta):
                     value=extra_embed_contents,
                     inline=False,
                 )
-            await member.send(embed=em)
+            if in_server:
+                await member.send(embed=em)
 
         audit_reason = get_audit_reason(author, reason, shorten=True)
 

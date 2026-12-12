@@ -54,7 +54,7 @@ def sanitize_output(ctx: commands.Context, to_sanitize: str) -> str:
     """Hides the bot's token from a string."""
     token = ctx.bot.http.token
     if token:
-        return re.sub(re.escape(token), "[EXPUNGED]", to_sanitize, re.I)
+        return re.sub(re.escape(token), "[EXPUNGED]", to_sanitize, flags=re.I)
     return to_sanitize
 
 
@@ -158,7 +158,7 @@ class DevOutput:
             output.append(self.formatted_exc)
         elif self.always_include_result or self.result is not None:
             try:
-                result = str(self.result)
+                result = str(self.result) if isinstance(self.result, str) else repr(self.result)
                 # ensure that the result can be encoded (GH-6485)
                 result.encode("utf-8")
             except Exception as exc:

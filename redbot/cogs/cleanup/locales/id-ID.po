@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2025-03-04 22:39+0000\n"
+"POT-Creation-Date: 2026-05-28 16:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: Indonesian\n"
 "MIME-Version: 1.0\n"
@@ -30,32 +30,32 @@ msgstr "Cog ini berisi perintah untuk \"membersihkan\" (menghapus) pesan.\n\n"
 "    Ini adalah batasan dari API.\n"
 "    "
 
-#: redbot/cogs/cleanup/cleanup.py:58
+#: redbot/cogs/cleanup/cleanup.py:55
 msgid "Try a smaller number instead."
 msgstr "Cobalah angka yang lebih kecil."
 
-#: redbot/cogs/cleanup/cleanup.py:61
+#: redbot/cogs/cleanup/cleanup.py:62
 msgid "Are you sure you want to delete {number} messages?"
 msgstr "Apakah anda yakin ingin menghapus {number} pesan?"
 
-#: redbot/cogs/cleanup/cleanup.py:75
+#: redbot/cogs/cleanup/cleanup.py:76
 msgid "Cancelled."
 msgstr "Dibatalkan."
 
-#: redbot/cogs/cleanup/cleanup.py:158
+#: redbot/cogs/cleanup/cleanup.py:159
 msgid "1 message was deleted."
 msgstr "1 pesan telah dihapus."
 
-#: redbot/cogs/cleanup/cleanup.py:161
+#: redbot/cogs/cleanup/cleanup.py:162
 msgid "{num} messages were deleted."
 msgstr "{num} pesan telah dihapus."
 
-#: redbot/cogs/cleanup/cleanup.py:187
+#: redbot/cogs/cleanup/cleanup.py:188
 #, docstring
 msgid "Base command for deleting messages."
 msgstr "Perintah dasar untuk menghapus pesan."
 
-#: redbot/cogs/cleanup/cleanup.py:197
+#: redbot/cogs/cleanup/cleanup.py:198
 #, docstring
 msgid "Delete the last X messages matching the specified text in the current channel.\n\n"
 "        Example:\n"
@@ -74,7 +74,7 @@ msgstr "Hapus X pesan terakhir yang cocok dengan teks yang spesifik di saluran s
 "        - `<delete_pinned>` Apakah akan menghapus pesan yang disematkan atau tidak. Default-nya adalah False\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:257
+#: redbot/cogs/cleanup/cleanup.py:258
 #, docstring
 msgid "Delete the last X messages from a specified user in the current channel.\n\n"
 "        Examples:\n"
@@ -95,7 +95,7 @@ msgstr "Hapus X pesan terakhir dari sebuah user di channel ini.\n\n"
 "        - `<delete_pinned>` Apakah akan menghapus pesan yang disematkan atau tidak. Default-nya adalah False\n"
 "        "
 
-#: redbot/cogs/cleanup/cleanup.py:327
+#: redbot/cogs/cleanup/cleanup.py:328
 #, docstring
 msgid "Delete all messages after a specified message.\n\n"
 "        To get a message id, enable developer mode in Discord's\n"
@@ -108,11 +108,11 @@ msgid "Delete all messages after a specified message.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:348 redbot/cogs/cleanup/cleanup.py:403
+#: redbot/cogs/cleanup/cleanup.py:349 redbot/cogs/cleanup/cleanup.py:404
 msgid "Message not found."
 msgstr "Pesan tidak ditemukan."
 
-#: redbot/cogs/cleanup/cleanup.py:381
+#: redbot/cogs/cleanup/cleanup.py:382
 #, docstring
 msgid "Deletes X messages before the specified message.\n\n"
 "        To get a message id, enable developer mode in Discord's\n"
@@ -126,7 +126,7 @@ msgid "Deletes X messages before the specified message.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:437
+#: redbot/cogs/cleanup/cleanup.py:438
 #, docstring
 msgid "Delete the messages between Message One and Message Two, providing the messages IDs.\n\n"
 "        The first message ID should be the older message and the second one the newer.\n\n"
@@ -139,7 +139,11 @@ msgid "Delete the messages between Message One and Message Two, providing the me
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:486
+#: redbot/cogs/cleanup/cleanup.py:457 redbot/cogs/cleanup/cleanup.py:463
+msgid "Could not find a message with the ID of {id}."
+msgstr ""
+
+#: redbot/cogs/cleanup/cleanup.py:487
 #, docstring
 msgid "Delete the last X messages in the current channel.\n\n"
 "        Example:\n"
@@ -150,7 +154,7 @@ msgid "Delete the last X messages in the current channel.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:525
+#: redbot/cogs/cleanup/cleanup.py:526
 #, docstring
 msgid "Clean up command messages and messages from the bot in the current channel.\n\n"
 "        Can only cleanup custom commands and alias commands if those cogs are loaded.\n\n"
@@ -160,7 +164,7 @@ msgid "Clean up command messages and messages from the bot in the current channe
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:614
+#: redbot/cogs/cleanup/cleanup.py:615
 #, docstring
 msgid "Clean up messages owned by the bot in the current channel.\n\n"
 "        By default, all messages are cleaned. If a second argument is specified,\n"
@@ -176,7 +180,7 @@ msgid "Clean up messages owned by the bot in the current channel.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:697
+#: redbot/cogs/cleanup/cleanup.py:698
 #, docstring
 msgid "Deletes duplicate messages in the channel from the last X messages and keeps only one copy.\n\n"
 "        Defaults to 50.\n\n"
@@ -185,12 +189,12 @@ msgid "Deletes duplicate messages in the channel from the last X messages and ke
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:757
+#: redbot/cogs/cleanup/cleanup.py:758
 #, docstring
 msgid "Manage the settings for the cleanup command."
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:763
+#: redbot/cogs/cleanup/cleanup.py:764
 #, docstring
 msgid "Toggle clean up notification settings.\n\n"
 "        When enabled, a message will be sent per cleanup, showing how many messages were deleted.\n"
@@ -198,11 +202,11 @@ msgid "Toggle clean up notification settings.\n\n"
 "        "
 msgstr ""
 
-#: redbot/cogs/cleanup/cleanup.py:771
+#: redbot/cogs/cleanup/cleanup.py:772
 msgid "I will no longer notify of message deletions."
 msgstr "Penghapusan pesan tidak akan diberitahukan."
 
-#: redbot/cogs/cleanup/cleanup.py:774
+#: redbot/cogs/cleanup/cleanup.py:775
 msgid "I will now notify of message deletions."
 msgstr "Penghapusan pesan akan diberitahukan."
 

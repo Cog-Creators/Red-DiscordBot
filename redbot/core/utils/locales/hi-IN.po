@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2025-09-04 19:12+0000\n"
+"POT-Creation-Date: 2026-12-10 23:30+0000\n"
 "Last-Translator: \n"
 "Language-Team: Hindi\n"
 "MIME-Version: 1.0\n"
@@ -15,55 +15,63 @@ msgstr ""
 "X-Crowdin-File-ID: 197\n"
 "Language: hi_IN\n"
 
-#: redbot/core/utils/chat_formatting.py:654
+#: redbot/core/utils/__init__.py:618
+msgid "The cog requires the following privileged intents which are not enabled: "
+msgstr ""
+
+#: redbot/core/utils/__init__.py:621
+msgid "{intent_name} (reason: {reason})"
+msgstr ""
+
+#: redbot/core/utils/chat_formatting.py:656
 msgid "year"
 msgstr "साल"
 
-#: redbot/core/utils/chat_formatting.py:654
+#: redbot/core/utils/chat_formatting.py:656
 msgid "years"
 msgstr "साल"
 
-#: redbot/core/utils/chat_formatting.py:655
+#: redbot/core/utils/chat_formatting.py:657
 msgid "month"
 msgstr "महीना"
 
-#: redbot/core/utils/chat_formatting.py:655
+#: redbot/core/utils/chat_formatting.py:657
 msgid "months"
 msgstr "महीने"
 
-#: redbot/core/utils/chat_formatting.py:656
+#: redbot/core/utils/chat_formatting.py:658
 msgid "day"
 msgstr "दिन"
 
-#: redbot/core/utils/chat_formatting.py:656
+#: redbot/core/utils/chat_formatting.py:658
 msgid "days"
 msgstr "दिन"
 
-#: redbot/core/utils/chat_formatting.py:657
+#: redbot/core/utils/chat_formatting.py:659
 msgid "hour"
 msgstr "घंटा"
 
-#: redbot/core/utils/chat_formatting.py:657
+#: redbot/core/utils/chat_formatting.py:659
 msgid "hours"
 msgstr "घंटे"
 
-#: redbot/core/utils/chat_formatting.py:658
+#: redbot/core/utils/chat_formatting.py:660
 msgid "minute"
 msgstr "मिनट"
 
-#: redbot/core/utils/chat_formatting.py:658
+#: redbot/core/utils/chat_formatting.py:660
 msgid "minutes"
 msgstr "मिनट"
 
-#: redbot/core/utils/chat_formatting.py:659
+#: redbot/core/utils/chat_formatting.py:661
 msgid "second"
 msgstr "सेकंड"
 
-#: redbot/core/utils/chat_formatting.py:659
+#: redbot/core/utils/chat_formatting.py:661
 msgid "seconds"
 msgstr "सेकंड"
 
-#: redbot/core/utils/chat_formatting.py:667
+#: redbot/core/utils/chat_formatting.py:669
 msgid "negative"
 msgstr ""
 

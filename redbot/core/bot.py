@@ -1,4 +1,5 @@
 from __future__ import annotations
+import argparse
 import asyncio
 import inspect
 import logging
@@ -37,7 +38,18 @@ import discord
 from discord.ext import commands as dpy_commands
 from discord.ext.commands import when_mentioned_or
 
-from . import Config, _i18n, i18n, app_commands, commands, errors, _drivers, modlog, bank
+from . import (
+    Config,
+    _i18n,
+    i18n,
+    app_commands,
+    commands,
+    errors,
+    _drivers,
+    modlog,
+    bank,
+    _downloader,
+)
 from ._cli import ExitCodes
 from ._cog_manager import CogManager, CogManagerUI
 from .core_commands import Core
@@ -69,6 +81,8 @@ CUSTOM_GROUPS = "CUSTOM_GROUPS"
 COMMAND_SCOPE = "COMMAND"
 SHARED_API_TOKENS = "SHARED_API_TOKENS"
 
+_DEFAULT_DESCRIPTION = "Red V3"
+
 log = logging.getLogger("red")
 
 __all__ = ("Red",)
@@ -92,6 +106,116 @@ class _NoOwnerSet(RuntimeError):
     """Raised when there is no owner set for the instance that is trying to start."""
 
 
+# DEP-WARN: use @functools.cache when we drop support for Python 3.8
+@functools.lru_cache(maxsize=None)
+def _get_core_config() -> Config:
+    config = Config.get_core_conf(force_registration=False)
+    config.register_global(
+        token=None,
+        prefix=[],
+        packages=[],
+        owner=None,
+        whitelist=[],
+        blacklist=[],
+        locale=_i18n.FRESH_INSTALL_LOCALE,
+        regional_format=None,
+        embeds=True,
+        color=15158332,
+        fuzzy=False,
+        custom_info=None,
+        help__page_char_limit=1000,
+        help__max_pages_in_guild=2,
+        help__delete_delay=0,
+        help__use_menus=0,
+        help__show_hidden=False,
+        help__show_aliases=True,
+        help__verify_checks=True,
+        help__verify_exists=False,
+        help__tagline="",
+        help__use_tick=False,
+        help__react_timeout=30,
+        description=_DEFAULT_DESCRIPTION,
+        invite_public=False,
+        invite_perm=0,
+        invite_commands_scope=False,
+        disabled_commands=[],
+        disabled_command_msg="That command is disabled.",
+        invoke_error_msg=None,
+        extra_owner_destinations=[],
+        owner_opt_out_list=[],
+        last_system_info__python_prefix=None,
+        last_system_info__python_version=[3, 7],
+        last_system_info__machine=None,
+        last_system_info__system=None,
+        schema_version=0,
+        datarequests__allow_user_requests=True,
+        datarequests__user_requests_are_strict=True,
+        use_buttons=False,
+        enabled_slash_commands={},
+        enabled_user_commands={},
+        enabled_message_commands={},
+        # default for presences when no value is present in storage is `True`
+        # but when a new instance is created, this will be set to `False`
+        intents__presences=True,
+        intents__members=True,
+        intents__message_content=True,
+    )
+
+    config.register_guild(
+        prefix=[],
+        whitelist=[],
+        blacklist=[],
+        admin_role=[],
+        mod_role=[],
+        embeds=None,
+        ignored=False,
+        use_bot_color=False,
+        fuzzy=False,
+        disabled_commands=[],
+        autoimmune_ids=[],
+        delete_delay=-1,
+        locale=None,
+        regional_format=None,
+    )
+
+    config.register_channel(embeds=None, ignored=False)
+    config.register_user(embeds=None)
+
+    config.init_custom("COG_DISABLE_SETTINGS", 2)
+    config.register_custom("COG_DISABLE_SETTINGS", disabled=None)
+
+    config.init_custom(CUSTOM_GROUPS, 2)
+    config.register_custom(CUSTOM_GROUPS)
+
+    # {COMMAND_NAME: {GUILD_ID: {...}}}
+    # GUILD_ID=0 for global setting
+    config.init_custom(COMMAND_SCOPE, 2)
+    config.register_custom(COMMAND_SCOPE, embeds=None)
+
+    config.init_custom(SHARED_API_TOKENS, 2)
+    config.register_custom(SHARED_API_TOKENS)
+
+    return config
+
+
+async def _create_bot(cli_flags: argparse.Namespace, **kwargs: Any) -> Red:
+    if "intents" in kwargs:
+        return Red(cli_flags=cli_flags, **kwargs)
+
+    intents = discord.Intents.all()
+    config = _get_core_config()
+
+    intents_config = await config.intents.all()
+    for intent_name, value in intents_config.items():
+        setattr(intents, intent_name, value)
+    for intent_name, value in cli_flags.privileged_intents.items():
+        setattr(intents, intent_name, value)
+    for intent_name in cli_flags.disable_intent:
+        setattr(intents, intent_name, False)
+
+    return Red(cli_flags=cli_flags, intents=intents, **kwargs)
+
+
 # Order of inheritance here matters.
 # d.py autoshardedbot should be at the end
 # all of our mixins should happen before,
@@ -101,92 +225,22 @@ class Red(
 ):  # pylint: disable=no-member # barely spurious warning caused by shadowing
     """Our subclass of discord.ext.commands.AutoShardedBot"""
 
-    def __init__(self, *args, cli_flags=None, bot_dir: Path = Path.cwd(), **kwargs):
+    def __init__(
+        self,
+        *,
+        cli_flags: argparse.Namespace,
+        bot_dir: Path = Path.cwd(),
+        intents: discord.Intents,
+        **kwargs: Any,
+    ) -> None:
         self._shutdown_mode = ExitCodes.CRITICAL
         self._cli_flags = cli_flags
-        self._config = Config.get_core_conf(force_registration=False)
+        self._config = _get_core_config()
         self.rpc_enabled = cli_flags.rpc
         self.rpc_port = cli_flags.rpc_port
         self._last_exception = None
-        self._config.register_global(
-            token=None,
-            prefix=[],
-            packages=[],
-            owner=None,
-            whitelist=[],
-            blacklist=[],
-            locale=_i18n.FRESH_INSTALL_LOCALE,
-            regional_format=None,
-            embeds=True,
-            color=15158332,
-            fuzzy=False,
-            custom_info=None,
-            help__page_char_limit=1000,
-            help__max_pages_in_guild=2,
-            help__delete_delay=0,
-            help__use_menus=0,
-            help__show_hidden=False,
-            help__show_aliases=True,
-            help__verify_checks=True,
-            help__verify_exists=False,
-            help__tagline="",
-            help__use_tick=False,
-            help__react_timeout=30,
-            description="Red V3",
-            invite_public=False,
-            invite_perm=0,
-            invite_commands_scope=False,
-            disabled_commands=[],
-            disabled_command_msg="That command is disabled.",
-            invoke_error_msg=None,
-            extra_owner_destinations=[],
-            owner_opt_out_list=[],
-            last_system_info__python_version=[3, 7],
-            last_system_info__machine=None,
-            last_system_info__system=None,
-            schema_version=0,
-            datarequests__allow_user_requests=True,
-            datarequests__user_requests_are_strict=True,
-            use_buttons=False,
-            enabled_slash_commands={},
-            enabled_user_commands={},
-            enabled_message_commands={},
-        )
 
-        self._config.register_guild(
-            prefix=[],
-            whitelist=[],
-            blacklist=[],
-            admin_role=[],
-            mod_role=[],
-            embeds=None,
-            ignored=False,
-            use_bot_color=False,
-            fuzzy=False,
-            disabled_commands=[],
-            autoimmune_ids=[],
-            delete_delay=-1,
-            locale=None,
-            regional_format=None,
-        )
-
-        self._config.register_channel(embeds=None, ignored=False)
-        self._config.register_user(embeds=None)
-
-        self._config.init_custom("COG_DISABLE_SETTINGS", 2)
-        self._config.register_custom("COG_DISABLE_SETTINGS", disabled=None)
-
-        self._config.init_custom(CUSTOM_GROUPS, 2)
-        self._config.register_custom(CUSTOM_GROUPS)
-
-        # {COMMAND_NAME: {GUILD_ID: {...}}}
-        # GUILD_ID=0 for global setting
-        self._config.init_custom(COMMAND_SCOPE, 2)
-        self._config.register_custom(COMMAND_SCOPE, embeds=None)
         # TODO: add cache for embed settings
-
-        self._config.init_custom(SHARED_API_TOKENS, 2)
-        self._config.register_custom(SHARED_API_TOKENS)
         self._prefix_cache = PrefixManager(self._config, cli_flags)
         self._disabled_cog_cache = DisabledCogCache(self._config)
         self._ignored_cache = IgnoreManager(self._config)
@@ -206,11 +260,7 @@ class Red(
         if "owner_id" in kwargs:
             raise RuntimeError("Red doesn't accept owner_id kwarg, use owner_ids instead.")
 
-        if "intents" not in kwargs:
-            intents = discord.Intents.all()
-            for intent_name in cli_flags.disable_intent:
-                setattr(intents, intent_name, False)
-            kwargs["intents"] = intents
+        kwargs["intents"] = intents
 
         self._owner_id_overwrite = cli_flags.owner
 
@@ -232,13 +282,21 @@ class Red(
         kwargs["max_messages"] = message_cache_size
         self._max_messages = message_cache_size
 
+        if cli_flags.enable_debug_events:
+            kwargs["enable_debug_events"] = True
+
         self._uptime = None
         self._checked_time_accuracy = None
 
         self._main_dir = bot_dir
         self._cog_mgr = CogManager()
         self._use_team_features = cli_flags.use_team_features
-        super().__init__(*args, help_command=None, tree_cls=RedTree, **kwargs)
+        super().__init__(
+            description=kwargs.pop("description", _DEFAULT_DESCRIPTION),
+            help_command=None,
+            tree_cls=RedTree,
+            **kwargs,
+        )
         # Do not manually use the help formatter attribute here, see `send_help_for`,
         # for a documented API. The internals of this object are still subject to change.
         self._help_formatter = commands.help.RedHelpFormatter()
@@ -819,6 +877,9 @@ class Red(
             Whether or not the message is eligible to be treated as a command.
         """
 
+        # NOTE: any changes to implementation here may need to be made
+        # in the `RedTree.interaction_check` as well
+
         channel = message.channel
         guild = message.guild
 
@@ -911,7 +972,18 @@ class Red(
             return True
 
         if isinstance(ctx.channel, discord.Thread):
-            channel = ctx.channel.parent
+            if isinstance(ctx, discord.Interaction) and ctx.is_user_integration():
+                ctx: discord.Interaction
+                # This is a user installed interaction, and thus... We're doomed!
+                # We must mock an object because we don't have the channel cached,
+                # and we are unable to fetch a full channel from the interaction
+                # #BlameDiscord, See Red#6501 for more details.
+
+                # LIMITATIONS: Due the fact that we don't know the categories either as they aren't...
+                # communicated in the interaction, we can't check for category ignores.
+                channel = discord.Object(id=ctx.channel.parent_id)
+            else:
+                channel = ctx.channel.parent
             thread = ctx.channel
         else:
             channel = ctx.channel
@@ -1184,14 +1256,35 @@ class Red(
 
         last_system_info = await self._config.last_system_info()
 
+        last_python_prefix = last_system_info["python_prefix"]
+        if last_python_prefix is None:
+            await self._config.last_system_info.python_prefix.set(sys.prefix)
+        elif last_python_prefix != sys.prefix:
+            await self._config.last_system_info.python_prefix.set(sys.prefix)
+            try:
+                same_install = os.path.samefile(last_python_prefix, sys.prefix)
+            except OSError:
+                same_install = False
+            if not same_install:
+                if sys.prefix != sys.base_prefix:
+                    install_info = "in the currently used virtual environment"
+                else:
+                    install_info = "with the currently used Python installation"
+                log.warning(
+                    "Red seems to have been started with a different Python installation"
+                    " and/or virtual environment. This is not, in itself, an issue but is often"
+                    " done unintentionally and may explain some, otherwise unexpected, behavior."
+                    " This message will not be shown again, if you start Red %s again.",
+                    install_info,
+                )
+
         ver_info = list(sys.version_info[:2])
         python_version_changed = False
-        LIB_PATH = cog_data_path(raw_name="Downloader") / "lib"
         if ver_info != last_system_info["python_version"]:
             await self._config.last_system_info.python_version.set(ver_info)
-            if any(LIB_PATH.iterdir()):
-                shutil.rmtree(str(LIB_PATH))
-                LIB_PATH.mkdir()
+            if any(_downloader.LIB_PATH.iterdir()):
+                shutil.rmtree(str(_downloader.LIB_PATH))
+                _downloader.LIB_PATH.mkdir()
                 asyncio.create_task(
                     send_to_owners_with_prefix_replaced(
                         self,
@@ -1239,6 +1332,15 @@ class Red(
                     "To regenerate lib folder, load Downloader and use `[p]cog reinstallreqs`.",
                 )
             )
+
+        if self._cli_flags.cog_path:
+            for path in self._cli_flags.cog_path:
+                path = Path(path)
+                try:
+                    await self._cog_mgr.add_path(path, persist=False)
+                    log.info("Added cog path: %s", path)
+                except Exception:
+                    log.exception("Failed to add cog path: %s", path)
 
         if packages:
             # Load permissions first, for security reasons
@@ -2478,7 +2580,9 @@ class Red(
             ret.append(msg)
             n_remaining = len(messages) - idx
             files_perm = (
-                not channel.guild or channel.permissions_for(channel.guild.me).attach_files
+                isinstance(channel, discord.abc.User)
+                or channel.guild is None
+                or channel.permissions_for(channel.guild.me).attach_files
             )
             options = ("more", "file") if files_perm else ("more",)
             if n_remaining > 0:

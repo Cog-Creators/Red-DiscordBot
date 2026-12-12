@@ -289,17 +289,13 @@ class VersionInfo:
         return version("Red-DiscordBot")
 
 
-def _update_event_loop_policy():
-    if _sys.implementation.name == "cpython":
-        # Let's not force this dependency, uvloop is much faster on cpython
-        try:
-            import uvloop
-        except ImportError:
-            pass
-        else:
-            import asyncio
+def _install_meteorjson_orjson():
+    # .pth/.start files may not run depending on how someone starts Python
+    # so let's install it ourselves
+    if _sys.version_info >= (3, 10):
+        import _meteorjson_orjson
 
-            asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
+        _meteorjson_orjson.install()
 
 
 def _ensure_no_colorama():
@@ -333,13 +329,13 @@ def _update_logger_class():
 def _early_init():
     # This function replaces logger so we preferably (though not necessarily) want that to happen
     # before importing anything that calls `logging.getLogger()`, i.e. `asyncio`.
+    _install_meteorjson_orjson()
     _update_logger_class()
-    _update_event_loop_policy()
     _ensure_no_colorama()
 
 
 # This is bumped automatically by release workflow (`.github/workflows/scripts/bump_version.py`)
-_VERSION = "3.5.23.dev1"
+_VERSION = "3.6.0.dev1"
 
 __version__, version_info = VersionInfo._get_version()
 

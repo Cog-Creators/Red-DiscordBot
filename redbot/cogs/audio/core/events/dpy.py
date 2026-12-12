@@ -79,8 +79,11 @@ HUMANIZED_PERM = {
     "create_events": _("Create Events"),
     "use_external_sounds": _("Use External Sounds"),
     "send_voice_messages": _("Send Voice Messages"),
+    "set_voice_channel_status": _("Set Voice Channel Status"),
     "send_polls": _("Create Polls"),
     "use_external_apps": _("Use External Apps"),
+    "pin_messages": _("Pin Messages"),
+    "bypass_slowmode": _("Bypass Slowmode"),
 }
 
 DANGEROUS_COMMANDS = {
@@ -125,6 +128,12 @@ DANGEROUS_COMMANDS = {
     "command_llset_config_port": _(
         "This command changes the connection port used to connect to this managed node, "
         "only change this if the default port '2333' is causing conflicts with existing applications."
+    ),
+    "command_llset_config_cipherserver_remote": _(
+        "This command configures a remote cipher server that will handle deciphering of YouTube "
+        "video signatures. The remote cipher server will receive various metadata about the "
+        "YouTube stream which may include information about your request such as the video URL "
+        "or your IP."
     ),
     "command_llset_config_source_http": _(
         "This command toggles the support of direct url streams like Icecast or Shoutcast streams. "
@@ -257,8 +266,6 @@ class DpyEvents(MixinMeta, metaclass=CompositeMetaClass):
         self._daily_global_playlist_cache.setdefault(
             self.bot.user.id, await self.config.daily_playlists()
         )
-        if self.local_folder_current_path is None:
-            self.local_folder_current_path = Path(await self.config.localpath())
 
         if ctx.command.callback.__name__ in DANGEROUS_COMMANDS and await ctx.bot.is_owner(
             ctx.author
