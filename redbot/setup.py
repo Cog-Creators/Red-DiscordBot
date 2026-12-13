@@ -681,8 +681,10 @@ class RestoreInfo:
         if self.restore_downloader:
             driver_cls = get_driver_class(self.storage_type)
             await driver_cls.initialize(**self.storage_details)
-            red = await _create_bot(parse_cli_flags([self.name]), intents=discord.Intents.all())
             try:
+                red = await _create_bot(
+                    parse_cli_flags([self.name]), intents=discord.Intents.all()
+                )
                 await _downloader._init(red)
                 await _downloader._restore_from_backup()
             finally:

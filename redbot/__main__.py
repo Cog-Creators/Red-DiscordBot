@@ -293,11 +293,13 @@ def early_exit_runner(
             return
 
         data_manager.load_basic_configuration(cli_flags.instance_name)
-        red = loop.run_until_complete(_create_bot(cli_flags))
         driver_cls = _drivers.get_driver_class()
         loop.run_until_complete(driver_cls.initialize(**data_manager.storage_details()))
-        loop.run_until_complete(func(red, cli_flags))
-        loop.run_until_complete(driver_cls.teardown())
+        try:
+            red = loop.run_until_complete(_create_bot(cli_flags))
+            loop.run_until_complete(func(red, cli_flags))
+        finally:
+            loop.run_until_complete(driver_cls.teardown())
     except (KeyboardInterrupt, EOFError):
         print("Aborted!")
     finally:
@@ -321,10 +323,6 @@ async def run_bot(red: Red, cli_flags: Namespace) -> None:
     interrupt running forever, then trigger our cleanup process, and does not
     need additional handling in this function.
     """
-
-    driver_cls = _drivers.get_driver_class()
-
-    await driver_cls.initialize(**data_manager.storage_details())
 
     redbot.logging.init_logging(
         level=cli_flags.logging_level,
@@ -517,8 +515,15 @@ def main():
             data_manager.create_temp_config()
 
         data_manager.load_basic_configuration(cli_flags.instance_name)
-
-        red = loop.run_until_complete(_create_bot(cli_flags))
+        driver_cls = _drivers.get_driver_class()
+        loop.run_until_complete(driver_cls.initialize(**data_manager.storage_details()))
+        try:
+            red = loop.run_until_complete(_create_bot(cli_flags))
+        except BaseException:
+            # we don't need to call teardown() if `red` doesn't raise as once we have `red`,
+            # `red.close()` will get called and that calls teardown()
+            loop.run_until_complete(red.teardown())
+            raise
 
         if os.name != "nt":
             # None of this works on windows.

@@ -541,10 +541,10 @@ async def check_instance(
     ignore_prefix: bool = False,
 ) -> CompatibilitySummary:
     data_manager.load_basic_configuration(instance)
-    red = await _create_bot(parse_cli_flags([instance]), intents=discord.Intents.all())
     driver_cls = _drivers.get_driver_class()
     await driver_cls.initialize(**data_manager.storage_details())
     try:
+        red = await _create_bot(parse_cli_flags([instance]), intents=discord.Intents.all())
         checker = CogCompatibilityChecker(
             red,
             latest_version=latest_version,
