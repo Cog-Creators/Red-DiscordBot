@@ -284,12 +284,17 @@ def basic_setup(
 
 async def _setup_core_config(instance: str) -> None:
     data_manager.load_basic_configuration(instance)
-    core_config = _get_core_config()
-    # New instances start with the presences intent disabled by default
-    # This needs to be set explicitly here as the default used to be
-    # for this intent to be enabled and we cannot reliably discern
-    # between new and existing instances at a later point.
-    await core_config.intents.presences.set(False)
+    driver_cls = get_driver_class()
+    await driver_cls.initialize(**data_manager.storage_details())
+    try:
+        core_config = _get_core_config()
+        # New instances start with the presences intent disabled by default
+        # This needs to be set explicitly here as the default used to be
+        # for this intent to be enabled and we cannot reliably discern
+        # between new and existing instances at a later point.
+        await core_config.intents.presences.set(False)
+    finally:
+        await driver_cls.teardown()
 
 
 def get_current_backend(instance: str) -> BackendType:
@@ -336,8 +341,10 @@ async def create_backup(instance: str, destination_folder: Path = Path.home()) -
     print("Backing up the instance's data...")
     driver_cls = get_driver_class()
     await driver_cls.initialize(**data_manager.storage_details())
-    backup_fpath = await red_create_backup(destination_folder)
-    await driver_cls.teardown()
+    try:
+        backup_fpath = await red_create_backup(destination_folder)
+    finally:
+        await driver_cls.teardown()
     if backup_fpath is not None:
         print(f"A backup of {instance} has been made. It is at {backup_fpath}")
     else:
@@ -692,8 +699,10 @@ class RestoreInfo:
         if self.restore_downloader:
             driver_cls = get_driver_class(self.storage_type)
             await driver_cls.initialize(**self.storage_details)
-            red = await _create_bot(parse_cli_flags([self.name]), intents=discord.Intents.all())
             try:
+                red = await _create_bot(
+                    parse_cli_flags([self.name]), intents=discord.Intents.all()
+                )
                 await _downloader._init(red)
                 await _downloader._restore_from_backup()
             finally:
