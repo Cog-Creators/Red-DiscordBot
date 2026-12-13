@@ -30,7 +30,7 @@ _EXIT_INSTANCE_SITE_PREFIX_MISMATCH = 4
 _EXIT_INSTANCE_BACKEND_UNSUPPORTED = 5
 
 
-@click.group(invoke_without_command=True)
+@click.group(invoke_without_command=True, context_settings={"help_option_names": ["-h", "--help"]})
 @click.option(cmd.arg_names.DEBUG, "logging_level", count=True)
 def cli(logging_level: int) -> None:
     common.ensure_supported_env()
