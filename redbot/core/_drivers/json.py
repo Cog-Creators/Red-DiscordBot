@@ -97,7 +97,14 @@ class JsonDriver(BaseDriver):
         return
 
     @staticmethod
-    def get_config_details() -> Dict[str, Any]:
+    def get_config_option_descriptions() -> Dict[str, str]:
+        # No driver-specific configuration needed
+        return {}
+
+    @classmethod
+    def get_config_details(
+        cls, config_options: Optional[Dict[str, Optional[str]]] = None
+    ) -> Dict[str, Any]:
         # No driver-specific configuration needed
         return {}
 

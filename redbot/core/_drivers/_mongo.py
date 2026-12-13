@@ -5,7 +5,7 @@ import contextlib
 import itertools
 import re
 from getpass import getpass
-from typing import Match, Pattern, Tuple, Optional, AsyncIterator, Any, Dict, Iterator, List
+from typing import Match, Pattern, Tuple, Optional, AsyncIterator, Any, Dict, Iterator, List, Union
 from urllib.parse import quote_plus
 
 try:
@@ -63,39 +63,48 @@ class MongoDriver(BaseDriver):
             cls._conn.close()
 
     @staticmethod
-    def get_config_details():
-        while True:
-            uri = input("Enter URI scheme (mongodb or mongodb+srv): ")
-            if uri is "":
+    def get_config_option_descriptions() -> Dict[str, str]:
+        return {
+            "URI": "URI scheme (mongodb or mongodb+srv)",
+            "HOST": "host address",
+            "PORT": "host port",
+            "USERNAME": "login username",
+            "PASSWORD": "login password",
+            "DB_NAME": "mongodb database name",
+        }
+
+    @classmethod
+    def get_config_details(cls, config_options: Optional[Dict[str, Optional[str]]] = None):
+        option_descriptions = cls.get_config_option_descriptions()
+        ret: Dict[str, Union[str, int, None]] = {**(config_options or {})}
+        while ret.get("URI") is None:
+            uri = input(f"Enter {option_descriptions['URI']}: ")
+            if uri == "":
                 uri = "mongodb"
 
             if uri in ["mongodb", "mongodb+srv"]:
-                break
+                ret["URI"] = uri
             else:
                 print("Invalid URI scheme")
 
-        host = input("Enter host address: ")
-        if uri is "mongodb":
-            port = int(input("Enter host port: "))
-        else:
-            port = 0
+        if ret.get("HOST") is None:
+            ret["HOST"] = input(f"Enter {option_descriptions['HOST']}: ")
+        if ret["URI"] != "mongodb":
+            ret["PORT"] = 0
+        if ret.get("PORT") is None:
+            ret["PORT"] = int(input(f"Enter {option_descriptions['PORT']}: "))
 
-        admin_uname = input("Enter login username: ")
-        admin_password = getpass("Enter login password: ")
+        if ret.get("USERNAME") is None:
+            ret["USERNAME"] = input(f"Enter {option_descriptions['USERNAME']}: ")
+        if ret.get("PASSWORD") is None:
+            ret["PASSWORD"] = getpass(f"Enter {option_descriptions['PASSWORD']}: ")
 
-        db_name = input("Enter mongodb database name: ")
+        if "DB_NAME" not in ret:
+            ret["DB_NAME"] = input(f"Enter {option_descriptions['DB_NAME']}: ")
 
-        if admin_uname == "":
-            admin_uname = admin_password = None
+        if ret["USERNAME"] == "":
+            ret["USERNAME"] = ret["PASSWORD"] = None
 
-        ret = {
-            "HOST": host,
-            "PORT": port,
-            "USERNAME": admin_uname,
-            "PASSWORD": admin_password,
-            "DB_NAME": db_name,
-            "URI": uri,
-        }
         return ret
 
     @property
