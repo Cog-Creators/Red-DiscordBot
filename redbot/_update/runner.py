@@ -16,7 +16,7 @@ class RequestType(enum.Enum):
     spawn_command = "spawn_command"
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class RequestInput:
     request_type: ClassVar[RequestType]
     request_new_python_exe: str
@@ -24,22 +24,22 @@ class RequestInput:
     request_set_env_vars: Dict[str, Optional[str]]
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class RequestOutput:
     request_type: RequestType
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class ExecRequestInput(RequestInput):
     request_type: ClassVar = RequestType.exec
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class ExecRequestOutput(RequestOutput):
     pass
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class SpawnProcessRequestInput(RequestInput):
     request_type: ClassVar = RequestType.spawn_command
     command: str
@@ -47,7 +47,7 @@ class SpawnProcessRequestInput(RequestInput):
     env: Optional[Dict[str, str]]
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class SpawnProcessRequestOutput(RequestOutput):
     exit_code: int
     exited: bool
