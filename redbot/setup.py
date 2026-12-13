@@ -13,6 +13,7 @@ import os
 import sys
 import re
 import tarfile
+import textwrap
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Dict, IO, List, NoReturn, Optional, Set, Tuple, Union
@@ -37,6 +38,7 @@ from redbot.core._cli import ExitCodes, asyncio_run, parse_cli_flags
 from redbot.core.data_manager import appdir, config_dir, config_file
 from redbot.core._drivers import (
     BackendType,
+    BaseDriver,
     IdentifierData,
     get_driver_class,
     get_driver_class_include_old,
@@ -224,6 +226,8 @@ def basic_setup(
     name: str,
     data_path: Optional[Path],
     backend: Optional[str],
+    backend_options: Dict[str, str],
+    use_defaults_for_missing_backend_options: bool,
     interactive: bool,
     overwrite_existing_instance: bool,
 ):
@@ -255,8 +259,12 @@ def basic_setup(
     storage_type = get_storage_type(backend, interactive=interactive)
 
     default_dirs["STORAGE_TYPE"] = storage_type.value
-    driver_cls = get_driver_class(storage_type)
-    default_dirs["STORAGE_DETAILS"] = driver_cls.get_config_details()
+    default_dirs["STORAGE_DETAILS"] = _get_config_details(
+        storage_type,
+        backend_options=backend_options,
+        fill_missing=use_defaults_for_missing_backend_options,
+        interactive=interactive,
+    )
 
     save_config(name, default_dirs)
 
@@ -276,23 +284,31 @@ def basic_setup(
 
 async def _setup_core_config(instance: str) -> None:
     data_manager.load_basic_configuration(instance)
-    core_config = _get_core_config()
-    # New instances start with the presences intent disabled by default
-    # This needs to be set explicitly here as the default used to be
-    # for this intent to be enabled and we cannot reliably discern
-    # between new and existing instances at a later point.
-    await core_config.intents.presences.set(False)
+    driver_cls = get_driver_class()
+    await driver_cls.initialize(**data_manager.storage_details())
+    try:
+        core_config = _get_core_config()
+        # New instances start with the presences intent disabled by default
+        # This needs to be set explicitly here as the default used to be
+        # for this intent to be enabled and we cannot reliably discern
+        # between new and existing instances at a later point.
+        await core_config.intents.presences.set(False)
+    finally:
+        await driver_cls.teardown()
 
 
 def get_current_backend(instance: str) -> BackendType:
     return BackendType(instance_data[instance]["STORAGE_TYPE"])
 
 
+_TARGET_BACKENDS = {
+    "json": BackendType.JSON,
+    "postgres": BackendType.POSTGRES,
+}
+
+
 def get_target_backend(backend: str) -> BackendType:
-    if backend == "json":
-        return BackendType.JSON
-    elif backend == "postgres":
-        return BackendType.POSTGRES
+    return _TARGET_BACKENDS[backend]
 
 
 async def do_migration(
@@ -325,8 +341,10 @@ async def create_backup(instance: str, destination_folder: Path = Path.home()) -
     print("Backing up the instance's data...")
     driver_cls = get_driver_class()
     await driver_cls.initialize(**data_manager.storage_details())
-    backup_fpath = await red_create_backup(destination_folder)
-    await driver_cls.teardown()
+    try:
+        backup_fpath = await red_create_backup(destination_folder)
+    finally:
+        await driver_cls.teardown()
     if backup_fpath is not None:
         print(f"A backup of {instance} has been made. It is at {backup_fpath}")
     else:
@@ -458,7 +476,7 @@ class RestoreInfo:
     def get_instance_from_backup(tar: tarfile.TarFile) -> Tuple[str, dict]:
         if (fp := open_file_from_tar(tar, "instance.json")) is None:
             print("This isn't a valid backup file!")
-            sys.exit(1)
+            sys.exit(ExitCodes.CRITICAL)
         with fp:
             return json.load(fp).popitem()
 
@@ -472,10 +490,10 @@ class RestoreInfo:
         backup_version = backup_details.get("backup_version")
         if not isinstance(backup_version, int):
             print("This does not appear to be a valid backup.")
-            sys.exit(1)
+            sys.exit(ExitCodes.CRITICAL)
         if backup_version > 2:
             print("This backup was created using newer version of Red. Update Red to restore it.")
-            sys.exit(1)
+            sys.exit(ExitCodes.CRITICAL)
         return backup_details
 
     @property
@@ -592,7 +610,7 @@ class RestoreInfo:
     @staticmethod
     def _error_and_exit(message: str) -> NoReturn:
         print(f"ERROR: {message}")
-        sys.exit(1)
+        sys.exit(ExitCodes.CRITICAL)
 
     @staticmethod
     def _warning(message: str) -> None:
@@ -681,8 +699,10 @@ class RestoreInfo:
         if self.restore_downloader:
             driver_cls = get_driver_class(self.storage_type)
             await driver_cls.initialize(**self.storage_details)
-            red = await _create_bot(parse_cli_flags([self.name]), intents=discord.Intents.all())
             try:
+                red = await _create_bot(
+                    parse_cli_flags([self.name]), intents=discord.Intents.all()
+                )
                 await _downloader._init(red)
                 await _downloader._restore_from_backup()
             finally:
@@ -702,12 +722,18 @@ class RestoreInfo:
         instance_name: str = "",
         data_path: Optional[Path] = None,
         backend: Optional[BackendType] = None,
+        backend_options: Optional[Dict[str, str]] = None,
+        use_defaults_for_missing_backend_options: bool = False,
         use_sane_default_data_path: bool = False,
     ) -> None:
         storage_details = {}
         if backend:
-            driver_cls = get_driver_class(backend)
-            storage_details = driver_cls.get_config_details()
+            storage_details = _get_config_details(
+                backend,
+                backend_options=backend_options or {},
+                fill_missing=use_defaults_for_missing_backend_options,
+                interactive=interactive,
+            )
             print("\n---")
         self.print_instance_data()
 
@@ -742,6 +768,8 @@ async def restore_instance(
     data_path: Optional[Path],
     use_sane_default_data_path: bool = False,
     backend: Optional[str],
+    backend_options: Dict[str, str],
+    use_defaults_for_missing_backend_options: bool,
 ) -> None:
     try:
         tar = tarfile.open(backup_path)
@@ -772,7 +800,64 @@ async def restore_instance(
             data_path=data_path,
             use_sane_default_data_path=use_sane_default_data_path,
             backend=get_target_backend(backend) if backend else None,
+            backend_options=backend_options,
+            use_defaults_for_missing_backend_options=use_defaults_for_missing_backend_options,
         )
+
+
+def _parse_backend_options(
+    backend_type: BackendType,
+    *,
+    backend_options: Dict[str, str],
+    fill_missing: bool,
+    interactive: bool,
+) -> Dict[str, Optional[str]]:
+    driver_cls = get_driver_class(backend_type)
+    available_options = driver_cls.get_config_option_names()
+    for option_name in backend_options:
+        if option_name not in available_options:
+            print(f"Backend {backend_type.name} does not have an option named {option_name!r}.")
+            sys.exit(ExitCodes.INVALID_CLI_USAGE)
+
+    if fill_missing:
+        return {option_name: backend_options.get(option_name) for option_name in available_options}
+    if not interactive:
+        for option_name in available_options:
+            if option_name not in backend_options:
+                print(f"The {option_name!r} backend option is missing.")
+                sys.exit(ExitCodes.INVALID_CLI_USAGE)
+    return {**backend_options}
+
+
+def _get_config_details(
+    backend_type: BackendType,
+    *,
+    backend_options: Dict[str, str],
+    fill_missing: bool,
+    interactive: bool,
+) -> Dict[str, Any]:
+    config_options = _parse_backend_options(
+        backend_type,
+        backend_options=backend_options,
+        fill_missing=fill_missing,
+        interactive=interactive,
+    )
+    driver_cls = get_driver_class(backend_type)
+    return driver_cls.get_config_details(config_options)
+
+
+def _format_backend_option_help() -> str:
+    parts = []
+    for backend_name, backend_type in _TARGET_BACKENDS.items():
+        driver_cls = get_driver_class(backend_type)
+        available_options = driver_cls.get_config_option_descriptions()
+        if available_options:
+            parts.append(f"- {backend_name} - following options need to be specified:")
+        else:
+            parts.append(f"- {backend_name} - no backend options are accepted")
+        for option_name, option_desc in available_options.items():
+            parts.append(textwrap.indent(f"- {option_name} - {option_desc}", "  "))
+    return "\n".join(parts)
 
 
 @click.group(invoke_without_command=True)
@@ -819,8 +904,27 @@ async def restore_instance(
     help=(
         "Choose a backend type for the new instance."
         " If this option is omitted, you will be asked for this."
-        " Defaults to JSON in non-interactive mode.\n"
-        "Note: Choosing PostgreSQL will prevent the setup from being completely non-interactive."
+        " Defaults to JSON in non-interactive mode."
+    ),
+)
+@click.option(
+    "--backend-option",
+    type=(str, str),
+    multiple=True,
+    help=(
+        "Specify a backend option for the new instance's backend. Options vary by backend type:\n"
+        f"{_format_backend_option_help()}\n\n"
+        "See --use-defaults-for-missing-backend-options, if you want to use defaults automatically"
+        " for any option you didn't specify."
+    ),
+)
+@click.option(
+    "--use-defaults-for-missing-backend-options",
+    type=bool,
+    is_flag=True,
+    help=(
+        "Use default values for backend options that you didn't explicitly specify with"
+        " --backend-option."
     ),
 )
 @click.option(
@@ -840,6 +944,8 @@ def cli(
     instance_name: str,
     data_path: Optional[Path],
     backend: Optional[str],
+    backend_option: Tuple[Tuple[str, str], ...],
+    use_defaults_for_missing_backend_options: bool,
     overwrite_existing_instance: bool,
 ) -> None:
     """Create a new instance."""
@@ -852,6 +958,8 @@ def cli(
             name=instance_name,
             data_path=data_path,
             backend=backend,
+            backend_options=dict(backend_option),
+            use_defaults_for_missing_backend_options=use_defaults_for_missing_backend_options,
             overwrite_existing_instance=overwrite_existing_instance,
             interactive=interactive,
         )
@@ -1020,8 +1128,27 @@ def backup(instance: str, destination_folder: Path) -> None:
         "Choose a backend type for the new instance."
         " By default, the backend of the backed up instance will be used"
         " and, if the --no-prompt option was not specified, you will be able to change this"
-        " before restoring.\n"
-        "Note: Choosing PostgreSQL will prevent the setup from being completely non-interactive."
+        " before restoring."
+    ),
+)
+@click.option(
+    "--backend-option",
+    type=(str, str),
+    multiple=True,
+    help=(
+        "Specify a backend option for the new instance's backend. Options vary by backend type:\n"
+        f"{_format_backend_option_help()}\n\n"
+        "See --use-defaults-for-missing-backend-options, if you want to use defaults automatically"
+        " for any option you didn't specify."
+    ),
+)
+@click.option(
+    "--use-defaults-for-missing-backend-options",
+    type=bool,
+    is_flag=True,
+    help=(
+        "Use default values for backend options that you didn't explicitly specify with"
+        " --backend-option."
     ),
 )
 def restore(
@@ -1032,6 +1159,8 @@ def restore(
     data_path: Optional[Path],
     use_sane_default_data_path: bool,
     backend: Optional[str],
+    backend_option: Tuple[Tuple[str, str], ...],
+    use_defaults_for_missing_backend_options: bool,
 ) -> None:
     """Restore instance."""
     asyncio.run(
@@ -1043,6 +1172,8 @@ def restore(
             data_path=data_path,
             use_sane_default_data_path=use_sane_default_data_path,
             backend=backend,
+            backend_options=dict(backend_option),
+            use_defaults_for_missing_backend_options=use_defaults_for_missing_backend_options,
         )
     )
 

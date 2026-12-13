@@ -2,7 +2,7 @@ import getpass
 import json
 import sys
 from pathlib import Path
-from typing import Optional, Any, AsyncIterator, Tuple, Union, Callable, List
+from typing import Optional, Any, AsyncIterator, Tuple, Union, Callable, List, Dict
 
 try:
     # pylint: disable=import-error
@@ -54,7 +54,7 @@ class PostgresDriver(BaseDriver):
             await cls._pool.close()
 
     @staticmethod
-    def get_config_details():
+    def get_config_option_descriptions():
         unixmsg = (
             ""
             if sys.platform == "win32"
@@ -63,77 +63,80 @@ class PostgresDriver(BaseDriver):
                 "/var/run/postgresl, /var/pgsql_socket, /private/tmp, and /tmp),\n"
             )
         )
-        host = (
-            input(
-                f"Enter the PostgreSQL server's address.\n"
-                f"If left blank, Red will try the following, in order:\n"
-                f" - The PGHOST environment variable,\n{unixmsg}"
-                f" - localhost.\n"
-                f"> "
-            )
-            or None
-        )
-
-        print(
-            "Enter the PostgreSQL server port.\n"
-            "If left blank, this will default to either:\n"
-            " - The PGPORT environment variable,\n"
-            " - 5432."
-        )
-        while True:
-            port = input("> ") or None
-            if port is None:
-                break
-
-            try:
-                port = int(port)
-            except ValueError:
-                print("Port must be a number")
-            else:
-                break
-
-        user = (
-            input(
-                "Enter the PostgreSQL server username.\n"
-                "If left blank, this will default to either:\n"
-                " - The PGUSER environment variable,\n"
-                " - The OS name of the user running Red (ident/peer authentication).\n"
-                "> "
-            )
-            or None
-        )
-
         passfile = r"%APPDATA%\postgresql\pgpass.conf" if sys.platform == "win32" else "~/.pgpass"
-        password = getpass.getpass(
-            f"Enter the PostgreSQL server password. The input will be hidden.\n"
-            f"  NOTE: If using ident/peer authentication (no password), enter NONE.\n"
-            f"When NONE is entered, this will default to:\n"
-            f" - The PGPASSWORD environment variable,\n"
-            f" - Looking up the password in the {passfile} passfile,\n"
-            f" - No password.\n"
-            f"> "
-        )
-        if password == "NONE":
-            password = None
-
-        database = (
-            input(
-                "Enter the PostgreSQL database's name.\n"
-                "If left blank, this will default to either:\n"
-                " - The PGDATABASE environment variable,\n"
-                " - The OS name of the user running Red.\n"
-                "> "
-            )
-            or None
-        )
-
         return {
-            "host": host,
-            "port": port,
-            "user": user,
-            "password": password,
-            "database": database,
+            "host": (
+                f"PostgreSQL server's address .\n"
+                f"If left blank, Red will (on bot startup) try the following, in order:\n"
+                f" - The PGHOST environment variable,\n{unixmsg}"
+                f" - localhost."
+            ),
+            "port": (
+                "PostgreSQL server port.\n"
+                "If left blank, Red will (on bot startup) default to either:\n"
+                " - The PGPORT environment variable,\n"
+                " - 5432."
+            ),
+            "user": (
+                "PostgreSQL server username.\n"
+                "If left blank, Red will (on bot startup) default to either:\n"
+                " - The PGUSER environment variable,\n"
+                " - The OS name of the user running Red (ident/peer authentication)."
+            ),
+            "password": (
+                f"PostgreSQL server password.\n"
+                f"  NOTE: If using ident/peer authentication (no password), use 'NONE'.\n"
+                f"When NONE is entered, Red will (on bot startup) default to:\n"
+                f" - The PGPASSWORD environment variable,\n"
+                f" - Looking up the password in the {passfile} passfile,\n"
+                f" - No password."
+            ),
+            "database": (
+                "PostgreSQL database's name.\n"
+                "If left blank, Red will (on bot startup) default to either:\n"
+                " - The PGDATABASE environment variable,\n"
+                " - The OS name of the user running Red."
+            ),
         }
+
+    @classmethod
+    def get_config_details(cls, config_options: Optional[Dict[str, Optional[str]]] = None):
+        option_descriptions = cls.get_config_option_descriptions()
+        ret: Dict[str, Union[str, int, None]] = {**(config_options or {})}
+        if "host" not in ret:
+            ret["host"] = input(f"Enter the {option_descriptions['host']}\n> ") or None
+
+        while True:
+            if "port" in ret:
+                if not ret["port"]:
+                    ret["port"] = None
+                    break
+                try:
+                    ret["port"] = int(ret["port"])
+                except ValueError:
+                    print("Port must be a number")
+                else:
+                    break
+            else:
+                print(f"Enter the {option_descriptions['port']}")
+            ret["port"] = input("> ")
+
+        if "user" not in ret:
+            ret["user"] = input(f"Enter the {option_descriptions['user']}\n> ")
+        if not ret["user"]:
+            ret["user"] = None
+
+        if "password" not in ret:
+            ret["password"] = getpass.getpass(f"Enter the {option_descriptions['password']}\n> ")
+        if ret["password"] == "NONE":
+            ret["password"] = None
+
+        if "database" not in ret:
+            ret["database"] = input(f"Enter the {option_descriptions['database']}\n> ")
+        if not ret["database"]:
+            ret["database"] = None
+
+        return ret
 
     async def get(self, identifier_data: IdentifierData):
         result = await self._execute(

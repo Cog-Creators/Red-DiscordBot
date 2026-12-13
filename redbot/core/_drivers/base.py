@@ -1,6 +1,6 @@
 import abc
 import enum
-from typing import Tuple, Dict, Any, Union, List, AsyncIterator, Type
+from typing import Tuple, Dict, Any, Union, List, AsyncIterator, Type, Optional
 
 import rich.progress
 
@@ -198,10 +198,46 @@ class BaseDriver(abc.ABC):
 
     @staticmethod
     @abc.abstractmethod
-    def get_config_details() -> Dict[str, Any]:
+    def get_config_option_descriptions() -> Dict[str, str]:
+        """
+        Names and descriptions of additional configuration options necessary
+        to use this config driver.
+
+        Returns
+        -------
+        Dict[str, str]
+            A dictionary mapping option name to its description.
+        """
+        raise NotImplementedError
+
+    @classmethod
+    def get_config_option_names(cls) -> Tuple[str, ...]:
+        """
+        Names of additional configuration options necessary
+        to use this config driver.
+
+        Returns
+        -------
+        Tuple[str, ...]
+            A tuple of configuration option names.
+        """
+        return tuple(cls.get_config_option_descriptions())
+
+    @classmethod
+    @abc.abstractmethod
+    def get_config_details(
+        cls, config_options: Optional[Dict[str, Optional[str]]] = None
+    ) -> Dict[str, Any]:
         """
         Asks users for additional configuration information necessary
         to use this config driver.
+
+        Parameters
+        ----------
+        config_options : Dict[str, Optional[str]]
+            The values to use to fill some or all of the configuration options non-interactively.
+            ``None`` means to use the default value without prompting if one is available.
+            A missing key means the user should be asked for that option.
 
         Returns
         -------
