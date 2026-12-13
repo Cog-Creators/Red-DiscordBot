@@ -90,7 +90,13 @@ def make_spawn_process_request(
     debug_args = (cmd.arg_names.DEBUG,) * common.get_log_cli_level()
     request = SpawnProcessRequestInput(
         request_new_python_exe=new_python_exe,
-        request_new_start_args=("-m", "redbot._update.internal", *debug_args, *new_start_args),
+        request_new_start_args=(
+            "-P",
+            "-m",
+            "redbot._update.internal",
+            *debug_args,
+            *new_start_args,
+        ),
         request_set_env_vars=set_env_vars,
         command=command,
         args=args,
@@ -109,7 +115,13 @@ def make_exec_request(
     debug_args = (cmd.arg_names.DEBUG,) * common.get_log_cli_level()
     request = ExecRequestInput(
         request_new_python_exe=new_python_exe,
-        request_new_start_args=("-m", "redbot._update.internal", *debug_args, *new_start_args),
+        request_new_start_args=(
+            "-P",
+            "-m",
+            "redbot._update.internal",
+            *debug_args,
+            *new_start_args,
+        ),
         request_set_env_vars=set_env_vars,
     )
     make_request(request)

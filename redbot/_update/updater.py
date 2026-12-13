@@ -649,6 +649,7 @@ class Updater:
             debug_args = (cmd.arg_names.DEBUG,) * common.get_log_cli_level()
             proc = await asyncio.create_subprocess_exec(
                 sys.executable,
+                "-P",
                 "-m",
                 "redbot.setup",
                 "backup",

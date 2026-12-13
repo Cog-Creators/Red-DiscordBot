@@ -27,6 +27,7 @@ def pip_compile(version: str, name: str) -> None:
     subprocess.check_call(
         (
             *executable,
+            "-P",
             "-m",
             "piptools",
             "compile",
