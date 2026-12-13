@@ -46,10 +46,10 @@ def update_cogs(instance_name: str, update_repos: bool) -> None:
 
 async def _update_cogs(instance: str, update_repos: bool) -> None:
     data_manager.load_basic_configuration(instance)
-    red = await _create_bot(parse_cli_flags([instance]), intents=discord.Intents.all())
     driver_cls = _drivers.get_driver_class()
     await driver_cls.initialize(**data_manager.storage_details())
     try:
+        red = await _create_bot(parse_cli_flags([instance]), intents=discord.Intents.all())
         await _run_cog_update(red, update_repos=update_repos)
     except _drivers.MissingExtraRequirements:
         raise SystemExit(_EXIT_INSTANCE_BACKEND_UNSUPPORTED)
