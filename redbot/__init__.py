@@ -1,3 +1,4 @@
+import argparse as _argparse
 import os as _os
 import re as _re
 import sys as _sys
@@ -334,6 +335,33 @@ def _early_init():
     _ensure_no_colorama()
 
 
+def _add_debug_args_to_parser(parser: _argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        "--debug",
+        action="count",
+        default=0,
+        dest="logging_level",
+        help="Increase the verbosity of the logs, each usage of this flag increases the verbosity level by 1.",
+    )
+    parser.add_argument(
+        "--no-verbose",
+        "--no-debug",
+        action="store_const",
+        const=0,
+        dest="logging_level",
+        help="Set the verbosity level to 0.",
+    )
+
+
+def _get_verbosity():
+    parser = _argparse.ArgumentParser()
+    _add_debug_args_to_parser(parser)
+    args, _ = parser.parse_known_args()
+    return args.logging_level
+
+
 # This is bumped automatically by release workflow (`.github/workflows/scripts/bump_version.py`)
 _VERSION = "3.5.26.dev1"
 
@@ -342,8 +370,7 @@ __version__, version_info = VersionInfo._get_version()
 # Show DeprecationWarning
 _warnings.filterwarnings("default", category=DeprecationWarning)
 
-# TODO: Rearrange cli flags here and use the value instead of this monkeypatch
-if not any(_re.match("^-(-debug|d+|-verbose|v+)$", i) for i in _sys.argv):
+if not _get_verbosity():
     # DEP-WARN
     # Individual warnings - tracked in https://github.com/Cog-Creators/Red-DiscordBot/issues/3529
     # DeprecationWarning: an integer is required (got type float).  Implicit conversion to integers using __int__ is deprecated, and may be removed in a future version of Python.
