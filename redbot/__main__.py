@@ -293,9 +293,8 @@ def early_exit_runner(
             return
 
         data_manager.load_basic_configuration(cli_flags.instance_name)
-        red = loop.run_until_complete(_create_bot(cli_flags))
+        red = loop.run_until_complete(_create_bot_with_storage(cli_flags))
         driver_cls = _drivers.get_driver_class()
-        loop.run_until_complete(driver_cls.initialize(**data_manager.storage_details()))
         loop.run_until_complete(func(red, cli_flags))
         loop.run_until_complete(driver_cls.teardown())
     except (KeyboardInterrupt, EOFError):
@@ -307,6 +306,16 @@ def early_exit_runner(
         loop.close()
 
     sys.exit(ExitCodes.SHUTDOWN)
+
+
+async def _create_bot_with_storage(cli_flags: Namespace) -> Red:
+    driver_cls = _drivers.get_driver_class()
+    await driver_cls.initialize(**data_manager.storage_details())
+    try:
+        return await _create_bot(cli_flags)
+    except BaseException:
+        await driver_cls.teardown()
+        raise
 
 
 async def run_bot(red: Red, cli_flags: Namespace) -> None:
@@ -321,10 +330,6 @@ async def run_bot(red: Red, cli_flags: Namespace) -> None:
     interrupt running forever, then trigger our cleanup process, and does not
     need additional handling in this function.
     """
-
-    driver_cls = _drivers.get_driver_class()
-
-    await driver_cls.initialize(**data_manager.storage_details())
 
     redbot.logging.init_logging(
         level=cli_flags.logging_level,
@@ -518,7 +523,7 @@ def main():
 
         data_manager.load_basic_configuration(cli_flags.instance_name)
 
-        red = loop.run_until_complete(_create_bot(cli_flags))
+        red = loop.run_until_complete(_create_bot_with_storage(cli_flags))
 
         if os.name != "nt":
             # None of this works on windows.
