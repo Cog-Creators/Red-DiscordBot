@@ -493,6 +493,20 @@ def red_exception_handler(red, red_task: asyncio.Future):
         sys.exit(ExitCodes.CRITICAL)
 
 
+def system_exit_handler(red, loop, exc: SystemExit) -> None:
+    # We also have to catch this one here. Basically any exception which normally
+    # Kills the python interpreter (Base Exceptions minus asyncio.cancelled)
+    # We need to do something with prior to having the loop close
+    exit_code = int(exc.code)
+    try:
+        exit_code_name = ExitCodes(exit_code).name
+    except ValueError:
+        exit_code_name = "UNKNOWN"
+    log.info("Shutting down with exit code: %s (%s)", exit_code, exit_code_name)
+    if red is not None:
+        loop.run_until_complete(shutdown_handler(red, exc.code))
+
+
 def main():
     red = None  # Error handling for users misusing the bot
     cli_flags = parse_cli_flags(sys.argv[1:])
@@ -547,20 +561,18 @@ def main():
         # We still have to catch this here too. (*joy*)
         log.warning("Please do not use Ctrl+C to Shutdown Red! (attempting to die gracefully...)")
         log.error("Received KeyboardInterrupt, treating as interrupt")
-        if red is not None:
-            loop.run_until_complete(signal_shutdown_handler(red, signal.SIGINT))
+        try:
+            if red is not None:
+                loop.run_until_complete(signal_shutdown_handler(red, signal.SIGINT))
+            sys.exit(ExitCodes.SHUTDOWN)
+        except SystemExit as exc:
+            # signal_shutdown_handler raises SystemExit
+            system_exit_handler(red, loop, exc)
     except SystemExit as exc:
         # We also have to catch this one here. Basically any exception which normally
         # Kills the python interpreter (Base Exceptions minus asyncio.cancelled)
         # We need to do something with prior to having the loop close
-        exit_code = int(exc.code)
-        try:
-            exit_code_name = ExitCodes(exit_code).name
-        except ValueError:
-            exit_code_name = "UNKNOWN"
-        log.info("Shutting down with exit code: %s (%s)", exit_code, exit_code_name)
-        if red is not None:
-            loop.run_until_complete(shutdown_handler(red, exc.code))
+        system_exit_handler(red, loop, exc)
     except Exception as exc:  # Non standard case.
         log.exception("Unexpected exception (%s): ", type(exc), exc_info=exc)
         if red is not None:
