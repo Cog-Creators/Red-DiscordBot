@@ -1,7 +1,34 @@
 .. Red changelogs
 
-.. RED-CHANGELOG-BEGIN: 3.5.25
-.. RED-CHANGELOG-RELEASE-DATE: 2026-12-11
+.. RED-CHANGELOG-BEGIN: 3.5.26
+.. RED-CHANGELOG-RELEASE-DATE: 2026-12-13
+
+Redbot 3.5.26 (2026-12-13)
+==========================
+
+.. RED-CHANGELOG-USER-CHANGELOG-BEGIN
+
+Example changelog
+
+.. RED-CHANGELOG-USER-CHANGELOG-END
+.. RED-CHANGELOG-END
+
+----
+
+.. RED-CHANGELOG-BEGIN: 3.5.26
+.. RED-CHANGELOG-RELEASE-DATE: 2026-12-12
+
+Redbot 3.5.26 (2026-12-12)
+==========================
+
+.. RED-CHANGELOG-USER-CHANGELOG-BEGIN
+
+Example changelog
+
+.. RED-CHANGELOG-USER-CHANGELOG-END
+.. RED-CHANGELOG-END
+
+----
 
 Redbot 3.5.25 (2026-12-11)
 ==========================
@@ -218,7 +245,6 @@ Fixes
 
 ----
 
-.. RED-CHANGELOG-BEGIN: 3.5.24
 .. RED-CHANGELOG-RELEASE-DATE: 2026-03-06
 
 Redbot 3.5.24 (2026-03-06)
@@ -260,8 +286,6 @@ Fixes
 - |cool| **Cogs - Audio** - Fixed issues with the cog not working on Linux aarch64 systems with a 16k page size kernel (as seen on Raspberry Pi OS ran on Raspberry Pi 5) (:issue:`6683`, :issue:`6688`)
 - **Cogs - Audio** - The cog will now correctly error about Java 11 being unsupported instead of trying to redownload Lavalink.jar repeatedly a few times (:issue:`6681`)
 
-.. RED-CHANGELOG-USER-CHANGELOG-END
-
 Documentation changes
 ---------------------
 
@@ -288,8 +312,6 @@ Redbot 3.5.23 (2026-03-04)
 
 Read before updating
 --------------------
-
-.. RED-CHANGELOG-READ-BEFORE-UPDATE-BEGIN
 
 #. Red's Audio cog now requires Java 17 to be present on the system. Java 11 is no longer supported.
 
@@ -321,7 +343,6 @@ Read before updating
     - Fedora 41
     - Raspberry Pi OS (Legacy) 11
 
-.. RED-CHANGELOG-READ-BEFORE-UPDATE-END
 .. RED-CHANGELOG-USER-CHANGELOG-BEGIN
 
 End-user changelog
@@ -390,9 +411,6 @@ Changes
 
 ----
 
-.. RED-CHANGELOG-BEGIN: 3.5.22
-.. RED-CHANGELOG-RELEASE-DATE: 2025-09-05
-
 Redbot 3.5.22 (2025-09-05)
 ==========================
 
@@ -440,7 +458,6 @@ Changes
 ----
 
 .. RED-CHANGELOG-BEGIN: 3.5.21
-.. RED-CHANGELOG-RELEASE-DATE: 2025-08-26
 
 Redbot 3.5.21 (2025-08-26)
 ==========================
@@ -539,7 +556,7 @@ Changes
 
 ----
 
-.. RED-CHANGELOG-BEGIN: 3.5.20
+.. RED-CHANGELOG-BEGIN: 3.5.19
 .. RED-CHANGELOG-RELEASE-DATE: 2025-05-03
 
 Redbot 3.5.20 (2025-05-03)
@@ -560,7 +577,6 @@ Read before updating
     More specifically, we bumped the version of YT source plugin.
     `Download Red 3.5.20's default application.yml file <https://github.com/Cog-Creators/Red-DiscordBot/releases/download/3.5.20/Red-DiscordBot-3.5.20-default-lavalink-application.yml>`__
 
-.. RED-CHANGELOG-READ-BEFORE-UPDATE-END
 .. RED-CHANGELOG-USER-CHANGELOG-BEGIN
 
 End-user changelog
@@ -594,8 +610,6 @@ Redbot 3.5.19 (2025-04-27)
 Read before updating
 --------------------
 
-.. RED-CHANGELOG-READ-BEFORE-UPDATE-BEGIN
-
 #. Information for Audio users that are using an external Lavalink instance (if you don't know what that is, you should skip this point):
 
     We've updated our default application.yml file and you should update your instance's ``application.yml`` accordingly.
@@ -604,7 +618,6 @@ Read before updating
 
 #. Fedora 40 is no longer supported as it will soon reach its end of life. Fedora install instructions have been updated with support for Fedora 42.
 
-.. RED-CHANGELOG-READ-BEFORE-UPDATE-END
 .. RED-CHANGELOG-USER-CHANGELOG-BEGIN
 
 End-user changelog
@@ -636,7 +649,7 @@ Changes
 ----
 
 .. RED-CHANGELOG-BEGIN: 3.5.18
-.. RED-CHANGELOG-RELEASE-DATE: 2025-03-26
+.. RED-CHANGELOG-RELEASE-DATE: 2025-03-25
 
 Redbot 3.5.18 (2025-03-26)
 ==========================
@@ -690,8 +703,6 @@ Redbot 3.5.17 (2025-03-08)
 Read before updating
 --------------------
 
-.. RED-CHANGELOG-READ-BEFORE-UPDATE-BEGIN
-
 #. Information for Audio users that are using an external Lavalink instance (if you don't know what that is, you should skip this point):
 
     We've updated our default application.yml file and you should update your instance's ``application.yml`` accordingly.
@@ -740,8 +751,6 @@ Redbot 3.5.16 (2025-02-06)
 .. changelog-contributors::
 
     Flame442 Jackenmen
-
-.. RED-CHANGELOG-USER-CHANGELOG-BEGIN
 
 This is a hotfix release changing our implementation to prevent crash at startup
 when invalid value of global locale/regional format configuration is encountered.
@@ -813,8 +822,8 @@ Changes
 
 ----
 
-.. RED-CHANGELOG-BEGIN: 3.5.14
 .. RED-CHANGELOG-RELEASE-DATE: 2024-12-25
+.. RED-CHANGELOG-BEGIN: 3.5.14
 
 Redbot 3.5.14 (2024-12-25)
 ==========================
@@ -929,7 +938,6 @@ Read before updating
     `Download Red 3.5.13's default application.yml file <https://github.com/Cog-Creators/Red-DiscordBot/releases/download/3.5.13/Red-DiscordBot-3.5.13-default-lavalink-application.yml>`__
 
 .. RED-CHANGELOG-READ-BEFORE-UPDATE-END
-.. RED-CHANGELOG-USER-CHANGELOG-BEGIN
 
 End-user changelog
 ------------------
@@ -986,7 +994,6 @@ Fixes
 - **Cogs - Audio** - Fixed some age-restricted YT tracks not playing (:issue:`6424`)
 
 .. RED-CHANGELOG-USER-CHANGELOG-END
-.. RED-CHANGELOG-END
 
 ----
 
@@ -1151,12 +1158,7 @@ Fixes
 - Fixed Java instructions in macOS install guide (:issue:`6368`)
 - Fixed list of required ``info.json`` keys from the `guide_cog_creators` document (:issue:`6382`)
 
-.. RED-CHANGELOG-END
-
 ----
-
-.. RED-CHANGELOG-BEGIN: 3.5.9
-.. RED-CHANGELOG-RELEASE-DATE: 2024-04-21
 
 Redbot 3.5.9 (2024-04-21)
 =========================
@@ -1310,7 +1312,6 @@ Fixes
 - **Core** - Fixed an issue with Red's reaction-based menus *with custom controls* not working properly (:issue:`6324`)
 - **Core - Bot Commands** - Updated supported image formats in ``[p]set bot avatar``'s error messages to include GIFs (:issue:`6323`)
 
-.. RED-CHANGELOG-USER-CHANGELOG-END
 .. RED-CHANGELOG-END
 
 ----
@@ -1691,8 +1692,6 @@ Redbot 3.5.1 (2023-05-04)
 
     Flame442 Jackenmen
 
-.. RED-CHANGELOG-USER-CHANGELOG-BEGIN
-
 This is a hotfix release fixing documentation issues and a bug with the update notification logic
 that caused Red to crash.
 
@@ -1703,8 +1702,6 @@ Fixes
 *****
 
 - **Core** - Fixed a crash in the Red update notification logic (:issue:`6124`)
-
-.. RED-CHANGELOG-USER-CHANGELOG-END
 
 Documentation changes
 ---------------------
@@ -1718,8 +1715,6 @@ Fixes
 
 ----
 
-.. RED-CHANGELOG-BEGIN: 3.5.0
-.. RED-CHANGELOG-RELEASE-DATE: 2023-05-04
 .. _redbot-3-5-0-2023-05-04:
 
 Redbot 3.5.0 (2023-05-04)
@@ -2863,8 +2858,8 @@ Removals
 
 ----
 
-.. RED-CHANGELOG-BEGIN: 3.4.9
-.. RED-CHANGELOG-RELEASE-DATE: 2021-04-06
+.. RED-CHANGELOG-BEGIN: 3.4.8
+.. RED-CHANGELOG-RELEASE-DATE: 2021-04-05
 
 Redbot 3.4.9 (2021-04-06)
 =========================
