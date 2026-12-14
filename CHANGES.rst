@@ -36,7 +36,7 @@ Fixes
 - **Core** - Fixed parts of Red's shutdown logic not running when it was shut down using Ctrl+C on Windows (:issue:`6889`)
 - **Core** - Added a workaround for a discord.py bug that results in an unhandled ``AttributeError`` being raised on certain early exit conditions (:issue:`6572`, :issue:`6893`)
 - **Core - Command-line Interfaces** - Fixed ``redbot-setup`` crashing when trying to create a new instance using the PostgreSQL storage backend (:issue:`6890`)
-- **Core - Command-line Interfaces** - Fixed an inconsistency in bot's handling of the ``--debug`` flag being combined with ``--no-debug`` flag compared to behavior user gets when neither are specified (:issue:`6887`)
+- **Core - Command-line Interfaces** - Fixed an inconsistency in the bot's handling of the ``--debug`` flag when combined with the ``--no-debug`` flag compared to the behavior when neither are specified (:issue:`6887`)
 
 .. RED-CHANGELOG-USER-CHANGELOG-END
 
