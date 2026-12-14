@@ -1,7 +1,56 @@
 .. Red changelogs
 
-.. RED-CHANGELOG-BEGIN: 3.5.25
-.. RED-CHANGELOG-RELEASE-DATE: 2026-12-11
+.. RED-CHANGELOG-BEGIN: 3.5.26
+.. RED-CHANGELOG-RELEASE-DATE: 2026-12-14
+
+Redbot 3.5.26 (2026-12-14)
+==========================
+
+.. changelog-contributors::
+
+    Flame442 Jackenmen
+
+Read before updating
+--------------------
+
+.. RED-CHANGELOG-READ-BEFORE-UPDATE-BEGIN
+
+#. The steps to update Red have recently changed. **Make sure** that you follow the instructions
+   provided in the `update_red` document for **the version you currently have**.
+
+.. RED-CHANGELOG-READ-BEFORE-UPDATE-END
+.. RED-CHANGELOG-USER-CHANGELOG-BEGIN
+
+End-user changelog
+------------------
+
+Changes
+*******
+
+- **Core - Command-line Interfaces** - The ``redbot-setup`` and ``redbot-update`` commands now send help when the ``-h`` flag is specified in addition to ``-help`` (:issue:`6898`)
+
+Fixes
+*****
+
+- **Core** - Fixed Red failing to start when the instances uses the PostgreSQL storage backend (:issue:`6890`)
+- **Core** - Fixed parts of Red's shutdown logic not running when it was shut down using Ctrl+C on Windows (:issue:`6889`)
+- **Core** - Added a workaround for a discord.py bug that results in an unhandled ``AttributeError`` being raised on certain early exit conditions (:issue:`6572`, :issue:`6893`)
+- **Core - Command-line Interfaces** - Fixed ``redbot-setup`` crashing when trying to create a new instance using the PostgreSQL storage backend (:issue:`6890`)
+- **Core - Command-line Interfaces** - Fixed an inconsistency in bot's handling of the ``--debug`` flag being combined with ``--no-debug`` flag compared to behavior user gets when neither are specified (:issue:`6887`)
+
+.. RED-CHANGELOG-USER-CHANGELOG-END
+
+Documentation changes
+---------------------
+
+Changes
+*******
+
+- Updated the `instructions about updating Red <update_red>` (:issue:`6754`)
+
+.. RED-CHANGELOG-END
+
+----
 
 Redbot 3.5.25 (2026-12-11)
 ==========================
