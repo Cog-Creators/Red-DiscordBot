@@ -8,7 +8,7 @@ Redbot 3.5.26 (2026-12-14)
 
 .. changelog-contributors::
 
-    Flame442 Jackenmen
+    Evanroby Flame442 Jackenmen
 
 Read before updating
 --------------------
