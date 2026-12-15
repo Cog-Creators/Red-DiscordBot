@@ -282,8 +282,14 @@ autodoc_default_options = {"show-inheritance": True}
 autodoc_typehints = "none"
 
 
+from typing import NamedTuple
+
 from docutils import nodes
 from sphinx.transforms import SphinxTransform
+from sphinx.util import logging
+
+
+logger = logging.getLogger(__name__)
 
 
 # d.py's |coro| substitution leaks into our docs because we don't replace some of the docstrings
@@ -296,5 +302,155 @@ class IgnoreCoroSubstitution(SphinxTransform):
                 ref.replace_self(nodes.Text(""))
 
 
+class Comment(NamedTuple):
+    node: nodes.comment
+    text: str
+
+
+def on_doctree_resolved(app, doctree, docname):
+    if docname != "changelog":
+        return
+    for section in doctree.findall(nodes.section):
+        if section["ids"] == ["changelog"]:
+            base_section = section
+            break
+    else:
+        logger.warning(
+            "Could not find the changelog section in the changelog document",
+            location="changelog",
+        )
+        return
+
+    changelog_versions = set()
+    for changelog_section in base_section.children:
+        if not isinstance(changelog_section, nodes.section):
+            continue
+        changelog_title_node = changelog_section.children[0]
+        if not isinstance(changelog_title_node, nodes.title):
+            raise TypeError("unexpected first node in a section node")
+        changelog_title = changelog_title_node.astext()
+        source_path = os.path.realpath(changelog_title_node.source)
+        changelog_section_idx = changelog_section.parent.index(changelog_section)
+
+        node_to_traverse = changelog_section.parent
+        start = changelog_section_idx - 1
+        while isinstance(node_to_traverse.children[start], nodes.section):
+            node_to_traverse = node_to_traverse.children[start]
+            start = len(node_to_traverse.children) - 1
+        comments = []
+        for idx in range(start, -1, -1):
+            node = node_to_traverse.children[idx]
+            if isinstance(node, nodes.target):
+                continue
+            if not isinstance(node, nodes.comment):
+                break
+            comment_text = node.astext().strip()
+            if not comment_text.startswith("RED-CHANGELOG-"):
+                break
+            comments.append(Comment(node, comment_text))
+        comments.reverse()
+
+        def _get_location() -> str:
+            if len(comments) > 1:
+                return f"{source_path}:{comments[0].node.line}"
+            if comments:
+                return f"{source_path}:{comments[0].node.line - 1}"
+            return f"{source_path}:{changelog_title_node.line - 1}"
+
+        # release name generally should follow format: "Redbot 3.5.25 (2026-12-11)"
+        release_version = changelog_title.split(" ")[1]
+        begin_comment = f"RED-CHANGELOG-BEGIN: {release_version}"
+        if not comments or comments[0].text != begin_comment:
+            logger.warning(
+                "Changelog for %s does not start with %r comment, found comments: %r",
+                changelog_title,
+                begin_comment,
+                [c.text for c in comments],
+                location=_get_location(),
+            )
+        if release_version in changelog_versions:
+            logger.warning(
+                "There are multiple changelogs for version %s",
+                release_version,
+                location=_get_location(),
+            )
+        changelog_versions.add(release_version)
+
+        release_date = changelog_title.split(" ")[2].strip("()")
+        release_date_comment = f"RED-CHANGELOG-RELEASE-DATE: {release_date}"
+        for comment in comments:
+            if comment.text == release_date_comment:
+                break
+        else:
+            logger.warning(
+                "Changelog for %s does not include %r comment,"
+                " found 'RED-CHANGELOG-'' comments: %r",
+                changelog_title,
+                release_date_comment,
+                [c.text for c in comments],
+                location=_get_location(),
+            )
+
+
+def on_build_finished(app, exception):
+    if exception is not None or app.builder.name != "markdown":
+        return
+
+    from redbot._update.changelog import parse_changelogs
+
+    with open(os.path.join(app.outdir, "changelog.md"), encoding="utf-8") as fp:
+        changelogs = parse_changelogs(fp.read())
+
+    changes_docname = os.path.realpath(os.path.join(app.srcdir, "../CHANGES"))
+    # there should be exactly one second-level header per changelog - the release name
+    # if there's more, the RED-CHANGELOG-END mark is probably missing
+    for changelog in changelogs.values():
+        release_header_count = 0
+        has_read_before_updating_header = False
+        for line in changelog.content.splitlines():
+            if line.startswith("## "):
+                release_header_count += 1
+            if line.startswith("### Read before updating"):
+                has_read_before_updating_header = True
+        if release_header_count == 0:
+            logger.warning(
+                "Changelog for %s does not contain a top-level header",
+                changelog.version,
+                location=changes_docname,
+            )
+        elif release_header_count > 1:
+            logger.warning(
+                "Changelog for %s contains more than one top-level header",
+                changelog.version,
+                location=changes_docname,
+            )
+
+        try:
+            changelog.release_date
+        except (AttributeError, ValueError):
+            logger.warning(
+                "Changelog for %s does not contain RED-CHANGELOG-RELEASE-DATE markers",
+                changelog.version,
+                location=changes_docname,
+            )
+
+        if not changelog.user_changelog_section:
+            logger.warning(
+                "Changelog for %s does not contain RED-CHANGELOG-USER-CHANGELOG markers",
+                changelog.version,
+                location=changes_docname,
+            )
+
+        if has_read_before_updating_header and not changelog.read_before_updating_section:
+            logger.warning(
+                "Changelog for %s contains a 'Read before updating' section"
+                " but does not contain RED-CHANGELOG-READ-BEFORE-UPDATE markers",
+                changelog.version,
+                location=changes_docname,
+            )
+
+
 def setup(app):
     app.add_transform(IgnoreCoroSubstitution)
+    app.connect("doctree-resolved", on_doctree_resolved)
+    app.connect("build-finished", on_build_finished)
