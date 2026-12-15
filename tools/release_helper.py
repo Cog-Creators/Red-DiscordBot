@@ -775,9 +775,10 @@ def run_prepare_release_workflow(release_type: ReleaseType, version: str) -> Non
                 "Run this command again once you're ready to run this workflow."
             )
 
-        set_previous_workflow_run_number(
-            json.loads(subprocess.check_output(run_list_command, text=True))[0]["number"]
-        )
+        workflow_runs = json.loads(subprocess.check_output(run_list_command, text=True))
+        if not workflow_runs:
+            workflow_runs = [{"number": 0}]
+        set_previous_workflow_run_number(workflow_runs[0]["number"])
         subprocess.check_call(
             ("gh", "workflow", "run", "prepare_release.yml", "--ref", base_branch)
         )
