@@ -35,6 +35,9 @@ jobs:
             - tox_env: py314
               python_version: "3.14"
               friendly_name: Python 3.14 - Tests
+            - tox_env: py315
+              python_version: "3.15"
+              friendly_name: Python 3.15 - Tests
             - tox_env: style
               friendly_name: Style
             - tox_env: docs
@@ -68,6 +71,7 @@ jobs:
             - "3.12"
             - "3.13"
             - "3.14"
+            - "3.15"
         fail-fast: false
       name: Tox - Postgres
       services:
