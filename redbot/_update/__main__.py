@@ -43,7 +43,7 @@ class _PythonInfoParamType(click.ParamType):
             self.fail(f"{value!r} is not a valid Python executable.", param, ctx)
 
 
-@click.group(invoke_without_command=True)
+@click.group(invoke_without_command=True, context_settings={"help_option_names": ["-h", "--help"]})
 # command-specific options
 @click.option(
     "--include-instance",
@@ -234,4 +234,4 @@ cli.add_command(cmd.cog_compatibility.check_cog_compatibility)
 
 
 if __name__ == "__main__":
-    cli()
+    cli(prog_name="redbot-update")
