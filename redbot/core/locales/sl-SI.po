@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2026-12-11 01:19+0000\n"
+"POT-Creation-Date: 2026-12-15 00:10+0000\n"
 "Last-Translator: \n"
 "Language-Team: Slovenian\n"
 "MIME-Version: 1.0\n"
@@ -728,19 +728,19 @@ msgstr "Plačevanje v zasebnih sporočilih ni mogoče brez globalne banke."
 msgid "You need at least {cost} {currency} to use this command."
 msgstr "Potrebno je vsaj {cost}{currency} da uporabiš to komando."
 
-#: redbot/core/bot.py:2591
+#: redbot/core/bot.py:2598
 msgid "There is still one message remaining. Type {command_1} to continue or {command_2} to upload all contents as a file."
 msgstr ""
 
-#: redbot/core/bot.py:2595
+#: redbot/core/bot.py:2602
 msgid "There is still one message remaining. Type {command_1} to continue."
 msgstr ""
 
-#: redbot/core/bot.py:2600
+#: redbot/core/bot.py:2607
 msgid "There are still {count} messages remaining. Type {command_1} to continue or {command_2} to upload all contents as a file."
 msgstr ""
 
-#: redbot/core/bot.py:2604
+#: redbot/core/bot.py:2611
 msgid "There are still {count} messages remaining. Type {command_1} to continue."
 msgstr ""
 

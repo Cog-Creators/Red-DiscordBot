@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: red-discordbot\n"
-"POT-Creation-Date: 2026-12-11 01:19+0000\n"
+"POT-Creation-Date: 2026-12-15 00:10+0000\n"
 "Last-Translator: \n"
 "Language-Team: Polish\n"
 "MIME-Version: 1.0\n"
@@ -749,19 +749,19 @@ msgstr "Nie można zapłacić za tą komendę przez PW bez banku globalnego."
 msgid "You need at least {cost} {currency} to use this command."
 msgstr "Potrzebujesz co najmniej {cost} {currency} aby użyć tej komendy."
 
-#: redbot/core/bot.py:2591
+#: redbot/core/bot.py:2598
 msgid "There is still one message remaining. Type {command_1} to continue or {command_2} to upload all contents as a file."
 msgstr ""
 
-#: redbot/core/bot.py:2595
+#: redbot/core/bot.py:2602
 msgid "There is still one message remaining. Type {command_1} to continue."
 msgstr "Pozostała jeszcze jedna wiadomość. Wpisz {command_1} , aby kontynuować."
 
-#: redbot/core/bot.py:2600
+#: redbot/core/bot.py:2607
 msgid "There are still {count} messages remaining. Type {command_1} to continue or {command_2} to upload all contents as a file."
 msgstr ""
 
-#: redbot/core/bot.py:2604
+#: redbot/core/bot.py:2611
 msgid "There are still {count} messages remaining. Type {command_1} to continue."
 msgstr ""
 
