@@ -363,7 +363,7 @@ def _get_verbosity():
 
 
 # This is bumped automatically by release workflow (`.github/workflows/scripts/bump_version.py`)
-_VERSION = "3.5.26"
+_VERSION = "3.5.27.dev1"
 
 __version__, version_info = VersionInfo._get_version()
 
