@@ -2377,7 +2377,14 @@ class Red(
 
     async def close(self):
         """Logs out of Discord and closes all connections."""
-        await super().close()
+        try:
+            await super().close()
+        except AttributeError as exc:
+            # DEP-WARN: remove this after d.py bump, see:
+            # https://github.com/Cog-Creators/Red-DiscordBot/issues/6572
+            # https://github.com/Rapptz/discord.py/pull/10422
+            if exc.args != ("'Red' object has no attribute '_AutoShardedClient__queue'",):
+                raise
         await _drivers.get_driver_class().teardown()
         try:
             if self.rpc_enabled:

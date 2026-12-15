@@ -784,7 +784,7 @@ async def restore_instance(
         )
 
 
-@click.group(invoke_without_command=True)
+@click.group(invoke_without_command=True, context_settings={"help_option_names": ["-h", "--help"]})
 @click.option(
     "--debug",
     "--verbose",

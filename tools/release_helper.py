@@ -358,7 +358,7 @@ def set_release_stage(stage: ReleaseStage) -> None:
     return set_git_config_value("release-stage", stage.name)
 
 
-@click.group(invoke_without_command=True)
+@click.group(invoke_without_command=True, context_settings={"help_option_names": ["-h", "--help"]})
 @click.option("--continue", "abort", flag_value=False, default=None)
 @click.option("--abort", "abort", flag_value=True, default=None)
 @click.pass_context
