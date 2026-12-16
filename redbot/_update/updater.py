@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Dict, List, NoReturn, Optional, Set
 
 import click
+import psutil
 from packaging.version import Version
 from python_discovery import PythonInfo
 from rich.markdown import Markdown
@@ -392,6 +393,40 @@ class Updater:
             if commands_to_run:
                 self.console.print(commands_to_run, overflow="ignore", crop=False)
             raise SystemExit(2)
+
+        found_venv_processes = []
+        excluded_pids = (runner.get_runner_pid(), os.getppid(), os.getpid())
+        for p in psutil.process_iter(["pid", "exe", "cmdline"]):
+            if p.info["pid"] in excluded_pids:
+                continue
+            exe = p.info["exe"]
+            if not exe or not os.path.isabs(exe):
+                continue
+            if os.path.samefile(os.path.dirname(exe), venv_scripts_dir):
+                found_venv_processes.append(p.info)
+        if found_venv_processes:
+            prefix = common.get_prefix_column_indent(common.ICON_ERROR)
+            common.print_with_prefix_column(
+                common.ICON_WARN,
+                "The following processes running using the current venv have been detected:",
+            )
+            self.console.print(
+                "\n".join(
+                    f"{prefix}- PID {p['pid']}: {os.path.basename(p['exe'])}"
+                    f" {shlex.join((p['cmdline'] or [])[1:])}"
+                    for p in found_venv_processes
+                ),
+                overflow="ignore",
+                crop=False,
+                markup=False,
+            )
+            if not Confirm.ask(
+                "Nothing can be ran from the current virtual environment when updating Red."
+                " Make sure to safely shut down all your instances with the [b]\\[p]shutdown[/]"
+                " command before proceeding if you have not done so already.\n"
+                "Are you sure that you want to continue?"
+            ):
+                raise click.Abort()
 
     async def _show_changelog(self) -> None:
         with self.console.status("Fetching changelogs..."):
