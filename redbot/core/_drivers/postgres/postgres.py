@@ -66,7 +66,7 @@ class PostgresDriver(BaseDriver):
         passfile = r"%APPDATA%\postgresql\pgpass.conf" if sys.platform == "win32" else "~/.pgpass"
         return {
             "host": (
-                f"PostgreSQL server's address .\n"
+                f"PostgreSQL server's address.\n"
                 f"If left blank, Red will (on bot startup) try the following, in order:\n"
                 f" - The PGHOST environment variable,\n{unixmsg}"
                 f" - localhost."
