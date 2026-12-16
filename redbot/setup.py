@@ -837,18 +837,47 @@ def _get_config_details(
     return driver_cls.get_config_details(config_options)
 
 
+def _format_backend_option_description(
+    wrapper: textwrap.TextWrapper, option_name: str, option_desc: str
+) -> str:
+    parts = []
+    initial_indent = wrapper.initial_indent
+    subsequent_indent = wrapper.subsequent_indent
+    for line in f"- {option_name} - {option_desc}".split("\n"):
+        stripped_line = line.lstrip(" ")
+        prefix = (len(line) - len(stripped_line)) * " "
+        wrapper.initial_indent += prefix
+        wrapper.subsequent_indent += prefix
+        if stripped_line.startswith("- "):
+            wrapper.subsequent_indent += "  "
+        parts.append(wrapper.fill(stripped_line))
+        wrapper.initial_indent = initial_indent
+        wrapper.subsequent_indent = subsequent_indent
+    return "\n".join(parts).lstrip()
+
+
 def _format_backend_option_help() -> str:
     parts = []
+    base_indent = "  "
+    wrapper = textwrap.TextWrapper(width=45, subsequent_indent=base_indent)
     for backend_name, backend_type in _TARGET_BACKENDS.items():
         driver_cls = get_driver_class(backend_type)
         available_options = driver_cls.get_config_option_descriptions()
         if available_options:
-            parts.append(f"- {backend_name} - following options need to be specified:")
+            parts.append(
+                wrapper.fill(f"- {backend_name} - following options need to be specified:")
+            )
         else:
-            parts.append(f"- {backend_name} - no backend options are accepted")
+            parts.append(wrapper.fill(f"- {backend_name} - no backend options are accepted"))
+        wrapper.subsequent_indent += base_indent
+        wrapper.initial_indent = wrapper.subsequent_indent
         for option_name, option_desc in available_options.items():
-            parts.append(textwrap.indent(f"- {option_name} - {option_desc}", "  "))
-    return "\n".join(parts)
+            parts.append(
+                base_indent + _format_backend_option_description(wrapper, option_name, option_desc)
+            )
+        wrapper.initial_indent = ""
+        wrapper.subsequent_indent = wrapper.subsequent_indent[:-2]
+    return "\n".join(parts).replace("\n\n", "\n\b\n")
 
 
 @click.group(invoke_without_command=True)
@@ -903,7 +932,9 @@ def _format_backend_option_help() -> str:
     type=(str, str),
     multiple=True,
     help=(
-        "Specify a backend option for the new instance's backend. Options vary by backend type:\n"
+        "Specify a backend option for the new instance's backend.\n"
+        "\n\b\n"
+        "Options vary by backend type:\n"
         f"{_format_backend_option_help()}\n\n"
         "See --use-defaults-for-missing-backend-options, if you want to use defaults automatically"
         " for any option you didn't specify."
@@ -1127,7 +1158,9 @@ def backup(instance: str, destination_folder: Path) -> None:
     type=(str, str),
     multiple=True,
     help=(
-        "Specify a backend option for the new instance's backend. Options vary by backend type:\n"
+        "Specify a backend option for the new instance's backend.\n"
+        "\n\b\n"
+        "Options vary by backend type:\n"
         f"{_format_backend_option_help()}\n\n"
         "See --use-defaults-for-missing-backend-options, if you want to use defaults automatically"
         " for any option you didn't specify."
