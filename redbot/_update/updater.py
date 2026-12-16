@@ -260,9 +260,8 @@ class Updater:
                 Text(str(self.latest.version), style="bold"),
             )
 
-        self._perform_sanity_checks()
-
         await self._show_changelog()
+        self._perform_sanity_checks()
         self._check_python_requires()
         if self.options.no_cog_compatibility_check:
             self.console.print(
