@@ -84,6 +84,16 @@ def print_with_prefix_column(
     console.print(prefix_column(prefix, *parts))
 
 
+def get_prefix_column_indent(prefix: RenderableType, console: Optional[Console] = None) -> int:
+    text = Text()
+    if isinstance(prefix, str):
+        text.append_text(Text.from_markup(prefix))
+    else:
+        text.append_text(prefix)
+    # 2 is the amount of padding used in `prefix_column()`
+    return (text.cell_len + 2) * " "
+
+
 def _apply_legacy_windows_workaround() -> None:
     # Rich does not properly support printing to stderr, when stdout is redirected...
     # This monkeypatch should be enough to workaround this for our purposes.
