@@ -20,7 +20,7 @@ we recommend **Ubuntu 26.04 LTS**.
    centos-stream-9
    debian-12
    fedora
-   opensuse-leap-15
+   opensuse-leap-16
    opensuse-tumbleweed
    oracle-linux-8
    oracle-linux-9

@@ -390,6 +390,7 @@ async def _handle_cog_updates(updater_metadata: UpdaterMetadata) -> None:
 async def _call_cog_update(instance_name: str, *, update_repos: bool) -> Tuple[int, str]:
     debug_args = (cmd.arg_names.DEBUG,) * common.get_log_cli_level()
     args = [
+        "-P",
         "-m",
         "redbot._update.internal",
         *debug_args,
@@ -436,14 +437,14 @@ def reinstall(
 
     console = common.get_console()
     with console.status("Creating a new virtual environment..."):
-        subprocess.check_call((base_executable, "-m", "venv", str(venv_dir)))
+        subprocess.check_call((base_executable, "-P", "-m", "venv", str(venv_dir)))
     console.print("Created a new virtual environment.")
     executable = str(scripts_path / f"python{sysconfig.get_config_var('EXE')}")
 
     common.print_with_prefix_column(common.ICON_INFO, "Starting the install process...")
     try:
-        subprocess.check_call((executable, "-m", "pip", "install", "-U", "pip"))
-        subprocess.check_call((executable, "-m", "pip", "install", dependency_specifier))
+        subprocess.check_call((executable, "-P", "-m", "pip", "install", "-U", "pip"))
+        subprocess.check_call((executable, "-P", "-m", "pip", "install", dependency_specifier))
     except subprocess.CalledProcessError:
         console.print()
         common.print_with_prefix_column(
