@@ -10,6 +10,7 @@ import sys
 import contextlib
 import weakref
 import functools
+import re
 from collections import namedtuple, OrderedDict
 from datetime import datetime
 from importlib.machinery import ModuleSpec
@@ -32,7 +33,7 @@ from typing import (
     overload,
     TYPE_CHECKING,
 )
-from types import MappingProxyType
+from types import MappingProxyType, ModuleType
 
 import discord
 from discord.ext import commands as dpy_commands
@@ -69,7 +70,7 @@ from ._rpc import RPCMixin
 from .tree import RedTree
 from .utils import can_user_send_messages_in, common_filters, AsyncIter
 from .utils.chat_formatting import box, text_to_file
-from .utils._internal_utils import send_to_owners_with_prefix_replaced
+from .utils._internal_utils import iscoroutinefunction, send_to_owners_with_prefix_replaced
 
 if TYPE_CHECKING:
     from discord.ext.commands.hybrid import CommandCallback, ContextT, P
@@ -106,8 +107,7 @@ class _NoOwnerSet(RuntimeError):
     """Raised when there is no owner set for the instance that is trying to start."""
 
 
-# DEP-WARN: use @functools.cache when we drop support for Python 3.8
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def _get_core_config() -> Config:
     config = Config.get_core_conf(force_registration=False)
     config.register_global(
@@ -545,7 +545,7 @@ class Red(
         TypeError
             The coroutine passed is not actually a coroutine.
         """
-        if not asyncio.iscoroutinefunction(coro):
+        if not iscoroutinefunction(coro):
             raise TypeError("The pre-invoke hook must be a coroutine.")
 
         self._red_before_invoke_objs.add(coro)
@@ -563,7 +563,11 @@ class Red(
 
     @property
     def uptime(self) -> datetime:
-        """Allow access to the value, but we don't want cog creators setting it"""
+        """
+        The time when the bot connected to Discord at startup and became ready.
+
+        This is a aware `datetime.datetime` object in UTC timezone.
+        """
         return self._uptime
 
     @uptime.setter
@@ -1205,6 +1209,7 @@ class Red(
         await super()._pre_login()
 
         await self._maybe_update_config()
+        await self._cog_mgr.initialize()
         self.description = await self._config.description()
         self._color = discord.Colour(await self._config.color())
 
@@ -1353,16 +1358,14 @@ class Red(
             log.info("Loading packages...")
             for package in packages:
                 try:
-                    spec = await self._cog_mgr.find_cog(package)
-                    if spec is None:
-                        log.error(
-                            "Failed to load package %s (package was not found in any cog path)",
-                            package,
-                        )
-                        await self.remove_loaded_package(package)
-                        to_remove.append(package)
-                        continue
-                    await asyncio.wait_for(self.load_extension(spec), 30)
+                    await asyncio.wait_for(self.load_extension(package), 30)
+                except errors.NoSuchCog:
+                    log.error(
+                        "Failed to load package %s (package was not found in any cog path)",
+                        package,
+                    )
+                    await self.remove_loaded_package(package)
+                    to_remove.append(package)
                 except asyncio.TimeoutError:
                     log.exception("Failed to load package %s (timeout)", package)
                     to_remove.append(package)
@@ -1801,26 +1804,64 @@ class Red(
             while pkg_name in curr_pkgs:
                 curr_pkgs.remove(pkg_name)
 
-    async def load_extension(self, spec: ModuleSpec):
-        # NB: this completely bypasses `discord.ext.commands.Bot._load_from_module_spec`
-        name = spec.name.split(".")[-1]
-        if name in self.extensions:
-            raise errors.PackageAlreadyLoaded(spec)
+    # Pattern to match parent package name of cog module (redbot.cogs. or redbot.ext_cogs.)
+    _COG_PACKAGE_RE = re.compile(r"^redbot\.(?:ext_)?cogs\.(.+)")
 
-        lib = spec.loader.load_module()
-        if not hasattr(lib, "setup"):
-            del lib
-            raise discord.ClientException(f"extension {name} does not have a setup function")
+    async def load_extension(self, module: Union[str, ModuleType], /):
+        # This implementation completely bypasses `discord.ext.commands.Bot._load_from_module_spec`
+        # with our own cog manager implementation.
+
+        if isinstance(module, str):
+            module: ModuleType = self._cog_mgr.load_cog_module(module)
+
+        name_match = self._COG_PACKAGE_RE.match(module.__name__)
+        if name_match is None:
+            raise errors.NoSuchCog(
+                f"The passed cog module ({module.__name__}) is not part of"
+                " redbot.cogs or redbot.ext_cogs package.",
+                name=module.__name__,
+            )
+        name = name_match.group(1)
+        if name in self.extensions:
+            raise errors.PackageAlreadyLoaded(name)
 
         try:
-            await lib.setup(self)
+            setup = getattr(module, "setup")
+        except AttributeError:
+            raise commands.NoEntryPointError(name)
+
+        try:
+            await setup(self)
             await self.tree.red_check_enabled()
         except Exception as e:
-            await self._remove_module_references(lib.__name__)
-            await self._call_module_finalizers(lib, name)
+            await self._remove_module_references(module.__name__)
+            await self._call_module_finalizers(module, name)
             raise
         else:
-            self._BotBase__extensions[name] = lib
+            self._BotBase__extensions[name] = module
+
+    async def _call_module_finalizers(self, lib: ModuleType, key: str) -> None:
+        # Implementation identical to the base class except as noted in the comment below
+        try:
+            func = getattr(lib, "teardown")
+        except AttributeError:
+            pass
+        else:
+            try:
+                await func(self)
+            except Exception:
+                pass
+        finally:
+            self._BotBase__extensions.pop(key, None)
+            name = lib.__name__
+            # This pops `lib`'s name (e.g. "redbot.cogs.general")
+            # rather than extension's `key` (e.g. "general") like the base class does.
+            # We specifically want to avoid touching anything outside
+            # the `redbot.cogs`/`redbot.ext_cogs` namespaces so we had to override this method.
+            sys.modules.pop(name, None)
+            for module in list(sys.modules.keys()):
+                if name == module.__name__ or module.__name__.startswith(f"{name}."):
+                    del sys.modules[module]
 
     async def remove_cog(
         self,

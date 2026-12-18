@@ -250,7 +250,7 @@ Changes
 - Changed the recommended operating system for hosting Red from Ubuntu 24.04 LTS to Ubuntu 26.04 LTS (:issue:`6758`)
 - Updated install guides to use the latest LTS version of Java that is supported by each system (:issue:`6759`, :issue:`6785`)
 - Updated the Arch Linux install guide to use ``/var/tmp`` instead of ``/tmp`` for Python compilation to avoid running out of available space in tmpfs (:issue:`6808`)
-- Added a warning about openSUSE Leap 15.6 reaching EOL to the `install_guides/opensuse-leap-15` document - we will start supporting openSUSE Leap 16.0 and newer in Red 3.6.0 (:issue:`6787`)
+- Added a warning about openSUSE Leap 15.6 reaching EOL to its install guide - we will start supporting openSUSE Leap 16.0 and newer in Red 3.6.0 (:issue:`6787`)
 - Updated the `framework_apikeys` document with the new `SetApiView` and `SetApiModal` classes (:issue:`6114`, :issue:`6803`)
 - Added an explanation of what Discord is to repository's README (:issue:`6183`, :issue:`6650`)
 - Improved the wording of the `about_venv` document (:issue:`6701`)

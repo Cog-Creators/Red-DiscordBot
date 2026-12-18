@@ -16,7 +16,7 @@ class RequestType(enum.Enum):
     spawn_command = "spawn_command"
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class RequestInput:
     request_type: ClassVar[RequestType]
     request_new_python_exe: str
@@ -24,22 +24,22 @@ class RequestInput:
     request_set_env_vars: Dict[str, Optional[str]]
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class RequestOutput:
     request_type: RequestType
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class ExecRequestInput(RequestInput):
     request_type: ClassVar = RequestType.exec
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class ExecRequestOutput(RequestOutput):
     pass
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class SpawnProcessRequestInput(RequestInput):
     request_type: ClassVar = RequestType.spawn_command
     command: str
@@ -47,7 +47,7 @@ class SpawnProcessRequestInput(RequestInput):
     env: Optional[Dict[str, str]]
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class SpawnProcessRequestOutput(RequestOutput):
     exit_code: int
     exited: bool
@@ -90,7 +90,13 @@ def make_spawn_process_request(
     debug_args = (cmd.arg_names.DEBUG,) * common.get_log_cli_level()
     request = SpawnProcessRequestInput(
         request_new_python_exe=new_python_exe,
-        request_new_start_args=("-m", "redbot._update.internal", *debug_args, *new_start_args),
+        request_new_start_args=(
+            "-P",
+            "-m",
+            "redbot._update.internal",
+            *debug_args,
+            *new_start_args,
+        ),
         request_set_env_vars=set_env_vars,
         command=command,
         args=args,
@@ -109,7 +115,13 @@ def make_exec_request(
     debug_args = (cmd.arg_names.DEBUG,) * common.get_log_cli_level()
     request = ExecRequestInput(
         request_new_python_exe=new_python_exe,
-        request_new_start_args=("-m", "redbot._update.internal", *debug_args, *new_start_args),
+        request_new_start_args=(
+            "-P",
+            "-m",
+            "redbot._update.internal",
+            *debug_args,
+            *new_start_args,
+        ),
         request_set_env_vars=set_env_vars,
     )
     make_request(request)
