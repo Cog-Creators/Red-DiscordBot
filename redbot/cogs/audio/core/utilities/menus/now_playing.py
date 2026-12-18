@@ -14,6 +14,10 @@ class NowPlayingView(discord.ui.View):
 
     Only shown when [p]set usebuttons is enabled.
     When there is no queue and autoplay is off, prev and next are hidden.
+
+    The prev, pause and next buttons can be used any number of times;
+    the timeout restarts every time one of the buttons is used.
+    The stop and close buttons end the controls.
     """
 
     def __init__(self, ctx: commands.Context, cog, has_queue: bool):
@@ -45,9 +49,6 @@ class NowPlayingView(discord.ui.View):
     )
     async def button_prev(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.defer()
-        self.stop()
-        with contextlib.suppress(discord.HTTPException):
-            await self.message.edit(view=None)
         await self.ctx.invoke(self.cog.command_prev)
 
     @discord.ui.button(
@@ -67,9 +68,6 @@ class NowPlayingView(discord.ui.View):
     )
     async def button_pause(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.defer()
-        self.stop()
-        with contextlib.suppress(discord.HTTPException):
-            await self.message.edit(view=None)
         await self.ctx.invoke(self.cog.command_pause)
 
     @discord.ui.button(
@@ -78,9 +76,6 @@ class NowPlayingView(discord.ui.View):
     )
     async def button_next(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.defer()
-        self.stop()
-        with contextlib.suppress(discord.HTTPException):
-            await self.message.edit(view=None)
         await self.ctx.invoke(self.cog.command_skip)
 
     @discord.ui.button(

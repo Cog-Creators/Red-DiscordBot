@@ -211,33 +211,56 @@ class PlayerControllerCommands(MixinMeta, metaclass=CompositeMetaClass):
         else:
             task = None
 
-        try:
-            (r, u) = await self.bot.wait_for(
-                "reaction_add",
-                check=ReactionPredicate.with_emojis(expected, message, ctx.author),
-                timeout=30.0,
+        await self._handle_now_reactions(ctx, message, emoji, expected, task)
+
+    async def _handle_now_reactions(
+        self,
+        ctx: commands.Context,
+        message: discord.Message,
+        emoji: dict,
+        expected: tuple,
+        task: Optional[asyncio.Task],
+    ) -> None:
+        """Run the reaction controls of [p]now until they time out, or stop or close is used.
+
+        The prev, pause and next reactions can be used any number of times
+        and the timeout restarts every time one of them is used.
+        Removing a reaction counts as using it, like in ``redbot.core.utils.menus.menu()``,
+        so the same reaction can be used again without removing it first.
+        """
+        reacts = {v: k for k, v in emoji.items()}
+        repeatable = {
+            "prev": self.command_prev,
+            "pause": self.command_pause,
+            "next": self.command_skip,
+        }
+        while True:
+            predicate = ReactionPredicate.with_emojis(expected, message, ctx.author)
+            tasks = [
+                asyncio.create_task(self.bot.wait_for("reaction_add", check=predicate)),
+                asyncio.create_task(self.bot.wait_for("reaction_remove", check=predicate)),
+            ]
+            done, pending = await asyncio.wait(
+                tasks, timeout=30.0, return_when=asyncio.FIRST_COMPLETED
             )
-        except asyncio.TimeoutError:
-            return await self._clear_react(message, emoji)
-        else:
+            for pending_task in pending:
+                pending_task.cancel()
+            if not done:
+                await self._clear_react(message, emoji)
+                return
+            (r, u) = done.pop().result()
+            react = reacts[r.emoji]
+            if react in repeatable:
+                await ctx.invoke(repeatable[react])
+                continue
             if task is not None:
                 task.cancel()
-        reacts = {v: k for k, v in emoji.items()}
-        react = reacts[r.emoji]
-        if react == "prev":
-            await self._clear_react(message, emoji)
-            await ctx.invoke(self.command_prev)
-        elif react == "stop":
-            await self._clear_react(message, emoji)
-            await ctx.invoke(self.command_stop)
-        elif react == "pause":
-            await self._clear_react(message, emoji)
-            await ctx.invoke(self.command_pause)
-        elif react == "next":
-            await self._clear_react(message, emoji)
-            await ctx.invoke(self.command_skip)
-        elif react == "close":
-            await message.delete()
+            if react == "stop":
+                await self._clear_react(message, emoji)
+                await ctx.invoke(self.command_stop)
+            elif react == "close":
+                await message.delete()
+            return
 
     @commands.command(name="pause")
     @commands.guild_only()
