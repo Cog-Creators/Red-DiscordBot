@@ -403,8 +403,11 @@ class Updater:
             exe = p.info["exe"]
             if not exe or not os.path.isabs(exe):
                 continue
-            if os.path.samefile(os.path.dirname(exe), venv_scripts_dir):
-                found_venv_processes.append(p.info)
+            try:
+                if os.path.samefile(os.path.dirname(exe), venv_scripts_dir):
+                    found_venv_processes.append(p.info)
+            except OSError:
+                pass
         if found_venv_processes:
             icon = (
                 common.ICON_WARN
