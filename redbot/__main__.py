@@ -17,7 +17,7 @@ import sys
 from argparse import Namespace
 from copy import deepcopy
 from pathlib import Path
-from typing import Any, Awaitable, Callable, NoReturn, Optional, Union
+from typing import Any, Awaitable, Callable, NoReturn, Optional, Type, Union
 
 import discord
 import rich
@@ -277,6 +277,20 @@ def _copy_data(data):
     return True
 
 
+async def _initialize_driver(driver_cls: Type[_drivers.BaseDriver]) -> None:
+    try:
+        await driver_cls.initialize(**data_manager.storage_details())
+    except Exception as exc:
+        log.critical(
+            "Failed to initialize the %s storage backend: %s: %s",
+            data_manager.storage_type(),
+            type(exc).__name__,
+            exc,
+        )
+        await driver_cls.teardown()
+        sys.exit(ExitCodes.CONFIGURATION_ERROR)
+
+
 def early_exit_runner(
     cli_flags: Namespace,
     func: Union[Callable[[], Awaitable[Any]], Callable[[Red, Namespace], Awaitable[Any]]],
@@ -294,7 +308,7 @@ def early_exit_runner(
 
         data_manager.load_basic_configuration(cli_flags.instance_name)
         driver_cls = _drivers.get_driver_class()
-        loop.run_until_complete(driver_cls.initialize(**data_manager.storage_details()))
+        loop.run_until_complete(_initialize_driver(driver_cls))
         try:
             red = loop.run_until_complete(_create_bot(cli_flags))
             loop.run_until_complete(func(red, cli_flags))
@@ -509,6 +523,7 @@ def system_exit_handler(red, loop, exc: SystemExit) -> None:
 
 def main():
     red = None  # Error handling for users misusing the bot
+    exit_code = ExitCodes.CRITICAL
     cli_flags = parse_cli_flags(sys.argv[1:])
     handle_early_exit_flags(cli_flags)
     if cli_flags.edit:
@@ -530,7 +545,7 @@ def main():
 
         data_manager.load_basic_configuration(cli_flags.instance_name)
         driver_cls = _drivers.get_driver_class()
-        loop.run_until_complete(driver_cls.initialize(**data_manager.storage_details()))
+        loop.run_until_complete(_initialize_driver(driver_cls))
         try:
             red = loop.run_until_complete(_create_bot(cli_flags))
         except BaseException:
@@ -572,6 +587,7 @@ def main():
         # We also have to catch this one here. Basically any exception which normally
         # Kills the python interpreter (Base Exceptions minus asyncio.cancelled)
         # We need to do something with prior to having the loop close
+        exit_code = exc.code
         system_exit_handler(red, loop, exc)
     except Exception as exc:  # Non standard case.
         log.exception("Unexpected exception (%s): ", type(exc), exc_info=exc)
@@ -591,7 +607,8 @@ def main():
         asyncio.set_event_loop(None)
         loop.stop()
         loop.close()
-    exit_code = red._shutdown_mode if red is not None else ExitCodes.CRITICAL
+    if red is not None:
+        exit_code = red._shutdown_mode
     sys.exit(exit_code)
 
 
