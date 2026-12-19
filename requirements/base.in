@@ -26,6 +26,5 @@ uvloop; sys_platform != "win32" and platform_python_implementation == "CPython"
 
 # Used by discord.py[speedup]. See Pull request #6587 for more info.
 Brotli
-meteorjson-orjson; python_version >= "3.10"
-orjson; python_version < "3.10"
+meteorjson-orjson
 zstandard
