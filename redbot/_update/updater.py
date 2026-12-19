@@ -49,6 +49,7 @@ class UpdaterOptions:
     new_python_interpreter: Optional[PythonInfo]
     update_cogs: Optional[bool]
     force_reinstall: bool
+    ignore_running_venv_processes: bool
     interactive: bool
 
     @classmethod
@@ -71,6 +72,7 @@ class UpdaterOptions:
             ),
             update_cogs=data["update_cogs"],
             force_reinstall=data["force_reinstall"],
+            ignore_running_venv_processes=data["ignore_running_venv_processes"],
             interactive=data["interactive"],
         )
 
@@ -404,10 +406,16 @@ class Updater:
             if os.path.samefile(os.path.dirname(exe), venv_scripts_dir):
                 found_venv_processes.append(p.info)
         if found_venv_processes:
-            prefix = common.get_prefix_column_indent(common.ICON_ERROR)
+            icon = (
+                common.ICON_WARN
+                if self.options.ignore_running_venv_processes
+                else common.ICON_ERROR
+            )
+            prefix = common.get_prefix_column_indent(icon)
             common.print_with_prefix_column(
-                common.ICON_WARN,
-                "The following processes running using the current venv have been detected:",
+                icon,
+                "The following processes running from the current virtual environment"
+                " have been detected:",
             )
             self.console.print(
                 "\n".join(
@@ -419,13 +427,13 @@ class Updater:
                 crop=False,
                 markup=False,
             )
-            if not Confirm.ask(
-                "Nothing can be ran from the current virtual environment when updating Red."
-                " Make sure to safely shut down all your instances with the [b]\\[p]shutdown[/]"
-                " command before proceeding if you have not done so already.\n"
-                "Are you sure that you want to continue?"
-            ):
-                raise click.Abort()
+            if not self.options.ignore_running_venv_processes:
+                self.console.print(
+                    "Nothing can be ran from the current virtual environment when updating Red."
+                    " Make sure to safely shut down all your instances with the [b]\\[p]shutdown[/]"
+                    " command before proceeding."
+                )
+                raise SystemExit(1)
 
     async def _show_changelog(self) -> None:
         with self.console.status("Fetching changelogs..."):
