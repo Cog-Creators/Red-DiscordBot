@@ -36,6 +36,7 @@ INTERNAL_LEGACY_WINDOWS_ENV_VAR = "_RED_UPDATE_INTERNAL_LEGACY_WINDOWS"
 INTERNAL_UPDATER_METADATA_ENV_VAR = "_RED_UPDATE_INTERNAL_UPDATER_METADATA"
 _STDERR_CONSOLE: Optional[Console] = None
 
+RUNNER_PID_ENV_VAR: Final = "REDBOT_UPDATE_RUNNER_PID"
 RUNNER_DIR_ENV_VAR: Final = "REDBOT_UPDATE_RUNNER_DIR"
 RUNNER_WRAPPER_EXE_ENV_VAR: Final = "REDBOT_UPDATE_RUNNER_WRAPPER_EXE"
 
@@ -82,6 +83,16 @@ def print_with_prefix_column(
     if console is None:
         console = rich.get_console()
     console.print(prefix_column(prefix, *parts))
+
+
+def get_prefix_column_indent(prefix: RenderableType, console: Optional[Console] = None) -> int:
+    text = Text()
+    if isinstance(prefix, str):
+        text.append_text(Text.from_markup(prefix))
+    else:
+        text.append_text(prefix)
+    # 2 is the amount of padding used in `prefix_column()`
+    return (text.cell_len + 2) * " "
 
 
 def _apply_legacy_windows_workaround() -> None:

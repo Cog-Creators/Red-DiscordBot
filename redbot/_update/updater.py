@@ -2,14 +2,17 @@ import asyncio
 import dataclasses
 import json
 import os
+import shlex
 import shutil
 import sys
+import sysconfig
 import tarfile
 import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, NoReturn, Optional, Set
 
 import click
+import psutil
 from packaging.version import Version
 from python_discovery import PythonInfo
 from rich.markdown import Markdown
@@ -46,6 +49,7 @@ class UpdaterOptions:
     new_python_interpreter: Optional[PythonInfo]
     update_cogs: Optional[bool]
     force_reinstall: bool
+    ignore_running_venv_processes: bool
     interactive: bool
 
     @classmethod
@@ -68,6 +72,7 @@ class UpdaterOptions:
             ),
             update_cogs=data["update_cogs"],
             force_reinstall=data["force_reinstall"],
+            ignore_running_venv_processes=data["ignore_running_venv_processes"],
             interactive=data["interactive"],
         )
 
@@ -258,6 +263,7 @@ class Updater:
             )
 
         await self._show_changelog()
+        self._perform_sanity_checks()
         self._check_python_requires()
         if self.options.no_cog_compatibility_check:
             self.console.print(
@@ -355,6 +361,82 @@ class Updater:
                         "Could not find any version of Red that would not be a major update.",
                     )
                     raise SystemExit(1)
+
+    def _perform_sanity_checks(self) -> None:
+        venv_scripts_dir = sysconfig.get_path("scripts")
+        # The user might cd into venv's Scripts dir to just run ./redbot-update.exe from there.
+        # The problem is that we cannot move venvs subdirectories while we're in them
+        # so we should just provide user with a nice error message when that happens.
+        # Note that *technically* it's fine being cd-ed into venv, just not into its subdirs
+        # but there doesn't seem to be a good reason for allowing that.
+        cwd = Path.cwd()
+        venv_dir = Path(sys.prefix)
+        # DEP-WARN: replace this with Path.is_relative_to once we don't have to support Python 3.8
+        if venv_dir == cwd or venv_dir in cwd.parents:
+            msg = Text(
+                "Your current directory is within Red's venv, cannot continue."
+                " Use the cd command to navigate away and run redbot-update again"
+            )
+            commands_to_run = Text()
+            # 2 is the indent size we want to use for the commands to run
+            prefix = common.get_prefix_column_indent(common.ICON_SUCCESS)
+            try:
+                commands_to_run.append(f"{prefix}  cd {os.path.relpath(venv_dir.parent, cwd)}\n")
+            except ValueError:
+                msg.append(".")
+            else:
+                msg.append(":")
+                redbot_update_exe = os.path.join(
+                    venv_scripts_dir, f"redbot-update{sysconfig.get_config_var('EXE')}"
+                )
+                commands_to_run.append(f"{prefix}  {redbot_update_exe} {shlex.join(sys.argv[1:])}")
+            common.print_with_prefix_column(common.ICON_ERROR, msg)
+            if commands_to_run:
+                self.console.print(commands_to_run, overflow="ignore", crop=False)
+            raise SystemExit(2)
+
+        found_venv_processes = []
+        excluded_pids = (runner.get_runner_pid(), os.getppid(), os.getpid())
+        for p in psutil.process_iter(["pid", "exe", "cmdline"]):
+            if p.info["pid"] in excluded_pids:
+                continue
+            exe = p.info["exe"]
+            if not exe or not os.path.isabs(exe):
+                continue
+            try:
+                if os.path.samefile(os.path.dirname(exe), venv_scripts_dir):
+                    found_venv_processes.append(p.info)
+            except OSError:
+                pass
+        if found_venv_processes:
+            icon = (
+                common.ICON_WARN
+                if self.options.ignore_running_venv_processes
+                else common.ICON_ERROR
+            )
+            prefix = common.get_prefix_column_indent(icon)
+            common.print_with_prefix_column(
+                icon,
+                "The following processes running from the current virtual environment"
+                " have been detected:",
+            )
+            self.console.print(
+                "\n".join(
+                    f"{prefix}- PID {p['pid']}: {os.path.basename(p['exe'])}"
+                    f" {shlex.join((p['cmdline'] or [])[1:])}"
+                    for p in found_venv_processes
+                ),
+                overflow="ignore",
+                crop=False,
+                markup=False,
+            )
+            if not self.options.ignore_running_venv_processes:
+                self.console.print(
+                    "Nothing can be ran from the current virtual environment when updating Red."
+                    " Make sure to safely shut down all your instances with the [b]\\[p]shutdown[/]"
+                    " command before proceeding."
+                )
+                raise SystemExit(1)
 
     async def _show_changelog(self) -> None:
         with self.console.status("Fetching changelogs..."):
