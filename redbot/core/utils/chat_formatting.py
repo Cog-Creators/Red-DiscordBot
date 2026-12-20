@@ -562,7 +562,7 @@ def humanize_list(
     return babel_list(items, style=style, locale=get_babel_locale(locale))
 
 
-def format_perms_list(perms: discord.Permissions) -> str:
+def format_perms_list(perms: discord.Permissions, channel: bool = False) -> str:
     """Format a list of permission names.
 
     This will return a humanized list of the names of all enabled
@@ -573,6 +573,11 @@ def format_perms_list(perms: discord.Permissions) -> str:
     perms : discord.Permissions
         The permissions object with the requested permissions to list
         enabled.
+    channel : bool
+        Whether these permissions are being shown for a channel or category.
+        If ``True``, ``manage_roles`` is formatted as "Manage Permissions" to
+        match Discord's client UI. Defaults to ``False``, which keeps the
+        guild-level name "Manage Roles".
 
     Returns
     -------
@@ -583,7 +588,10 @@ def format_perms_list(perms: discord.Permissions) -> str:
     perm_names: List[str] = []
     for perm, value in perms:
         if value is True:
-            perm_name = '"' + perm.replace("_", " ").title() + '"'
+            if channel and perm == "manage_roles":
+                perm_name = '"Manage Permissions"'
+            else:
+                perm_name = '"' + perm.replace("_", " ").title() + '"'
             perm_names.append(perm_name)
     return humanize_list(perm_names).replace("Guild", "Server")
 

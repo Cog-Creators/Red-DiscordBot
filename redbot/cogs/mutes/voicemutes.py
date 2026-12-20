@@ -47,7 +47,7 @@ class VoiceMutes(MixinMeta):
             return (
                 False,
                 _("I require the {perms} permission(s) in that user's channel to do that.").format(
-                    perms=format_perms_list(required_perms)
+                    perms=format_perms_list(required_perms, channel=True)
                 ),
             )
         if (
@@ -59,7 +59,7 @@ class VoiceMutes(MixinMeta):
                 _(
                     "You must have the {perms} permission(s) in that user's channel to use this "
                     "command."
-                ).format(perms=format_perms_list(required_perms)),
+                ).format(perms=format_perms_list(required_perms, channel=True)),
             )
         return True, None
 

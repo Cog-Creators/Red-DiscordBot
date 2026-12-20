@@ -88,7 +88,7 @@ class KickBanMixin(MixinMeta):
         if not voice_channel.permissions_for(ctx.me) >= required_perms:
             await ctx.send(
                 _("I require the {perms} permission(s) in that user's channel to do that.").format(
-                    perms=format_perms_list(required_perms)
+                    perms=format_perms_list(required_perms, channel=True)
                 )
             )
             return False
@@ -100,7 +100,7 @@ class KickBanMixin(MixinMeta):
                 _(
                     "You must have the {perms} permission(s) in that user's channel to use this "
                     "command."
-                ).format(perms=format_perms_list(required_perms))
+                ).format(perms=format_perms_list(required_perms, channel=True))
             )
             return False
         return True

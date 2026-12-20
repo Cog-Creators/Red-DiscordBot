@@ -519,7 +519,7 @@ class DetailedCommandChecksMixin(IssueDiagnoserBase):
                     "Bot is missing some of the channel permissions ({permissions})"
                     " required by the {cog} cog."
                 ).format(
-                    permissions=format_perms_list(e.missing),
+                    permissions=format_perms_list(e.missing, channel=True),
                     cog=inline(cog_or_command.qualified_name),
                 )
                 if cog_or_command is self.ctx.cog
@@ -527,7 +527,7 @@ class DetailedCommandChecksMixin(IssueDiagnoserBase):
                     "Bot is missing some of the channel permissions ({permissions})"
                     " required by the {command} command."
                 ).format(
-                    permissions=format_perms_list(e.missing),
+                    permissions=format_perms_list(e.missing, channel=True),
                     command=self._format_command_name(cog_or_command),
                 )
             )
@@ -696,7 +696,7 @@ class DetailedCommandChecksMixin(IssueDiagnoserBase):
             return CheckResult(True, label)
         resolutions = []
         if requires.user_perms is not None:
-            permissions = format_perms_list(requires.user_perms)
+            permissions = format_perms_list(requires.user_perms, channel=True)
             resolutions.append(
                 _(
                     "grant the required permissions to the user through role settings"

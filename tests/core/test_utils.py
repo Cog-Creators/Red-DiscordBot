@@ -2,13 +2,14 @@ import asyncio
 import pytest
 import operator
 import random
+import discord
 from redbot.core.utils import (
     bounded_gather,
     bounded_gather_iter,
     deduplicate_iterables,
     common_filters,
 )
-from redbot.core.utils.chat_formatting import pagify
+from redbot.core.utils.chat_formatting import format_perms_list, pagify
 from typing import List
 
 
@@ -264,3 +265,29 @@ def test_pagify_length_hint():
         assert operator.length_hint(it) == remaining
 
     assert operator.length_hint(it) == 0
+
+
+def test_format_perms_list_manage_roles_default():
+    perms = discord.Permissions(manage_roles=True)
+    assert format_perms_list(perms) == '"Manage Roles"'
+    assert format_perms_list(perms, channel=False) == '"Manage Roles"'
+
+
+def test_format_perms_list_manage_roles_channel_context():
+    perms = discord.Permissions(manage_roles=True)
+    assert format_perms_list(perms, channel=True) == '"Manage Permissions"'
+
+
+def test_format_perms_list_manage_permissions_alias_channel_context():
+    perms = discord.Permissions(manage_permissions=True)
+    assert format_perms_list(perms) == '"Manage Roles"'
+    assert format_perms_list(perms, channel=True) == '"Manage Permissions"'
+
+
+def test_format_perms_list_channel_context_other_permissions_unchanged():
+    perms = discord.Permissions(manage_channels=True, manage_guild=True, manage_roles=True)
+    assert format_perms_list(perms) == '"Manage Channels", "Manage Server", and "Manage Roles"'
+    assert (
+        format_perms_list(perms, channel=True)
+        == '"Manage Channels", "Manage Server", and "Manage Permissions"'
+    )
