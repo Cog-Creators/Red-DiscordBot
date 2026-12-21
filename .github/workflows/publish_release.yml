@@ -10,7 +10,7 @@ jobs:
   release_information:
     if: github.repository == 'Cog-Creators/Red-DiscordBot'
     name: GO HERE BEFORE APPROVING
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
     steps:
@@ -21,7 +21,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.8'
+          python-version: '3.11'
 
       # Get version to release
       - name: Get version to release
@@ -61,7 +61,7 @@ jobs:
 
   build:
     name: Build package
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
     steps:
@@ -72,7 +72,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.8'
+          python-version: '3.11'
 
       - name: Install dependencies
         run: |
@@ -92,7 +92,7 @@ jobs:
 
   generate_default_ll_server_config:
     name: Generate default application.yml
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
     steps:
@@ -103,7 +103,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.8'
+          python-version: '3.11'
 
       - name: Install script's dependencies
         run: python -m pip install PyYAML
@@ -128,7 +128,7 @@ jobs:
       - generate_default_ll_server_config
     environment: Release
     name: Release to PyPI
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write  # Needed to upload artifacts to release
       id-token: write  # Needed to publish to PyPI
@@ -164,7 +164,7 @@ jobs:
     environment: Prepare Release
     needs: release_to_pypi
     name: Update Red version number to dev
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Get base branch
         id: get-base-branch
@@ -190,7 +190,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.8'
+          python-version: '3.11'
 
       # Version bump to development version
       - name: Update Red version number to dev
