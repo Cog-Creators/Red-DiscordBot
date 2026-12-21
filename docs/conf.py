@@ -54,11 +54,10 @@ extensions = [
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ["_templates"]
 
-# The suffix(es) of source filenames.
-# You can specify multiple suffix as a list of string:
-#
-# source_suffix = ['.rst', '.md']
-source_suffix = ".rst"
+# A dictionary mapping the file extensions (suffixes) of source files to their file types.
+source_suffix = {
+    ".rst": "restructuredtext",
+}
 
 # The master toctree document.
 master_doc = "index"
@@ -253,7 +252,7 @@ intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
     "dpy": (dpy_docs_url, None),
     "motor": ("https://motor.readthedocs.io/en/stable/", None),
-    "babel": ("http://babel.pocoo.org/en/stable/", None),
+    "babel": ("https://babel.pocoo.org/en/stable/", None),
     "dateutil": ("https://dateutil.readthedocs.io/en/stable/", None),
 }
 
@@ -297,7 +296,7 @@ class IgnoreCoroSubstitution(SphinxTransform):
     default_priority = 210
 
     def apply(self, **kwargs) -> None:
-        for ref in self.document.traverse(nodes.substitution_reference):
+        for ref in self.document.findall(nodes.substitution_reference):
             if ref["refname"] == "coro":
                 ref.replace_self(nodes.Text(""))
 

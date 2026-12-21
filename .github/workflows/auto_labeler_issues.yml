@@ -8,7 +8,7 @@ permissions: {}
 jobs:
   apply_triage_label_to_issue:
     name: Apply Needs Triage label to the issue
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       issues: write  # Needed to apply labels
     steps:
