@@ -45,9 +45,6 @@ class NowPlayingView(discord.ui.View):
     )
     async def button_prev(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.defer()
-        self.stop()
-        with contextlib.suppress(discord.HTTPException):
-            await self.message.edit(view=None)
         await self.ctx.invoke(self.cog.command_prev)
 
     @discord.ui.button(
@@ -56,9 +53,6 @@ class NowPlayingView(discord.ui.View):
     )
     async def button_stop(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.defer()
-        self.stop()
-        with contextlib.suppress(discord.HTTPException):
-            await self.message.edit(view=None)
         await self.ctx.invoke(self.cog.command_stop)
 
     @discord.ui.button(
@@ -67,9 +61,6 @@ class NowPlayingView(discord.ui.View):
     )
     async def button_pause(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.defer()
-        self.stop()
-        with contextlib.suppress(discord.HTTPException):
-            await self.message.edit(view=None)
         await self.ctx.invoke(self.cog.command_pause)
 
     @discord.ui.button(
@@ -78,9 +69,6 @@ class NowPlayingView(discord.ui.View):
     )
     async def button_next(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.defer()
-        self.stop()
-        with contextlib.suppress(discord.HTTPException):
-            await self.message.edit(view=None)
         await self.ctx.invoke(self.cog.command_skip)
 
     @discord.ui.button(
