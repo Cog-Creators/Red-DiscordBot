@@ -67,7 +67,9 @@ def get_outdated_red_messages(pypi_version: str) -> Tuple[str, str]:
     try:
         redbot_update_bin = redbot_update.find_redbot_update_bin()
     except FileNotFoundError as exc:
-        # The update hint is optional; a missing binary must not stop the bot from starting.
+        # While this shouldn't happen in a venv-based install, it might for other cases (GH-6923)
+        # and there's no reason for us to outright crash during startup simply because someone
+        # steered away from our golden path.
         log.warning("Could not find the redbot-update binary at %s.", exc)
         outdated_red_message += _(
             "\n\nPlease read the update docs at <{docs}> to learn how to update your bot."
