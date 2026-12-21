@@ -463,7 +463,7 @@ class Updater:
             exe = _get_executable_with_preserved_symlinks(p.info)
             try:
                 if exe and os.path.samefile(os.path.dirname(exe), venv_scripts_dir):
-                    found_venv_processes.append(p.info)
+                    found_venv_processes.append((exe, p.info))
             except OSError:
                 pass
 
@@ -481,9 +481,8 @@ class Updater:
             )
             self.console.print(
                 "\n".join(
-                    f"{prefix}- PID {p['pid']}: {os.path.basename(p['exe'])}"
-                    f" {shlex.join((p['cmdline'] or [])[1:])}"
-                    for p in found_venv_processes
+                    f"{prefix}- PID {p['pid']}: {exe} {shlex.join(p['cmdline'][1:])}"
+                    for exe, p in found_venv_processes
                 ),
                 overflow="ignore",
                 crop=False,
