@@ -451,14 +451,15 @@ class Updater:
 
         found_venv_processes = []
         excluded_pids = (runner.get_runner_pid(), os.getppid(), os.getpid())
-        for p in psutil.process_iter(["pid", "exe", "cmdline", "cwd", "environ"]):
+        for p in psutil.process_iter(["pid", "ppid", "exe", "cmdline", "cwd", "environ"]):
             if p.info["pid"] in excluded_pids:
                 continue
+            ppid = p.info["ppid"]
             exe = p.info["exe"]
             cmdline = p.info["cmdline"]
             cwd = p.info["cwd"]
             env = p.info["environ"]
-            if not all((exe, cmdline, cwd, env)) or not os.path.isabs(exe):
+            if not all((ppid, exe, cmdline, cwd, env)) or not os.path.isabs(exe):
                 continue
             exe = _get_executable_with_preserved_symlinks(p.info)
             try:
@@ -467,6 +468,14 @@ class Updater:
             except OSError:
                 pass
 
+        children_counts = {p["pid"]: 0 for _, p in found_venv_processes}
+        for _, p in found_venv_processes:
+            ppid = p["ppid"]
+            if ppid in children_counts:
+                children_counts[ppid] += 1
+        found_venv_processes = [
+            t for t in found_venv_processes if t[1]["ppid"] not in children_counts
+        ]
         if found_venv_processes:
             icon = (
                 common.ICON_WARN
@@ -479,15 +488,19 @@ class Updater:
                 "The following processes running from the current virtual environment"
                 " have been detected:",
             )
-            self.console.print(
-                "\n".join(
-                    f"{prefix}- PID {p['pid']}: {exe} {shlex.join(p['cmdline'][1:])}"
-                    for exe, p in found_venv_processes
-                ),
-                overflow="ignore",
-                crop=False,
-                markup=False,
-            )
+            parts = []
+            for exe, p in found_venv_processes:
+                children_count = children_counts.get(p["pid"], 0)
+                if children_count > 1:
+                    suffix = f" (+ {children_count} child processes)"
+                elif children_count:
+                    suffix = f" (+ {children_count} child process)"
+                else:
+                    suffix = ""
+                parts.append(
+                    f"{prefix}- PID {p['pid']}{suffix}: {exe} {shlex.join(p['cmdline'][1:])}"
+                )
+            self.console.print("\n".join(parts), overflow="ignore", crop=False, markup=False)
             if not self.options.ignore_running_venv_processes:
                 self.console.print(
                     "Nothing can be ran from the current virtual environment when updating Red."
