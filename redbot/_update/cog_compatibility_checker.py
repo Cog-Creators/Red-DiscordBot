@@ -93,7 +93,7 @@ class CompatibilityStatus(enum.Enum):
         return NotImplemented
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(kw_only=True)
 class CogCompatibilityInfo:
     name: str
     repo_name: str
@@ -141,7 +141,7 @@ class CogCompatibilityInfo:
 CogSupportDict = Dict[str, CogCompatibilityInfo]
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class CompatibilityResults(Mapping[str, CogCompatibilityInfo]):
     latest_version: Version
     interpreter_version: Version
@@ -287,7 +287,7 @@ class CompatibilityResults(Mapping[str, CogCompatibilityInfo]):
             )
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class CompatibilitySummary:
     instance_name: str
     before_update: CompatibilityResults
