@@ -63,15 +63,27 @@ def get_outdated_red_messages(pypi_version: str) -> Tuple[str, str]:
         f"[red]!!![/red]Version [cyan]{pypi_version}[/] is available, "
         f"but you're using [cyan]{red_version}[/][red]!!![/red]"
     )
+    update_docs = "https://docs.discord.red/en/stable/update_red.html"
+    try:
+        redbot_update_bin = redbot_update.find_redbot_update_bin()
+    except FileNotFoundError as exc:
+        # While this shouldn't happen in a venv-based install, it might for other cases (GH-6923)
+        # and there's no reason for us to outright crash during startup simply because someone
+        # steered away from our golden path.
+        log.warning("Could not find the redbot-update binary at %s.", exc)
+        outdated_red_message += _(
+            "\n\nPlease read the update docs at <{docs}> to learn how to update your bot."
+        ).format(docs=update_docs)
+        return outdated_red_message, rich_outdated_message
+
     extra_update = _(
         "\n\nWhile the following command should work in most scenarios as it is "
         "based on your current OS, environment, and Python version, "
         "**we highly recommend you to read the update docs at <{docs}> and "
         "make sure there is nothing else that "
         "needs to be done during the update.**"
-    ).format(docs="https://docs.discord.red/en/stable/update_red.html")
+    ).format(docs=update_docs)
 
-    redbot_update_bin = redbot_update.find_redbot_update_bin()
     is_windows = platform.system() == "Windows"
     update_command = f'"{redbot_update_bin}"' if is_windows else shlex.quote(redbot_update_bin)
     extra_update += _(
