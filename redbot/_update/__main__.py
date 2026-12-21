@@ -125,6 +125,13 @@ class _PythonInfoParamType(click.ParamType):
     " combine it with the --new-python-interpreter option to change Red's Python interpreter.",
 )
 @click.option(
+    "--ignore-running-venv-processes",
+    type=bool,
+    is_flag=True,
+    help="Allow the update process to proceed when there are other processes running"
+    " from the current virtual environment.",
+)
+@click.option(
     "--no-prompt",
     "interactive",
     type=bool,
@@ -170,6 +177,7 @@ def cli(
     new_python_interpreter: Optional[PythonInfo],
     update_cogs: Optional[bool],
     force_reinstall: bool,
+    ignore_running_venv_processes: bool,
     interactive: bool,
     logging_level: int,
     ignore_prefix: bool,
@@ -199,6 +207,7 @@ def cli(
             new_python_interpreter=new_python_interpreter,
             update_cogs=update_cogs,
             force_reinstall=force_reinstall,
+            ignore_running_venv_processes=ignore_running_venv_processes,
             interactive=interactive,
         )
         app = updater.Updater(options)
@@ -228,6 +237,8 @@ def cli(
         raise click.NoSuchOption("--no-prompt", ctx=ctx)
     elif force_reinstall:
         raise click.NoSuchOption("--force-reinstall", ctx=ctx)
+    elif ignore_running_venv_processes:
+        raise click.NoSuchOption("--ignore-running-venv-processes", ctx=ctx)
 
 
 cli.add_command(cmd.cog_compatibility.check_cog_compatibility)

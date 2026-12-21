@@ -2,14 +2,17 @@ import asyncio
 import dataclasses
 import json
 import os
+import shlex
 import shutil
 import sys
+import sysconfig
 import tarfile
 import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, NoReturn, Optional, Set
 
 import click
+import psutil
 from packaging.version import Version
 from python_discovery import PythonInfo
 from rich.markdown import Markdown
@@ -30,6 +33,60 @@ from .cog_compatibility_checker import CompatibilitySummary
 from .tui import ChangelogReaderApp, ChangelogReaderResult
 
 
+def _find_executable_in_path(
+    program_name: str, *, path: str, cwd: str, env: Dict[str, str]
+) -> str:
+    # This is more or less equivalent to shutil.which() but allows specifying the `cwd`
+    # that should be included in `path` on Windows.
+    # DEP-WARN: Once the minimum supported Python version is 3.12, we can switch to
+    # using shutil.which() combined with the NoDefaultCurrentDirectoryInExePath env var
+    # and prepend the right `cwd` to `path` ourselves.
+    paths = path.split(os.pathsep)
+    if sys.platform == "win32":
+        if cwd not in paths:
+            paths.insert(0, cwd)
+        pathext_source = env.get("PATHEXT") or ".COM;.EXE;.BAT;.CMD;.VBS;.JS;.WS;.MSC"
+        pathext = [ext for ext in pathext_source.split(os.pathsep) if ext]
+        if any(program_name.lower().endswith(ext.lower()) for ext in pathext):
+            files = [program_name]
+        else:
+            files = [program_name + ext for ext in pathext]
+    else:
+        files = [program_name]
+
+    for dir in paths:
+        for file in files:
+            name = os.path.normpath(
+                os.path.join(dir, file)
+                if os.path.isabs(dir)
+                else os.path.join(cwd, dir, program_name)
+            )
+            if (
+                os.path.exists(name)
+                and os.access(name, os.F_OK | os.X_OK)
+                and not os.path.isdir(name)
+            ):
+                return name
+    return ""
+
+
+def _get_executable_with_preserved_symlinks(proc_info: Dict[str, Any]) -> str:
+    cmdline = proc_info["cmdline"]
+    # note: cwd/environ could have changed since process was started if something called
+    # chdir()/assigned to environ but for our purposes, this is a good enough approximation.
+    cwd = proc_info["cwd"]
+    env = proc_info["environ"]
+    program_name = cmdline[0]
+    if not program_name:
+        return ""
+    if os.path.isabs(program_name):
+        return os.path.normpath(program_name)
+    if os.path.sep in program_name:
+        return os.path.normpath(os.path.join(cwd, program_name))
+    path = env.get("PATH")
+    return _find_executable_in_path(program_name, path=path, cwd=cwd, env=env) if path else ""
+
+
 @dataclasses.dataclass
 class UpdaterOptions:
     """Update options specified by the user."""
@@ -46,6 +103,7 @@ class UpdaterOptions:
     new_python_interpreter: Optional[PythonInfo]
     update_cogs: Optional[bool]
     force_reinstall: bool
+    ignore_running_venv_processes: bool
     interactive: bool
 
     @classmethod
@@ -68,6 +126,7 @@ class UpdaterOptions:
             ),
             update_cogs=data["update_cogs"],
             force_reinstall=data["force_reinstall"],
+            ignore_running_venv_processes=data["ignore_running_venv_processes"],
             interactive=data["interactive"],
         )
 
@@ -258,6 +317,7 @@ class Updater:
             )
 
         await self._show_changelog()
+        self._perform_sanity_checks()
         self._check_python_requires()
         if self.options.no_cog_compatibility_check:
             self.console.print(
@@ -355,6 +415,99 @@ class Updater:
                         "Could not find any version of Red that would not be a major update.",
                     )
                     raise SystemExit(1)
+
+    def _perform_sanity_checks(self) -> None:
+        venv_scripts_dir = sysconfig.get_path("scripts")
+        # The user might cd into venv's Scripts dir to just run ./redbot-update.exe from there.
+        # The problem is that we cannot move venvs subdirectories while we're in them
+        # so we should just provide user with a nice error message when that happens.
+        # Note that *technically* it's fine being cd-ed into venv, just not into its subdirs
+        # but there doesn't seem to be a good reason for allowing that.
+        cwd = Path.cwd()
+        venv_dir = Path(sys.prefix)
+        # DEP-WARN: replace this with Path.is_relative_to once we don't have to support Python 3.8
+        if venv_dir == cwd or venv_dir in cwd.parents:
+            msg = Text(
+                "Your current directory is within Red's venv, cannot continue."
+                " Use the cd command to navigate away and run redbot-update again"
+            )
+            commands_to_run = Text()
+            # 2 is the indent size we want to use for the commands to run
+            prefix = common.get_prefix_column_indent(common.ICON_SUCCESS)
+            try:
+                commands_to_run.append(f"{prefix}  cd {os.path.relpath(venv_dir.parent, cwd)}\n")
+            except ValueError:
+                msg.append(".")
+            else:
+                msg.append(":")
+                redbot_update_exe = os.path.join(
+                    venv_scripts_dir, f"redbot-update{sysconfig.get_config_var('EXE')}"
+                )
+                commands_to_run.append(f"{prefix}  {redbot_update_exe} {shlex.join(sys.argv[1:])}")
+            common.print_with_prefix_column(common.ICON_ERROR, msg)
+            if commands_to_run:
+                self.console.print(commands_to_run, overflow="ignore", crop=False)
+            raise SystemExit(2)
+
+        found_venv_processes = []
+        excluded_pids = (runner.get_runner_pid(), os.getppid(), os.getpid())
+        for p in psutil.process_iter(["pid", "ppid", "exe", "cmdline", "cwd", "environ"]):
+            if p.info["pid"] in excluded_pids:
+                continue
+            ppid = p.info["ppid"]
+            exe = p.info["exe"]
+            cmdline = p.info["cmdline"]
+            cwd = p.info["cwd"]
+            env = p.info["environ"]
+            if not all((ppid, exe, cmdline, cwd, env)) or not os.path.isabs(exe):
+                continue
+            exe = _get_executable_with_preserved_symlinks(p.info)
+            try:
+                if exe and os.path.samefile(os.path.dirname(exe), venv_scripts_dir):
+                    found_venv_processes.append((exe, p.info))
+            except OSError:
+                pass
+
+        children_counts = {p["pid"]: 0 for _, p in found_venv_processes}
+        for _, p in found_venv_processes:
+            ppid = p["ppid"]
+            if ppid in children_counts:
+                children_counts[ppid] += 1
+        found_venv_processes = [
+            t for t in found_venv_processes if t[1]["ppid"] not in children_counts
+        ]
+        if found_venv_processes:
+            icon = (
+                common.ICON_WARN
+                if self.options.ignore_running_venv_processes
+                else common.ICON_ERROR
+            )
+            prefix = common.get_prefix_column_indent(icon)
+            common.print_with_prefix_column(
+                icon,
+                "The following processes running from the current virtual environment"
+                " have been detected:",
+            )
+            parts = []
+            for exe, p in found_venv_processes:
+                children_count = children_counts.get(p["pid"], 0)
+                if children_count > 1:
+                    suffix = f" (+ {children_count} child processes)"
+                elif children_count:
+                    suffix = f" (+ {children_count} child process)"
+                else:
+                    suffix = ""
+                parts.append(
+                    f"{prefix}- PID {p['pid']}{suffix}: {exe} {shlex.join(p['cmdline'][1:])}"
+                )
+            self.console.print("\n".join(parts), overflow="ignore", crop=False, markup=False)
+            if not self.options.ignore_running_venv_processes:
+                self.console.print(
+                    "Nothing can be ran from the current virtual environment when updating Red."
+                    " Make sure to safely shut down all your instances with the [b]\\[p]shutdown[/]"
+                    " command before proceeding."
+                )
+                raise SystemExit(1)
 
     async def _show_changelog(self) -> None:
         with self.console.status("Fetching changelogs..."):
