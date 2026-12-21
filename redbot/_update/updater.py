@@ -33,6 +33,60 @@ from .cog_compatibility_checker import CompatibilitySummary
 from .tui import ChangelogReaderApp, ChangelogReaderResult
 
 
+def _find_executable_in_path(
+    program_name: str, *, path: str, cwd: str, env: Dict[str, str]
+) -> str:
+    # This is more or less equivalent to shutil.which() but allows specifying the `cwd`
+    # that should be included in `path` on Windows.
+    # DEP-WARN: Once the minimum supported Python version is 3.12, we can switch to
+    # using shutil.which() combined with the NoDefaultCurrentDirectoryInExePath env var
+    # and prepend the right `cwd` to `path` ourselves.
+    paths = path.split(os.pathsep)
+    if sys.platform == "win32":
+        if cwd not in paths:
+            paths.insert(0, cwd)
+        pathext_source = env.get("PATHEXT") or ".COM;.EXE;.BAT;.CMD;.VBS;.JS;.WS;.MSC"
+        pathext = [ext for ext in pathext_source.split(os.pathsep) if ext]
+        if any(program_name.lower().endswith(ext.lower()) for ext in pathext):
+            files = [program_name]
+        else:
+            files = [program_name + ext for ext in pathext]
+    else:
+        files = [program_name]
+
+    for dir in paths:
+        for file in files:
+            name = os.path.normpath(
+                os.path.join(dir, file)
+                if os.path.isabs(dir)
+                else os.path.join(cwd, dir, program_name)
+            )
+            if (
+                os.path.exists(name)
+                and os.access(name, os.F_OK | os.X_OK)
+                and not os.path.isdir(name)
+            ):
+                return name
+    return ""
+
+
+def _get_executable_with_preserved_symlinks(proc_info: Dict[str, Any]) -> str:
+    cmdline = proc_info["cmdline"]
+    # note: cwd/environ could have changed since process was started if something called
+    # chdir()/assigned to environ but for our purposes, this is a good enough approximation.
+    cwd = proc_info["cwd"]
+    env = proc_info["environ"]
+    program_name = cmdline[0]
+    if not program_name:
+        return ""
+    if os.path.isabs(program_name):
+        return os.path.normpath(program_name)
+    if os.path.sep in program_name:
+        return os.path.normpath(os.path.join(cwd, program_name))
+    path = env.get("PATH")
+    return _find_executable_in_path(program_name, path=path, cwd=cwd, env=env) if path else ""
+
+
 @dataclasses.dataclass
 class UpdaterOptions:
     """Update options specified by the user."""
@@ -397,17 +451,22 @@ class Updater:
 
         found_venv_processes = []
         excluded_pids = (runner.get_runner_pid(), os.getppid(), os.getpid())
-        for p in psutil.process_iter(["pid", "exe", "cmdline"]):
+        for p in psutil.process_iter(["pid", "exe", "cmdline", "cwd", "environ"]):
             if p.info["pid"] in excluded_pids:
                 continue
             exe = p.info["exe"]
-            if not exe or not os.path.isabs(exe):
+            cmdline = p.info["cmdline"]
+            cwd = p.info["cwd"]
+            env = p.info["environ"]
+            if not all((exe, cmdline, cwd, env)) or not os.path.isabs(exe):
                 continue
+            exe = _get_executable_with_preserved_symlinks(p.info)
             try:
-                if os.path.samefile(os.path.dirname(exe), venv_scripts_dir):
+                if exe and os.path.samefile(os.path.dirname(exe), venv_scripts_dir):
                     found_venv_processes.append(p.info)
             except OSError:
                 pass
+
         if found_venv_processes:
             icon = (
                 common.ICON_WARN
