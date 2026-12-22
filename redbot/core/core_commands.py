@@ -4810,7 +4810,19 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         **Arguments:**
         - `[message]` - The message to dm to the user.
         """
-        destination = self.bot.get_user(user_id)
+        try:
+            # create_dm() checks internal cache before making an API request
+            destination = await self.bot.create_dm(user_id)
+        except discord.HTTPException as exc:
+            if exc.code == 50007:
+                await ctx.send(_("You cannot send DMs to other bots."))
+            elif exc.code == 50033:
+                await ctx.send(_("A user with the provided ID could not be found."))
+            else:
+                await ctx.send(_("An unknown error occurred while trying to create a DM."))
+                log.error("An unknown error occurred while trying to create a DM.", exc_info=exc)
+            return
+
         if destination is None or destination.bot:
             await ctx.send(
                 _(
@@ -4824,31 +4836,31 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         prefixes = await ctx.bot.get_valid_prefixes()
         prefix = re.sub(rf"<@!?{ctx.me.id}>", f"@{ctx.me.name}".replace("\\", r"\\"), prefixes[0])
         description = _("Owner of {}").format(ctx.bot.user)
-        content = _("You can reply to this message with {}contact").format(prefix)
+        footer_text = _("You can reply to this message with {}contact").format(prefix)
+        content = embed = None
         if await ctx.embed_requested():
-            e = discord.Embed(colour=await ctx.embed_colour(), description=message)
-
-            e.set_footer(text=content)
-            e.set_author(name=description, icon_url=ctx.bot.user.display_avatar)
-
-            try:
-                await destination.send(embed=e)
-            except discord.HTTPException:
-                await ctx.send(
-                    _("Sorry, I couldn't deliver your message to {}").format(destination)
-                )
-            else:
-                await ctx.send(_("Message delivered to {}").format(destination))
+            embed = discord.Embed(colour=await ctx.embed_colour(), description=message)
+            embed.set_footer(text=footer_text)
+            embed.set_author(name=description, icon_url=ctx.bot.user.display_avatar)
         else:
             response = "{}\nMessage:\n\n{}".format(description, message)
-            try:
-                await destination.send("{}\n{}".format(box(response), content))
-            except discord.HTTPException:
-                await ctx.send(
-                    _("Sorry, I couldn't deliver your message to {}").format(destination)
-                )
+            content = f"{box(response)}\n{footer_text}"
+
+        try:
+            await destination.send(content, embed=embed)
+        except discord.HTTPException as exc:
+            if exc.code == 50278:
+                await ctx.send(_("You can only send messages to people I share a server with."))
             else:
-                await ctx.send(_("Message delivered to {}").format(destination))
+                await ctx.send(
+                    _("Sorry, I couldn't deliver your message to {recipient}").format(
+                        recipient=destination.recipient
+                    )
+                )
+        else:
+            await ctx.send(
+                _("Message delivered to {recipient}").format(recipient=destination.recipient)
+            )
 
     @commands.command(hidden=True)
     @commands.is_owner()
