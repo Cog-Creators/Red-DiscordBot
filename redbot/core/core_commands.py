@@ -398,6 +398,10 @@ def _dm_or_admin_or_permissions():
     return commands.check(predicate)
 
 
+def _has_members_intent():
+    return commands.check(lambda ctx: ctx.bot.intents.members)
+
+
 @i18n.cog_i18n(_)
 class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
     """
@@ -2661,6 +2665,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
     @bankset_prune.command(name="server", aliases=["guild", "local"])
     @commands.guild_only()
     @commands.guildowner()
+    @_has_members_intent()
     async def bankset_prune_local(self, ctx, confirmation: bool = False):
         """Prune bank accounts for users no longer in the server.
 
@@ -2694,6 +2699,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
 
     @bankset_prune.command(name="global")
     @commands.is_owner()
+    @_has_members_intent()
     async def bankset_prune_global(self, ctx, confirmation: bool = False):
         """Prune bank accounts for users who no longer share a server with the bot.
 
