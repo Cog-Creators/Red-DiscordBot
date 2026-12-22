@@ -994,6 +994,15 @@ async def create_case(
     if isinstance(channel, discord.PartialMessageable):
         raise TypeError("Can't use PartialMessageable as the channel for a modlog case.")
 
+    # Resolve user objects if possible. The target user is fetched with get_or_fetch_user()
+    # because it's not uncommon for the target user to not be a member and ideally,
+    # we still want to get their last known username in such case.
+    if not isinstance(user, discord.abc.User):
+        try:
+            user = await bot.get_or_fetch_user(user_id)
+        except discord.HTTPException:
+            pass
+
     parent_channel_id = channel.parent_id if isinstance(channel, discord.Thread) else None
 
     async with _config.guild(guild).latest_case_number.get_lock():
