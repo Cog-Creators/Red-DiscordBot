@@ -534,7 +534,9 @@ class KickBanMixin(MixinMeta):
         # If guild isn't chunked, we might possibly be missing the member from cache,
         # so we need to make sure that isn't the case by querying the user IDs for such guilds.
         while to_query:
-            queried_members = await guild.query_members(user_ids=to_query[:100], limit=100)
+            queried_members = await guild.query_members(
+                user_ids=to_query[:100], limit=100, cache=False
+            )
             members.update((member.id, member) for member in queried_members)
             to_query = to_query[100:]
 
