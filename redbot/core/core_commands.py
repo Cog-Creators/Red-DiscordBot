@@ -4929,11 +4929,11 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         # This is done to allow the bot owner to diagnose a command
         # while not being a part of the server.
         if isinstance(member, discord.User):
-            maybe_member = channel.guild.get_member(member.id)
-            if maybe_member is None:
+            try:
+                member = await self.bot.get_or_fetch_member(channel.guild, member.id)
+            except discord.NotFound:
                 await ctx.send(_("The given user is not a member of the diagnosed server."))
                 return
-            member = maybe_member
 
         if not can_user_send_messages_in(member, channel):
             # Let's make Flame happy here
