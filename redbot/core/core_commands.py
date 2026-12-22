@@ -5753,7 +5753,20 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         ai_ids = await ctx.bot._config.guild(ctx.guild).autoimmune_ids()
 
         roles = {r.name for r in ctx.guild.roles if r.id in ai_ids}
-        members = {str(m) for m in ctx.guild.members if m.id in ai_ids}
+        if ctx.bot.intents.members:
+            members = {str(m) for m in ctx.guild.members if m.id in ai_ids}
+        else:
+            to_query = [id_ for id_ in ai_ids if ctx.guild.get_role(id_) is None]
+            members = set()
+            while to_query:
+                user_ids = to_query[:100]
+                members |= {
+                    str(m)
+                    for m in await ctx.guild.query_members(
+                        user_ids=user_ids, limit=100, cache=False
+                    )
+                }
+                to_query = to_query[100:]
 
         output = ""
         if roles:
