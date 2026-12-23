@@ -517,6 +517,8 @@ async def bank_prune(bot: Red, guild: discord.Guild = None, user_id: int = None)
         If supplied this will prune only this user's bank account
         otherwise it will prune all invalid users from the bank.
 
+        This cannot be set to ``None`` when the bot has `discord.Intents.members` disabled.
+
     Raises
     ------
     BankPruneError
