@@ -3,6 +3,7 @@ from typing import List, Tuple, cast
 
 import discord
 from redbot.core import commands, i18n
+from redbot.core.utils._internal_utils import UpdatedMemberConverter
 from redbot.core.utils.chat_formatting import bold, pagify
 from redbot.core.utils.common_filters import (
     filter_invites,
@@ -34,7 +35,9 @@ class ModInfo(MixinMeta):
     @commands.guild_only()
     @commands.bot_has_permissions(manage_nicknames=True)
     @commands.admin_or_permissions(manage_nicknames=True)
-    async def rename(self, ctx: commands.Context, member: discord.Member, *, nickname: str = ""):
+    async def rename(
+        self, ctx: commands.Context, member: UpdatedMemberConverter, *, nickname: str = ""
+    ):
         """Change a member's server nickname.
 
         Leaving the nickname argument empty will remove it.
@@ -172,7 +175,7 @@ class ModInfo(MixinMeta):
     @commands.command()
     @commands.guild_only()
     @commands.bot_has_permissions(embed_links=True)
-    async def userinfo(self, ctx, *, member: discord.Member = None):
+    async def userinfo(self, ctx, *, member: UpdatedMemberConverter = commands.Author):
         """Show information about a member.
 
         This includes fields for status, discord join date, server
@@ -183,9 +186,6 @@ class ModInfo(MixinMeta):
         """
         author = ctx.author
         guild = ctx.guild
-
-        if not member:
-            member = author
 
         #  A special case for a special someone :^)
         special_date = datetime.datetime(2016, 1, 10, 6, 8, 4, 443000, datetime.timezone.utc)

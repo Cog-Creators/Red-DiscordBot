@@ -10,6 +10,7 @@ import discord
 from redbot.core.bot import Red
 from redbot.core import commands, i18n, modlog, Config
 from redbot.core.utils import AsyncIter, bounded_gather, can_user_react_in
+from redbot.core.utils._internal_utils import UpdatedMemberConverter
 from redbot.core.utils.chat_formatting import (
     bold,
     humanize_timedelta,
@@ -1174,7 +1175,7 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
     async def timeout(
         self,
         ctx: commands.Context,
-        users: commands.Greedy[discord.Member],
+        users: commands.Greedy[UpdatedMemberConverter],
         *,
         time_and_reason: MuteTime = {},
     ):
@@ -1256,7 +1257,7 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
     async def mute(
         self,
         ctx: commands.Context,
-        users: commands.Greedy[discord.Member],
+        users: commands.Greedy[UpdatedMemberConverter],
         *,
         time_and_reason: MuteTime = {},
     ):
@@ -1411,7 +1412,7 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
     async def channel_mute(
         self,
         ctx: commands.Context,
-        users: commands.Greedy[discord.Member],
+        users: commands.Greedy[UpdatedMemberConverter],
         *,
         time_and_reason: MuteTime = {},
     ):

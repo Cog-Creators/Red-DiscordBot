@@ -18,6 +18,7 @@ from redbot.core.bot import Red
 from redbot.core.commands import UserInputOptional, RawUserIdConverter
 from redbot.core.i18n import Translator, cog_i18n
 from redbot.core.utils import AsyncIter
+from redbot.core.utils._internal_utils import UpdatedMemberConverter
 from redbot.core.utils.chat_formatting import box, pagify, warning
 from redbot.core.utils.views import ConfirmView
 from redbot.core.utils.menus import menu
@@ -398,7 +399,7 @@ class Warnings(commands.Cog):
     async def warn(
         self,
         ctx: commands.Context,
-        user: Union[discord.Member, RawUserIdConverter],
+        user: Union[UpdatedMemberConverter, RawUserIdConverter],
         points: UserInputOptional[int] = 1,
         *,
         reason: str,

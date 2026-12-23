@@ -4226,13 +4226,12 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         """
         guild = ctx.guild if server is None else server
         if not await ctx.bot.is_owner(ctx.author):
-            try:
-                author = (
-                    ctx.author
-                    if server is None
-                    else await ctx.bot.get_or_fetch_member(guild, ctx.author.id)
-                )
-            except discord.NotFound:
+            author = (
+                ctx.author
+                if server is None
+                else await ctx.bot._get_or_fetch_updated_member(guild, ctx.author.id)
+            )
+            if author is None:
                 await ctx.send(_("You do not appear to be a member of the specified server."))
                 return
 
