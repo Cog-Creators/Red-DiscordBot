@@ -527,9 +527,12 @@ class KickBanMixin(MixinMeta):
         members: Dict[int, discord.Member] = {}
         to_query: List[int] = []
 
+        # We have to assume cached member's roles are stale when members intent is disabled
+        always_query = not self.bot.intents.members
         for user_id in user_ids:
-            member = guild.get_member(user_id)
-            if member is not None:
+            if always_query:
+                to_query.append(user_id)
+            elif (member := guild.get_member(user_id)) is not None:
                 members[user_id] = member
             elif not guild.chunked:
                 to_query.append(user_id)
