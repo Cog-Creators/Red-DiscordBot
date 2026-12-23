@@ -2004,6 +2004,12 @@ class Red(
 
         This will return ``False`` in direct messages.
 
+        .. note::
+
+            When ``to_check`` is a `discord.Member` object and `discord.Intents.members` is
+            disabled, you need to make sure that this object is up-to-date (e.g. not taken
+            from `discord.Guild.get_member` or `discord.Member` converter).
+
         Parameters
         ----------
         to_check : `discord.Message` or `commands.Context` or `discord.abc.User` or `discord.Role`
