@@ -590,10 +590,20 @@ async def get_leaderboard(positions: int = None, guild: discord.Guild = None) ->
     if await is_global():
         raw_accounts = await _config.all_users()
         if guild is not None:
-            tmp = raw_accounts.copy()
-            for acc in tmp:
+            to_query = []
+            for acc in raw_accounts:
                 if not guild.get_member(acc):
-                    del raw_accounts[acc]
+                    to_query.append(acc)
+            while to_query:
+                user_ids = to_query[:100]
+                found_members = {
+                    m.id
+                    for m in await guild.query_members(user_ids=user_ids, limit=100, cache=False)
+                }
+                for uid in user_ids:
+                    if uid not in found_members:
+                        del raw_accounts[acc]
+                to_query = to_query[100:]
     else:
         if guild is None:
             raise TypeError("Expected a guild, got NoneType object instead!")
