@@ -8,6 +8,7 @@ import discord
 from redbot.core import commands, i18n, modlog
 from redbot.core.commands import RawUserIdConverter
 from redbot.core.utils import AsyncIter
+from redbot.core.utils._internal_utils import UpdatedMemberConverter
 from redbot.core.utils.chat_formatting import (
     pagify,
     humanize_number,
@@ -309,7 +310,9 @@ class KickBanMixin(MixinMeta):
     @commands.guild_only()
     @commands.bot_has_permissions(kick_members=True)
     @commands.admin_or_permissions(kick_members=True)
-    async def kick(self, ctx: commands.Context, member: discord.Member, *, reason: str = None):
+    async def kick(
+        self, ctx: commands.Context, member: UpdatedMemberConverter, *, reason: str = None
+    ):
         """
         Kick a user.
 
@@ -396,7 +399,7 @@ class KickBanMixin(MixinMeta):
     async def ban(
         self,
         ctx: commands.Context,
-        user: Union[discord.Member, RawUserIdConverter],
+        user: Union[UpdatedMemberConverter, RawUserIdConverter],
         days: Optional[int] = None,
         *,
         reason: str = None,
@@ -619,7 +622,7 @@ class KickBanMixin(MixinMeta):
     async def tempban(
         self,
         ctx: commands.Context,
-        member: Union[discord.Member, RawUserIdConverter],
+        member: Union[UpdatedMemberConverter, RawUserIdConverter],
         duration: Optional[commands.TimedeltaConverter] = None,
         days: Optional[int] = None,
         *,
@@ -778,7 +781,9 @@ class KickBanMixin(MixinMeta):
     @commands.guild_only()
     @commands.bot_has_permissions(ban_members=True)
     @commands.admin_or_permissions(ban_members=True)
-    async def softban(self, ctx: commands.Context, member: discord.Member, *, reason: str = None):
+    async def softban(
+        self, ctx: commands.Context, member: UpdatedMemberConverter, *, reason: str = None
+    ):
         """Kick a user and delete 1 day's worth of their messages."""
         guild = ctx.guild
         author = ctx.author
@@ -871,7 +876,7 @@ class KickBanMixin(MixinMeta):
     @commands.guild_only()
     @commands.mod_or_permissions(move_members=True)
     async def voicekick(
-        self, ctx: commands.Context, member: discord.Member, *, reason: str = None
+        self, ctx: commands.Context, member: UpdatedMemberConverter, *, reason: str = None
     ):
         """Kick a member from a voice channel."""
         if reason is None and await self.config.guild(ctx.guild).require_reason():
