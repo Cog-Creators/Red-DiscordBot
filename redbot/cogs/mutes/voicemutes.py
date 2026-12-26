@@ -12,7 +12,7 @@ from redbot.core.utils.chat_formatting import (
 )
 from redbot.core.utils.mod import get_audit_reason
 
-from .converters import MuteTime
+from .converters import MentionOrIdMember, MuteTime
 
 _ = i18n.Translator("Mutes", __file__)
 
@@ -63,25 +63,46 @@ class VoiceMutes(MixinMeta):
             )
         return True, None
 
-    @commands.command(name="voicemute", usage="<users...> [reason]")
+    @commands.command(name="voicemute", usage="<user> [time_and_reason]")
     @commands.guild_only()
     async def voice_mute(
         self,
         ctx: commands.Context,
-        users: commands.Greedy[discord.Member],
+        user: discord.Member,
         *,
         time_and_reason: MuteTime = {},
     ):
         """Mute a user in their current voice channel.
 
-        `<users...>` is a space separated list of usernames, ID's, or mentions.
+        `<user>` is a username, ID, or mention.
         `[time_and_reason]` is the time to mute for and reason. Time is
         any valid time length such as `30 minutes` or `2 days`. If nothing
         is provided the mute will use the set default time or indefinite if not set.
 
         Examples:
-        `[p]voicemute @member1 @member2 spam 5 hours`
+        `[p]voicemute @member1 spam 5 hours`
         `[p]voicemute @member1 3 days`"""
+        await ctx.invoke(self.mass_voice_mute, users=[user], time_and_reason=time_and_reason)
+
+    @commands.command(name="massvoicemute", usage="<users...> [time_and_reason]")
+    @commands.guild_only()
+    async def mass_voice_mute(
+        self,
+        ctx: commands.Context,
+        users: commands.Greedy[MentionOrIdMember],
+        *,
+        time_and_reason: MuteTime = {},
+    ):
+        """Mass mute users in their current voice channel.
+
+        `<users...>` is a space separated list of user mentions or IDs.
+        `[time_and_reason]` is the time to mute for and reason. Time is
+        any valid time length such as `30 minutes` or `2 days`. If nothing
+        is provided the mute will use the set default time or indefinite if not set.
+
+        Examples:
+        `[p]massvoicemute @member1 @member2 spam 5 hours`
+        `[p]massvoicemute @member1 3 days`"""
         if not users:
             return await ctx.send_help()
         if ctx.me in users:
@@ -165,18 +186,33 @@ class VoiceMutes(MixinMeta):
                 msg += f"{user}: {issue}\n"
             await ctx.send_interactive(pagify(msg))
 
-    @commands.command(name="voiceunmute", usage="<users...> [reason]")
+    @commands.command(name="voiceunmute", usage="<user> [reason]")
     @commands.guild_only()
     async def unmute_voice(
         self,
         ctx: commands.Context,
-        users: commands.Greedy[discord.Member],
+        user: discord.Member,
         *,
         reason: Optional[str] = None,
     ):
         """Unmute a user in their current voice channel.
 
-        `<users...>` is a space separated list of usernames, ID's, or mentions.
+        `<user>` is a username, ID, or mention.
+        `[reason]` is the reason for the unmute."""
+        await ctx.invoke(self.mass_unmute_voice, users=[user], reason=reason)
+
+    @commands.command(name="massvoiceunmute", usage="<users...> [reason]")
+    @commands.guild_only()
+    async def mass_unmute_voice(
+        self,
+        ctx: commands.Context,
+        users: commands.Greedy[MentionOrIdMember],
+        *,
+        reason: Optional[str] = None,
+    ):
+        """Mass unmute users in their current voice channel.
+
+        `<users...>` is a space separated list of user mentions or IDs.
         `[reason]` is the reason for the unmute."""
         if not users:
             return await ctx.send_help()

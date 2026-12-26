@@ -22,7 +22,7 @@ from redbot.core.utils.menus import start_adding_reactions
 from redbot.core.utils.views import SimpleMenu
 from redbot.core.utils.predicates import MessagePredicate, ReactionPredicate
 
-from .converters import MuteTime
+from .converters import MentionOrIdMember, MuteTime
 from .models import ChannelMuteResponse, MuteResponse
 from .voicemutes import VoiceMutes
 
@@ -1167,27 +1167,52 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
             return
         await ctx.maybe_send_embed(_("There are no mutes on this server right now."))
 
-    @commands.command(usage="<users...> [time_and_reason]")
+    @commands.command(usage="<user> [time_and_reason]")
     @commands.guild_only()
     @commands.mod_or_permissions(moderate_members=True)
     @commands.bot_has_permissions(moderate_members=True)
     async def timeout(
         self,
         ctx: commands.Context,
-        users: commands.Greedy[discord.Member],
+        user: discord.Member,
         *,
         time_and_reason: MuteTime = {},
     ):
-        """Timeout users.
+        """Timeout a user.
 
-        `<users...>` is a space separated list of usernames, ID's, or mentions.
+        `<user>` is a username, ID, or mention.
         `[time_and_reason]` is the time to timeout for and reason. Time is
         any valid time length such as `30 minutes` or `2 days`. If nothing
         is provided the timeout will use the set default time or give an error if not set.
 
         Examples:
-        `[p]timeout @member1 @member2 spam 5 hours`
+        `[p]timeout @member1 spam 5 hours`
         `[p]timeout @member1 3 days`
+
+        """
+        await ctx.invoke(self.mass_timeout, users=[user], time_and_reason=time_and_reason)
+
+    @commands.command(name="masstimeout", usage="<users...> [time_and_reason]")
+    @commands.guild_only()
+    @commands.mod_or_permissions(moderate_members=True)
+    @commands.bot_has_permissions(moderate_members=True)
+    async def mass_timeout(
+        self,
+        ctx: commands.Context,
+        users: commands.Greedy[MentionOrIdMember],
+        *,
+        time_and_reason: MuteTime = {},
+    ):
+        """Mass timeout users.
+
+        `<users...>` is a space separated list of user mentions or IDs.
+        `[time_and_reason]` is the time to timeout for and reason. Time is
+        any valid time length such as `30 minutes` or `2 days`. If nothing
+        is provided the timeout will use the set default time or give an error if not set.
+
+        Examples:
+        `[p]masstimeout @member1 @member2 spam 5 hours`
+        `[p]masstimeout @member1 3 days`
 
         """
         if not users:
@@ -1250,26 +1275,50 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
         if issues_list:
             await self.handle_issues(ctx, issues_list)
 
-    @commands.command(usage="<users...> [time_and_reason]")
+    @commands.command(usage="<user> [time_and_reason]")
     @commands.guild_only()
     @commands.mod_or_permissions(manage_roles=True, moderate_members=True)
     async def mute(
         self,
         ctx: commands.Context,
-        users: commands.Greedy[discord.Member],
+        user: discord.Member,
         *,
         time_and_reason: MuteTime = {},
     ):
-        """Mute users.
+        """Mute a user.
 
-        `<users...>` is a space separated list of usernames, ID's, or mentions.
+        `<user>` is a username, ID, or mention.
         `[time_and_reason]` is the time to mute for and reason. Time is
         any valid time length such as `30 minutes` or `2 days`. If nothing
         is provided the mute will use the set default time or indefinite if not set.
 
         Examples:
-        `[p]mute @member1 @member2 spam 5 hours`
+        `[p]mute @member1 spam 5 hours`
         `[p]mute @member1 3 days`
+
+        """
+        await ctx.invoke(self.mass_mute, users=[user], time_and_reason=time_and_reason)
+
+    @commands.command(name="massmute", usage="<users...> [time_and_reason]")
+    @commands.guild_only()
+    @commands.mod_or_permissions(manage_roles=True, moderate_members=True)
+    async def mass_mute(
+        self,
+        ctx: commands.Context,
+        users: commands.Greedy[MentionOrIdMember],
+        *,
+        time_and_reason: MuteTime = {},
+    ):
+        """Mass mute users.
+
+        `<users...>` is a space separated list of user mentions or IDs.
+        `[time_and_reason]` is the time to mute for and reason. Time is
+        any valid time length such as `30 minutes` or `2 days`. If nothing
+        is provided the mute will use the set default time or indefinite if not set.
+
+        Examples:
+        `[p]massmute @member1 @member2 spam 5 hours`
+        `[p]massmute @member1 3 days`
 
         """
         if not users:
@@ -1404,27 +1453,52 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
             await ctx.send_interactive(resp)
 
     @commands.command(
-        name="mutechannel", aliases=["channelmute"], usage="<users...> [time_and_reason]"
+        name="mutechannel", aliases=["channelmute"], usage="<user> [time_and_reason]"
     )
     @commands.mod_or_permissions(manage_roles=True)
     @commands.bot_has_guild_permissions(manage_permissions=True)
     async def channel_mute(
         self,
         ctx: commands.Context,
-        users: commands.Greedy[discord.Member],
+        user: discord.Member,
         *,
         time_and_reason: MuteTime = {},
     ):
         """Mute a user in the current text channel (or in the parent of the current thread).
 
-        `<users...>` is a space separated list of usernames, ID's, or mentions.
+        `<user>` is a username, ID, or mention.
         `[time_and_reason]` is the time to mute for and reason. Time is
         any valid time length such as `30 minutes` or `2 days`. If nothing
         is provided the mute will use the set default time or indefinite if not set.
 
         Examples:
-        `[p]mutechannel @member1 @member2 spam 5 hours`
+        `[p]mutechannel @member1 spam 5 hours`
         `[p]mutechannel @member1 3 days`
+        """
+        await ctx.invoke(self.mass_channel_mute, users=[user], time_and_reason=time_and_reason)
+
+    @commands.command(
+        name="massmutechannel", aliases=["masschannelmute"], usage="<users...> [time_and_reason]"
+    )
+    @commands.mod_or_permissions(manage_roles=True)
+    @commands.bot_has_guild_permissions(manage_permissions=True)
+    async def mass_channel_mute(
+        self,
+        ctx: commands.Context,
+        users: commands.Greedy[MentionOrIdMember],
+        *,
+        time_and_reason: MuteTime = {},
+    ):
+        """Mass mute users in the current text channel (or in the parent of the current thread).
+
+        `<users...>` is a space separated list of user mentions or IDs.
+        `[time_and_reason]` is the time to mute for and reason. Time is
+        any valid time length such as `30 minutes` or `2 days`. If nothing
+        is provided the mute will use the set default time or indefinite if not set.
+
+        Examples:
+        `[p]massmutechannel @member1 @member2 spam 5 hours`
+        `[p]massmutechannel @member1 3 days`
         """
         if not users:
             return await ctx.send_help()
@@ -1502,19 +1576,36 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
                 msg += f"- `{issue.user}`: {issue.reason}\n"
             await ctx.send_interactive(pagify(msg))
 
-    @commands.command(usage="<users...> [reason]")
+    @commands.command(usage="<user> [reason]")
     @commands.guild_only()
     @commands.mod_or_permissions(manage_roles=True)
     async def unmute(
         self,
         ctx: commands.Context,
-        users: commands.Greedy[discord.Member],
+        user: discord.Member,
         *,
         reason: Optional[str] = None,
     ):
-        """Unmute users.
+        """Unmute a user.
 
-        `<users...>` is a space separated list of usernames, ID's, or mentions.
+        `<user>` is a username, ID, or mention.
+        `[reason]` is the reason for the unmute.
+        """
+        await ctx.invoke(self.mass_unmute, users=[user], reason=reason)
+
+    @commands.command(name="massunmute", usage="<users...> [reason]")
+    @commands.guild_only()
+    @commands.mod_or_permissions(manage_roles=True)
+    async def mass_unmute(
+        self,
+        ctx: commands.Context,
+        users: commands.Greedy[MentionOrIdMember],
+        *,
+        reason: Optional[str] = None,
+    ):
+        """Mass unmute users.
+
+        `<users...>` is a space separated list of user mentions or IDs.
         `[reason]` is the reason for the unmute.
         """
         if not users:
@@ -1574,19 +1665,36 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
         if issue_list:
             await self.handle_issues(ctx, issue_list)
 
-    @commands.command(usage="<users...> [reason]", hidden=True)
+    @commands.command(usage="<user> [reason]", hidden=True)
     @commands.guild_only()
     @commands.mod_or_permissions(manage_roles=True)
     async def forceunmute(
         self,
         ctx: commands.Context,
-        users: commands.Greedy[discord.Member],
+        user: discord.Member,
         *,
         reason: Optional[str] = None,
     ):
-        """Force Unmute users who have had channel overwrite mutes in every channel.
+        """Force unmute a user who has had channel overwrite mutes in every channel.
 
-        `<users...>` is a space separated list of usernames, ID's, or mentions.
+        `<user>` is a username, ID, or mention.
+        `[reason]` is the reason for the unmute.
+        """
+        await ctx.invoke(self.mass_forceunmute, users=[user], reason=reason)
+
+    @commands.command(name="massforceunmute", usage="<users...> [reason]", hidden=True)
+    @commands.guild_only()
+    @commands.mod_or_permissions(manage_roles=True)
+    async def mass_forceunmute(
+        self,
+        ctx: commands.Context,
+        users: commands.Greedy[MentionOrIdMember],
+        *,
+        reason: Optional[str] = None,
+    ):
+        """Mass force unmute users who have had channel overwrite mutes in every channel.
+
+        `<users...>` is a space separated list of user mentions or IDs.
         `[reason]` is the reason for the unmute.
         """
         if not users:
@@ -1649,18 +1757,37 @@ class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
             await self.handle_issues(ctx, issue_list)
 
     @commands.mod_or_permissions(manage_roles=True)
-    @commands.command(name="unmutechannel", aliases=["channelunmute"], usage="<users...> [reason]")
     @commands.bot_has_guild_permissions(manage_permissions=True)
+    @commands.command(name="unmutechannel", aliases=["channelunmute"], usage="<user> [reason]")
     async def unmute_channel(
         self,
         ctx: commands.Context,
-        users: commands.Greedy[discord.Member],
+        user: discord.Member,
         *,
         reason: Optional[str] = None,
     ):
         """Unmute a user in this channel (or in the parent of this thread).
 
-        `<users...>` is a space separated list of usernames, ID's, or mentions.
+        `<user>` is a username, ID, or mention.
+        `[reason]` is the reason for the unmute.
+        """
+        await ctx.invoke(self.mass_unmute_channel, users=[user], reason=reason)
+
+    @commands.mod_or_permissions(manage_roles=True)
+    @commands.bot_has_guild_permissions(manage_permissions=True)
+    @commands.command(
+        name="massunmutechannel", aliases=["masschannelunmute"], usage="<users...> [reason]"
+    )
+    async def mass_unmute_channel(
+        self,
+        ctx: commands.Context,
+        users: commands.Greedy[MentionOrIdMember],
+        *,
+        reason: Optional[str] = None,
+    ):
+        """Mass unmute users in this channel (or in the parent of this thread).
+
+        `<users...>` is a space separated list of user mentions or IDs.
         `[reason]` is the reason for the unmute.
         """
         if not users:
