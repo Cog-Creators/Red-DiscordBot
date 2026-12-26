@@ -11,7 +11,7 @@ _ = Translator("Warnings", __file__)
 
 
 async def warning_points_add_check(
-    config: Config, ctx: commands.Context, user: discord.Member, points: int
+    config: Config, ctx: commands.Context, user: discord.Member, points: int, reason: str
 ):
     """Handles any action that needs to be taken or not based on the points"""
     guild = ctx.guild
@@ -26,11 +26,11 @@ async def warning_points_add_check(
                 act = a
                 break
     if act and act["exceed_command"] is not None:  # some action needs to be taken
-        await create_and_invoke_context(ctx, act["exceed_command"], user)
+        await create_and_invoke_context(ctx, act["exceed_command"], user, reason)
 
 
 async def warning_points_remove_check(
-    config: Config, ctx: commands.Context, user: discord.Member, points: int
+    config: Config, ctx: commands.Context, user: discord.Member, points: int, reason: str
 ):
     guild = ctx.guild
     guild_settings = config.guild(guild)
@@ -42,14 +42,14 @@ async def warning_points_remove_check(
             else:
                 break
     if act and act["drop_command"] is not None:  # some action needs to be taken
-        await create_and_invoke_context(ctx, act["drop_command"], user)
+        await create_and_invoke_context(ctx, act["drop_command"], user, reason)
 
 
 async def create_and_invoke_context(
-    realctx: commands.Context, command_str: str, user: discord.Member
+    realctx: commands.Context, command_str: str, user: discord.Member, reason: str
 ):
     m = copy(realctx.message)
-    m.content = command_str.format(user=user.mention, prefix=realctx.prefix)
+    m.content = command_str.format(user=user.mention, prefix=realctx.prefix, reason=reason)
     fctx = await realctx.bot.get_context(m, cls=commands.Context)
     try:
         await realctx.bot.invoke(fctx)
@@ -90,7 +90,8 @@ async def get_command_for_exceeded_points(ctx: commands.Context):
             "this action to occur.**\n**If you do not wish to have a command run, enter** "
             "`none`.\n\nEnter it exactly as you would if you were "
             "actually trying to run the command, except don't put a prefix and "
-            "use `{user}` in place of any user/member arguments\n\n"
+            "use `{user}` in place of any user/member arguments and `{reason}` in place of "
+            "the reason of the warning\n\n"
             "WARNING: The command entered will be run without regard to checks or cooldowns. "
             "Commands requiring bot owner are not allowed for security reasons.\n\n"
             "Please wait 15 seconds before entering your response."
@@ -134,7 +135,8 @@ async def get_command_for_dropping_points(ctx: commands.Context):
             "exceeded the action's point value.\n**If you do not wish to have a command run "
             "on dropping points, enter** `none`.\n\nEnter it exactly as you would "
             "if you were actually trying to run the command, except don't put a prefix "
-            "and use `{user}` in place of any user/member arguments\n\n"
+            "and use `{user}` in place of any user/member arguments and `{reason}` in place "
+            "of the reason for removing the warning\n\n"
             "WARNING: The command entered will be run without regard to checks or cooldowns. "
             "Commands requiring bot owner are not allowed for security reasons.\n\n"
             "Please wait 15 seconds before entering your response."

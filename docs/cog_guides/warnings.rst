@@ -172,6 +172,11 @@ Create an automated action.
 
 Duplicate action names are not allowed.
 
+In the commands of the action, ``{user}`` is replaced with the
+warned member and ``{reason}`` with the reason of the warning.
+When the action is lifted, ``{reason}`` is the reason given to
+``[p]unwarn``, if any.
+
 **Arguments**
 
 * ``<name>``: The name of the action.
