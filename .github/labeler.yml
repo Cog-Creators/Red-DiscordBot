@@ -122,6 +122,8 @@
   - redbot/cogs/warnings/*
   # Docs
   - docs/cog_guides/warnings.rst
+  # Tests
+  - tests/cogs/test_warnings.py
 
 
 "Category: Core - API - Audio": []  # potential future feature
