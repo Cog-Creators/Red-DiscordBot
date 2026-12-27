@@ -6,6 +6,7 @@ from typing import Optional, TypedDict
 from datetime import timedelta, datetime, timezone
 from typing_extensions import Annotated
 
+import discord
 from discord.ext.commands.converter import Converter
 from redbot.core import commands
 from redbot.core import i18n
@@ -77,3 +78,24 @@ class _MuteTimeConverter(Converter):
 
 
 MuteTime = Annotated[_MuteTime, _MuteTimeConverter]
+
+
+class _MentionOrIdMember(commands.MemberConverter):
+    """Member converter that only accepts a user mention or a user ID.
+
+    This is used for the commands that accept multiple users, to prevent the beginning of
+    the reason from being treated as a username (or nickname) of a member.
+    """
+
+    _MENTION_OR_ID_RE = re.compile(r"(?:<@!?)?([0-9]{15,20})>?$")
+
+    async def convert(self, ctx: commands.Context, argument: str) -> discord.Member:
+        match = self._MENTION_OR_ID_RE.match(argument)
+        if match is None:
+            raise commands.BadArgument(
+                _('Member "{argument}" not found.').format(argument=argument)
+            )
+        return await super().convert(ctx, match.group(1))
+
+
+MentionOrIdMember = Annotated[discord.Member, _MentionOrIdMember]
