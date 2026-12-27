@@ -60,7 +60,7 @@ def driver(tmpdir_factory):
 
     rand = str(uuid.uuid4())
     path = Path(str(tmpdir_factory.mktemp(rand)))
-    return _drivers.get_driver("PyTest", str(random.randint(1, 999999)), data_path_override=path)
+    return _drivers.get_driver("PyTest", rand, data_path_override=path)
 
 
 @pytest.fixture()
