@@ -34,7 +34,10 @@ from discord.utils import maybe_coroutine
 from redbot.core import commands
 from redbot.core.errors import CogLoadError
 from redbot.core.i18n import Translator
-from redbot.core.utils._internal_utils import PRIVILEGED_INTENTS as _PRIVILEGED_INTENTS
+from redbot.core.utils._internal_utils import (
+    PRIVILEGED_INTENTS as _PRIVILEGED_INTENTS,
+    iscoroutinefunction,
+)
 from redbot.core.utils.chat_formatting import humanize_list
 
 _ = Translator(__name__, __file__)
@@ -99,11 +102,11 @@ class AsyncFilter(AsyncIterator[_T], Awaitable[List[_T]]):  # pylint: disable=du
 
         # We assign the generator strategy based on the arguments' types
         if isinstance(iterable, AsyncIterable):
-            if asyncio.iscoroutinefunction(func):
+            if iscoroutinefunction(func):
                 self.__generator_instance = self.__async_generator_async_pred()
             else:
                 self.__generator_instance = self.__async_generator_sync_pred()
-        elif asyncio.iscoroutinefunction(func):
+        elif iscoroutinefunction(func):
             self.__generator_instance = self.__sync_generator_async_pred()
         else:
             raise TypeError("Must be either an async predicate, an async iterable, or both.")

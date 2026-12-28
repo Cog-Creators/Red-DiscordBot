@@ -75,7 +75,7 @@ class HelpMenuSetting(Enum):
     selectonly = 4
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class HelpSettings:
     """
     A representation of help settings.
