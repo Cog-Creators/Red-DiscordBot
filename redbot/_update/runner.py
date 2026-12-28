@@ -115,5 +115,9 @@ def make_exec_request(
     make_request(request)
 
 
+def get_runner_pid() -> int:
+    return int(os.environ[common.RUNNER_PID_ENV_VAR])
+
+
 def get_wrapper_executable() -> Path:
     return Path(os.environ[common.RUNNER_WRAPPER_EXE_ENV_VAR])
