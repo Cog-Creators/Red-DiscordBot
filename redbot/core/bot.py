@@ -2301,15 +2301,24 @@ class Red(
         opt_outs = await self._config.owner_opt_out_list()
         for user_id in self.owner_ids:
             if user_id not in opt_outs:
-                user = self.get_user(user_id)
-                if user and not user.bot:  # user.bot is possible with flags and teams
-                    destinations.append(user)
-                else:
+                try:
+                    user = await self.get_or_fetch_user(user_id)
+                except discord.NotFound:
                     log.warning(
-                        "Owner with ID %s is missing in user cache,"
+                        "Owner with ID %s does not appear to be an actual Discord user,"
                         " ignoring owner notification destination.",
                         user_id,
                     )
+                except discord.HTTPException as exc:
+                    log.warning(
+                        "Unexpected error occurred while trying to fetch owner with ID %s,"
+                        " ignoring owner notification destination.",
+                        user_id,
+                        exc_info=exc,
+                    )
+                else:
+                    if not user.bot:  # user.bot is possible with flags and teams
+                        destinations.append(user)
 
         channel_ids = await self._config.extra_owner_destinations()
         for channel_id in channel_ids:
@@ -2338,6 +2347,13 @@ class Red(
         async def wrapped_send(location, content=None, **kwargs):
             try:
                 await location.send(content, **kwargs)
+            except discord.Forbidden as _exc:
+                log.error(
+                    "I could not send an owner notification to %s (%s): %s",
+                    location,
+                    location.id,
+                    _exc.text if _exc.text else _exc,
+                )
             except Exception as _exc:
                 log.error(
                     "I could not send an owner notification to %s (%s)",

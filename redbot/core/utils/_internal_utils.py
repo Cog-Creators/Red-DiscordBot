@@ -379,6 +379,13 @@ async def send_to_owners_with_preprocessor(
             if preprocessor is not None:
                 content = await preprocessor(bot, location, content)
             await location.send(content, **kwargs)
+        except discord.Forbidden as _exc:
+            main_log.error(
+                "I could not send an owner notification to %s (%s): %s",
+                location,
+                location.id,
+                _exc.text if _exc.text else _exc,
+            )
         except Exception as _exc:
             main_log.error(
                 "I could not send an owner notification to %s (%s)",
