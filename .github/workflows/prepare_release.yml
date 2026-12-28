@@ -9,6 +9,16 @@ on:
 
 permissions: {}
 
+env:
+  BACKPORT_PREFIX: >-
+    ${{
+      case(
+        github.ref == 'stable', '[stable-docs] ',
+        github.ref == 'V3/develop', '',
+        format('[{0}] ', github.ref)
+      )
+    }}
+
 jobs:
   crowdin_download_translations:
     name: Download translations from Crowdin
@@ -64,7 +74,7 @@ jobs:
         run: |
           git checkout -b "$BRANCH_NAME"
           git add .
-          git commit -m 'Automated Crowdin downstream'
+          git commit -m "${BACKPORT_PREFIX#'[refs/heads/'}Automated Crowdin downstream"
           git push -u origin "$BRANCH_NAME"
 
       - name: Create the pull request
@@ -130,7 +140,7 @@ jobs:
         run: |
           git checkout -b "$BRANCH_NAME"
           git add redbot/__init__.py
-          git commit -m "$COMMIT_MESSAGE"
+          git commit -m "${BACKPORT_PREFIX#'[refs/heads/'}${COMMIT_MESSAGE}"
           git push -u origin "$BRANCH_NAME"
 
       - name: Create the pull request

@@ -6,6 +6,16 @@ on:
 
 permissions: {}
 
+env:
+  BACKPORT_PREFIX: >-
+    ${{
+      case(
+        github.ref == 'stable', '[stable-docs] ',
+        github.ref == 'V3/develop', '',
+        format('[{0}] ', github.ref)
+      )
+    }}
+
 jobs:
   release_information:
     if: github.repository == 'Cog-Creators/Red-DiscordBot'
@@ -215,7 +225,7 @@ jobs:
         run: |
           git checkout -b "$BRANCH_NAME"
           git add .
-          git commit -m "$COMMIT_MESSAGE"
+          git commit -m "${BACKPORT_PREFIX#'[refs/heads/'}${COMMIT_MESSAGE}"
           git push -u origin "$BRANCH_NAME"
 
       - name: Create the pull request
