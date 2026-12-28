@@ -153,6 +153,26 @@ have successfully created a cog!
     
     You can also take a look at `our cookiecutter <https://github.com/Cog-Creators/cog-cookiecutter>`_, for help creating the right structure.
 
+----------------------
+Where to go from here?
+----------------------
+
+Now that you have a working cog, try expanding it with one of the following resources:
+
+* :doc:`discord.py's commands extension <dpy:ext/commands/index>` explains command arguments,
+  checks, and other basics shared by Red's commands package.
+* :doc:`/framework_commands` covers Red's additions to the commands package, while
+  :doc:`/framework_bot` documents the bot object passed to your cog.
+* :doc:`/framework_config` shows how to store settings persistently, such as a welcome message
+  that can be configured separately for each server. Use :doc:`/framework_datamanager` to find
+  the appropriate directory for files your cog needs to store.
+* :doc:`/framework_utils` provides helpers for common tasks, including checking channel permissions.
+* :doc:`/guide_slash_and_interactions` walks through adding slash commands to your cog.
+
+The Red Development Framework Reference in the sidebar lists the remaining APIs and guides.
+You can also learn by reading the source of existing approved cogs; keep in mind that examples
+may follow different approaches and may target different versions of Red.
+
 -------------------
 Publishing your cog
 -------------------
@@ -164,9 +184,3 @@ Becoming an Approved Cog Creator
 --------------------------------
 
 :doc:`/guide_cog_creators` explains the Cog Creator Application process and lists requirements and good practices for Cog Creators.  This information is worth following for anyone creating cogs for Red, regardless of if you plan to publish your cogs or not.
-
---------------------
-Additional resources
---------------------
-
-If you've developed cogs for V2, you might find `incompatible_changes/v2_migration` document helpful.
