@@ -2,6 +2,7 @@ from collections import namedtuple
 
 from redbot.core import modlog
 
+import discord
 import pytest
 
 
@@ -22,6 +23,11 @@ async def test_modlog_register_casetype(mod):
     assert casetype is not None
 
 
+class FakeDiscordHTTPException(discord.HTTPException):
+    def __init__(self) -> None:
+        pass
+
+
 async def test_modlog_case_create(mod, ctx, monkeypatch, member_factory, empty_user):
     from datetime import datetime, timezone
 
@@ -39,6 +45,11 @@ async def test_modlog_case_create(mod, ctx, monkeypatch, member_factory, empty_u
     # due to the implementation of bot.user we need to set the user as part of bot._connection
     mock_connection = namedtuple("Connection", "user")
     monkeypatch.setattr(bot, "_connection", mock_connection(empty_user))
+
+    def fake_get_or_fetch_user(user_id: int) -> None:
+        raise FakeDiscordHTTPException()
+
+    monkeypatch.setattr(bot, "get_or_fetch_user", fake_get_or_fetch_user)
     case = await mod.create_case(bot, guild, created_at, case_type, usr, moderator, reason)
     assert case is not None
     assert case.user == usr

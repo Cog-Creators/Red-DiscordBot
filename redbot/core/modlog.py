@@ -373,6 +373,22 @@ class Case:
                 self.guild.id,
             )
 
+    async def _resolve_moderator_objects(self, bot: Red) -> None:
+        if isinstance(self.moderator, int) and self.moderator != 0xDE1:
+            try:
+                self.moderator = await bot.get_or_fetch_member(self.guild, self.moderator)
+            except discord.HTTPException:
+                pass
+        if isinstance(self.amended_by, int) and self.amended_by != 0xDE1:
+            mod_id = self.moderator if isinstance(self.moderator, int) else self.moderator.id
+            if self.amended_by == mod_id:
+                self.amended_by = self.moderator
+                return
+            try:
+                self.amended_by = await bot.get_or_fetch_member(self.guild, self.amended_by)
+            except discord.HTTPException:
+                pass
+
     async def message_content(self, embed: bool = True):
         """
         Format a case message
@@ -394,6 +410,7 @@ class Case:
         )
         reason = _("**Reason:** Use the `reason` command to add it")
 
+        await self._resolve_moderator_objects(_bot_ref)
         if self.moderator is None:
             moderator = _("Unknown")
         elif isinstance(self.moderator, int):
@@ -993,6 +1010,15 @@ async def create_case(
 
     if isinstance(channel, discord.PartialMessageable):
         raise TypeError("Can't use PartialMessageable as the channel for a modlog case.")
+
+    # Resolve user objects if possible. The target user is fetched with get_or_fetch_user()
+    # because it's not uncommon for the target user to not be a member and ideally,
+    # we still want to get their last known username in such case.
+    if not isinstance(user, discord.abc.User):
+        try:
+            user = await bot.get_or_fetch_user(user_id)
+        except discord.HTTPException:
+            pass
 
     parent_channel_id = channel.parent_id if isinstance(channel, discord.Thread) else None
 
