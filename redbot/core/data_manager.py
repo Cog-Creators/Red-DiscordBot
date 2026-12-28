@@ -37,19 +37,23 @@ basic_config_default: Dict[str, Any] = {
 }
 
 appdir = platformdirs.PlatformDirs("Red-DiscordBot")
-config_dir = appdir.user_config_path
-_system_user = sys.platform == "linux" and 0 < os.getuid() < 1000
-if _system_user:
-    if Path.home().exists():
-        # We don't want to break someone just because they created home dir
-        # but were already using the site_data_path.
-        #
-        # But otherwise, we do want Red to use user_config_path if home dir exists.
-        _maybe_config_file = appdir.site_data_path / "config.json"
-        if _maybe_config_file.exists():
-            config_dir = _maybe_config_file.parent
-    else:
-        config_dir = appdir.site_data_path
+_config_dir_env = os.getenv("RED_DATA_MANAGER_CONFIG_DIR")
+if _config_dir_env:
+    config_dir = Path(_config_dir_env)
+else:
+    config_dir = appdir.user_config_path
+    _system_user = sys.platform == "linux" and 0 < os.getuid() < 1000
+    if _system_user:
+        if Path.home().exists():
+            # We don't want to break someone just because they created home dir
+            # but were already using the site_data_path.
+            #
+            # But otherwise, we do want Red to use user_config_path if home dir exists.
+            _maybe_config_file = appdir.site_data_path / "config.json"
+            if _maybe_config_file.exists():
+                config_dir = _maybe_config_file.parent
+        else:
+            config_dir = appdir.site_data_path
 
 config_file = config_dir / "config.json"
 
