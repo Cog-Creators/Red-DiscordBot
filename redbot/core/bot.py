@@ -1104,6 +1104,78 @@ class Red(
             return user
         return await self.fetch_user(user_id)
 
+    async def _get_or_fetch_updated_member(
+        self, guild: discord.Guild, member_id: int, *, presences: Optional[bool] = False
+    ) -> Optional[discord.Member]:
+        """
+        Variant of `_get_or_fetch_member()` that *always* fetches when member cache is disabled
+        (i.e. members intent is disabled) to avoid returning stale cache entries.
+
+        This is especially useful in security contexts (member.roles, channel.permissions_for)
+        where you can't rely on outdated data and you cannot get up-to-date Member object
+        or resolved permissions through other means (such as Guild.me, Message.author,
+        or Interaction.permissions).
+        """
+        # if member cache is not enabled, guild.get_member() can return stale entries
+        if self.member_cache_flags.joined and (member := guild.get_member(member_id)) is not None:
+            return member
+        if presences is None:
+            presences = self.intents.presences
+
+        if self.is_ws_ratelimited() and not presences:
+            # If we're being rate limited on the WS, fall back to using the HTTP API
+            # so we don't have to wait ~60 seconds for the query to finish.
+            # When presences were requested, the wait is unavoidable since this endpoint
+            # does not include presence data:
+            # https://github.com/discord/discord-api-docs/issues/1624
+            try:
+                member = await guild.fetch_member(member_id)
+            except discord.NotFound:
+                return None
+
+            return member
+
+        members = await guild.query_members(
+            limit=1, user_ids=[member_id], presences=presences, cache=False
+        )
+        if not members:
+            return None
+        return members[0]
+
+    async def _get_or_fetch_member(
+        self, guild: discord.Guild, member_id: int, *, presences: Optional[bool] = False
+    ) -> Optional[discord.Member]:
+        """
+        More efficient version of `bot.get_or_fetch_member()` that gets the member over websocket
+        if possible.
+
+        We cannot update that public method's return value without it being a breaking change
+        so that's why this is separate.
+        Eventually, we might replace the public method's implementation with this one's.
+        """
+        if (member := guild.get_member(member_id)) is not None:
+            return member
+        if presences is None:
+            presences = self.intents.presences
+
+        if self.is_ws_ratelimited() and not presences:
+            # If we're being rate limited on the WS, then fall back to using the HTTP API
+            # So we don't have to wait ~60 seconds for the query to finish
+            try:
+                member = await guild.fetch_member(member_id)
+            except discord.NotFound:
+                return None
+
+            return member
+
+        # If we're not being rate limited then we can use the websocket to actually query
+        members = await guild.query_members(
+            limit=1, user_ids=[member_id], presences=presences, cache=False
+        )
+        if not members:
+            return None
+        return members[0]
+
     async def get_or_fetch_member(self, guild: discord.Guild, member_id: int) -> discord.Member:
         """
         Retrieves a `discord.Member` from a guild and a member ID.

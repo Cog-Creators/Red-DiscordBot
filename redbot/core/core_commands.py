@@ -398,6 +398,10 @@ def _dm_or_admin_or_permissions():
     return commands.check(predicate)
 
 
+def _has_members_intent():
+    return commands.check(lambda ctx: ctx.bot.intents.members)
+
+
 @i18n.cog_i18n(_)
 class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
     """
@@ -2661,6 +2665,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
     @bankset_prune.command(name="server", aliases=["guild", "local"])
     @commands.guild_only()
     @commands.guildowner()
+    @_has_members_intent()
     async def bankset_prune_local(self, ctx, confirmation: bool = False):
         """Prune bank accounts for users no longer in the server.
 
@@ -2694,6 +2699,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
 
     @bankset_prune.command(name="global")
     @commands.is_owner()
+    @_has_members_intent()
     async def bankset_prune_global(self, ctx, confirmation: bool = False):
         """Prune bank accounts for users who no longer share a server with the bot.
 
@@ -4804,7 +4810,19 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         **Arguments:**
         - `[message]` - The message to dm to the user.
         """
-        destination = self.bot.get_user(user_id)
+        try:
+            # create_dm() checks internal cache before making an API request
+            destination = await self.bot.create_dm(user_id)
+        except discord.HTTPException as exc:
+            if exc.code == 50007:
+                await ctx.send(_("You cannot send DMs to other bots."))
+            elif exc.code == 50033:
+                await ctx.send(_("A user with the provided ID could not be found."))
+            else:
+                await ctx.send(_("An unknown error occurred while trying to create a DM."))
+                log.error("An unknown error occurred while trying to create a DM.", exc_info=exc)
+            return
+
         if destination is None or destination.bot:
             await ctx.send(
                 _(
@@ -4818,31 +4836,31 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         prefixes = await ctx.bot.get_valid_prefixes()
         prefix = re.sub(rf"<@!?{ctx.me.id}>", f"@{ctx.me.name}".replace("\\", r"\\"), prefixes[0])
         description = _("Owner of {}").format(ctx.bot.user)
-        content = _("You can reply to this message with {}contact").format(prefix)
+        footer_text = _("You can reply to this message with {}contact").format(prefix)
+        content = embed = None
         if await ctx.embed_requested():
-            e = discord.Embed(colour=await ctx.embed_colour(), description=message)
-
-            e.set_footer(text=content)
-            e.set_author(name=description, icon_url=ctx.bot.user.display_avatar)
-
-            try:
-                await destination.send(embed=e)
-            except discord.HTTPException:
-                await ctx.send(
-                    _("Sorry, I couldn't deliver your message to {}").format(destination)
-                )
-            else:
-                await ctx.send(_("Message delivered to {}").format(destination))
+            embed = discord.Embed(colour=await ctx.embed_colour(), description=message)
+            embed.set_footer(text=footer_text)
+            embed.set_author(name=description, icon_url=ctx.bot.user.display_avatar)
         else:
             response = "{}\nMessage:\n\n{}".format(description, message)
-            try:
-                await destination.send("{}\n{}".format(box(response), content))
-            except discord.HTTPException:
-                await ctx.send(
-                    _("Sorry, I couldn't deliver your message to {}").format(destination)
-                )
+            content = f"{box(response)}\n{footer_text}"
+
+        try:
+            await destination.send(content, embed=embed)
+        except discord.HTTPException as exc:
+            if exc.code == 50278:
+                await ctx.send(_("You can only send messages to people I share a server with."))
             else:
-                await ctx.send(_("Message delivered to {}").format(destination))
+                await ctx.send(
+                    _("Sorry, I couldn't deliver your message to {recipient}").format(
+                        recipient=destination.recipient
+                    )
+                )
+        else:
+            await ctx.send(
+                _("Message delivered to {recipient}").format(recipient=destination.recipient)
+            )
 
     @commands.command(hidden=True)
     @commands.is_owner()
@@ -4910,8 +4928,8 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
 
         # This is done to allow the bot owner to diagnose a command
         # while not being a part of the server.
-        if isinstance(member, discord.User):
-            maybe_member = channel.guild.get_member(member.id)
+        if isinstance(member, discord.User) or not self.bot.intents.members:
+            maybe_member = await self.bot._get_or_fetch_updated_member(channel.guild, member.id)
             if maybe_member is None:
                 await ctx.send(_("The given user is not a member of the diagnosed server."))
                 return
@@ -5735,7 +5753,20 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         ai_ids = await ctx.bot._config.guild(ctx.guild).autoimmune_ids()
 
         roles = {r.name for r in ctx.guild.roles if r.id in ai_ids}
-        members = {str(m) for m in ctx.guild.members if m.id in ai_ids}
+        if ctx.bot.intents.members:
+            members = {str(m) for m in ctx.guild.members if m.id in ai_ids}
+        else:
+            to_query = [id_ for id_ in ai_ids if ctx.guild.get_role(id_) is None]
+            members = set()
+            while to_query:
+                user_ids = to_query[:100]
+                members |= {
+                    str(m)
+                    for m in await ctx.guild.query_members(
+                        user_ids=user_ids, limit=100, cache=False
+                    )
+                }
+                to_query = to_query[100:]
 
         output = ""
         if roles:
