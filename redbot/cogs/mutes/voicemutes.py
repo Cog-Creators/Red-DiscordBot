@@ -4,6 +4,7 @@ from .abc import MixinMeta
 
 import discord
 from redbot.core import commands, i18n, modlog
+from redbot.core.utils._internal_utils import UpdatedMemberConverter
 from redbot.core.utils.chat_formatting import (
     humanize_timedelta,
     humanize_list,
@@ -68,7 +69,7 @@ class VoiceMutes(MixinMeta):
     async def voice_mute(
         self,
         ctx: commands.Context,
-        users: commands.Greedy[discord.Member],
+        users: commands.Greedy[UpdatedMemberConverter],
         *,
         time_and_reason: MuteTime = {},
     ):

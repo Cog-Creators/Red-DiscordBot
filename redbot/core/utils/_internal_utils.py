@@ -49,13 +49,14 @@ from packaging.utils import parse_sdist_filename
 from packaging.version import Version
 import rapidfuzz
 import rich.progress
+from discord.ext.commands import MemberConverter, MemberNotFound
 from rich.console import Console
 from rich.text import Text
 from red_commons.logging import VERBOSE, TRACE
 from typing_extensions import NotRequired, Self
 
 from redbot import __version__
-from redbot.core import data_manager
+from redbot.core import app_commands, data_manager
 from redbot.core.utils.chat_formatting import box
 
 if TYPE_CHECKING:
@@ -81,6 +82,7 @@ __all__ = (
     "RichSpeedColumn",
     "detailed_progress",
     "cli_level_to_log_level",
+    "UpdatedMemberConverter",
 )
 
 _T = TypeVar("_T")
@@ -713,3 +715,46 @@ def log_level_to_cli_level(log_level: int) -> int:
     else:
         level = 0
     return level
+
+
+if TYPE_CHECKING:
+    UpdatedMemberConverter = discord.Member
+else:
+
+    class UpdatedMemberConverter(MemberConverter, app_commands.Transformer):
+        """
+        Based on behavior of MemberConverter(use_cache=None) from:
+        https://github.com/Rapptz/discord.py/pull/10615
+        """
+
+        @property
+        def type(self) -> app_commands.AppCommandOptionType:
+            return app_commands.AppCommandOptionType.user
+
+        async def transform(
+            self, interaction: discord.Interaction[Red], value: Any, /
+        ) -> discord.Member:
+            if not isinstance(value, discord.Member):
+                raise app_commands.TransformerError(value, self.type, self)
+            return value
+
+        async def convert(self, ctx: Context, argument: str) -> discord.Member:
+            bot = ctx.bot
+            if bot.intents.members:
+                return await super().convert(ctx, argument)
+
+            guild = ctx.guild
+            if guild is None:
+                raise MemberNotFound(argument)
+
+            # DEP-WARN: none of MemberConverter's methods are documented
+            match = self._get_id_match(argument) or re.match(r"<@!?([0-9]{15,20})>$", argument)
+            user_id = match and int(match.group(1))
+            if user_id is not None:
+                result = await self.query_member_by_id(bot, guild, user_id)
+            else:
+                result = await self.query_member_named(guild, argument)
+            if not result:
+                raise MemberNotFound(argument)
+
+            return result
