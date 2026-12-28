@@ -106,8 +106,7 @@ class _NoOwnerSet(RuntimeError):
     """Raised when there is no owner set for the instance that is trying to start."""
 
 
-# DEP-WARN: use @functools.cache when we drop support for Python 3.8
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def _get_core_config() -> Config:
     config = Config.get_core_conf(force_registration=False)
     config.register_global(
