@@ -114,8 +114,15 @@ async def _init(bot: Red):
         if entry.user_id == guild.me.id:
             return
 
-        mod, reason, date = entry.user, entry.reason, entry.created_at
-        await create_case(_bot_ref, guild, date, entry.action.name, entry.target, mod, reason)
+        await create_case(
+            _bot_ref,
+            guild=guild,
+            created_at=entry.created_at,
+            action_type=entry.action.name,
+            user=entry.target,
+            moderator=entry.user or entry.user_id,
+            reason=entry.reason,
+        )
 
     bot.add_listener(on_audit_log_entry_create)
 
