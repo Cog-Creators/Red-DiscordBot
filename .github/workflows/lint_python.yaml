@@ -15,7 +15,7 @@ permissions:
 jobs:
   lint_python:
     name: Lint Python
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
         with:
@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.8"
+          python-version: "3.11"
       - run: >
           python -m pip install
           'pyflakes @ https://github.com/pycqa/pyflakes/tarball/1911c20'

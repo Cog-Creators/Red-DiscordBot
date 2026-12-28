@@ -30,7 +30,7 @@ from .cog_compatibility_checker import CompatibilitySummary
 from .tui import ChangelogReaderApp, ChangelogReaderResult
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(kw_only=True)
 class UpdaterOptions:
     """Update options specified by the user."""
 
@@ -82,7 +82,7 @@ class UpdaterOptions:
         return data
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(kw_only=True)
 class UpdaterCompatibilitySummary:
     checked: Dict[str, CompatibilitySummary]
     failed: List[str]
@@ -110,7 +110,7 @@ class UpdaterCompatibilitySummary:
         }
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(kw_only=True)
 class BackupResults:
     checked: List[str]
     failed: List[str]
@@ -133,6 +133,7 @@ class UpdaterMetadata:
 
     # options specified by the user
     options: UpdaterOptions
+    _: dataclasses.KW_ONLY
     # info about Red version to update to (latest available or latest non-major update)
     latest: AvailableVersion
     latest_major: AvailableVersion
@@ -649,6 +650,7 @@ class Updater:
             debug_args = (cmd.arg_names.DEBUG,) * common.get_log_cli_level()
             proc = await asyncio.create_subprocess_exec(
                 sys.executable,
+                "-P",
                 "-m",
                 "redbot.setup",
                 "backup",

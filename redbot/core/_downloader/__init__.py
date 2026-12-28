@@ -566,8 +566,7 @@ async def reinstall_requirements() -> Tuple[Tuple[str, ...], Tuple[Installable, 
     return failed_reqs, tuple(all_failed_libs)
 
 
-# TODO: make kw_only
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, kw_only=True)
 class Environment:
     """
     Environment to check version bounds against.
@@ -901,8 +900,7 @@ async def unpin_cogs(
     return tuple(unpinned), tuple(not_pinned)
 
 
-# TODO: make kw_only
-@dataclasses.dataclass
+@dataclasses.dataclass(kw_only=True)
 class CogInstallResult:
     installed_cogs: Tuple[InstalledModule, ...]
     installed_libs: Tuple[InstalledModule, ...]
@@ -917,8 +915,7 @@ class CogInstallResult:
     missing_required_privileged_intents: Tuple[Installable, ...]
 
 
-# TODO: make kw_only
-@dataclasses.dataclass
+@dataclasses.dataclass(kw_only=True)
 class CogUpdateCheckResult:
     outdated_cogs: Tuple[Installable, ...]
     outdated_libs: Tuple[Installable, ...]
@@ -945,8 +942,7 @@ class CogUpdateCheckResult:
         )
 
 
-# TODO: make kw_only
-@dataclasses.dataclass
+@dataclasses.dataclass(kw_only=True)
 class CogUpdateResult(CogUpdateCheckResult):
     # checked_cogs contains old modules, before update
     checked_cogs: FrozenSet[InstalledModule]

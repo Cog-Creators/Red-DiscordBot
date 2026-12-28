@@ -29,10 +29,10 @@ them with dnf:
 
 .. prompt:: bash
 
-    sudo dnf -y install python3.11 python3.11-devel git java-25-amazon-corretto-headless @development nano
+    sudo dnf -y install python3.15 python3.15-devel git java-25-amazon-corretto-headless @development nano
 
 .. Include common instructions:
 
-.. include:: _includes/create-env-with-venv3.11.rst
+.. include:: _includes/create-env-with-venv3.15.rst
 
 .. include:: _includes/install-and-setup-red-unix.rst

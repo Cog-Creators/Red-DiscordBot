@@ -165,6 +165,7 @@ async def call(
 ) -> Tuple[int, Optional[str], Optional[CompatibilitySummary]]:
     debug_args = (arg_names.DEBUG,) * common.get_log_cli_level()
     args = [
+        "-P",
         "-m",
         "redbot._update",
         *debug_args,

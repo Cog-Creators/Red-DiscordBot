@@ -1,4 +1,3 @@
-import asyncio
 import os
 import random
 import weakref
@@ -13,14 +12,8 @@ from redbot.core.bot import Red
 from redbot.core._cli import new_event_loop
 
 
-@pytest.fixture(scope="session")
-def event_loop(request):
-    """Create an instance of the default event loop for entire session."""
-    loop = new_event_loop()
-    asyncio.set_event_loop(loop)
-    yield loop
-    asyncio.set_event_loop(None)
-    loop.close()
+def pytest_asyncio_loop_factories(config, item):
+    return {"default": new_event_loop}
 
 
 def _get_backend_type():
