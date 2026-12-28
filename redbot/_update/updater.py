@@ -713,11 +713,46 @@ class Updater:
         new_executable = backup_dir / rel_executable
         wrapper_exe = runner.get_wrapper_executable()
 
-        with console.status("Moving old virtual environment..."):
-            for path in venv_dir.iterdir():
-                if path == backup_dir or path == wrapper_exe:
-                    continue
-                path.rename(backup_dir / path.name)
+        moved_paths = []
+        try:
+            with console.status("Moving old virtual environment..."):
+                for path in venv_dir.iterdir():
+                    if path == backup_dir or path == wrapper_exe:
+                        continue
+                    new_path = backup_dir / path.name
+                    path.rename(new_path)
+                    moved_paths.append((path, new_path))
+        except OSError as exc:
+            msg = (
+                "An error occurred while trying to move the old virtual environment:\n"
+                f"{exc}\n"
+                "Updater will now try to restore the old virtual environment"
+                " to its original state."
+            )
+            common.print_with_prefix_column(common.ICON_ERROR, msg)
+            restore_errored = False
+            with console.status("Restoring old virtual environment to its original state..."):
+                for original_path, new_path in moved_paths:
+                    try:
+                        new_path.rename(original_path)
+                    except OSError:
+                        restore_errored = True
+                        common.print_with_prefix_column(
+                            common.ICON_ERROR,
+                            f"Could not move {new_path} back to {original_path},"
+                            f" you will need to do so manually after updater exits:\n{exc}",
+                        )
+            if restore_errored:
+                common.print_with_prefix_column(
+                    common.ICON_ERROR,
+                    "Old virtual environment was NOT fully restored to its original state,"
+                    " see above for more information.",
+                )
+            else:
+                console.print("Old virtual environment was fully restored to its original state.")
+                backup_dir.rmdir()
+            console.print("")
+            raise SystemExit(1)
         console.print("Old virtual environment moved.")
 
         with tempfile.NamedTemporaryFile(
