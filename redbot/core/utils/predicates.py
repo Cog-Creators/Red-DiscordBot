@@ -374,6 +374,10 @@ class MessagePredicate(Callable[[discord.Message], bool]):
 
         This predicate cannot be used in DM.
 
+        .. warning::
+
+            This predicate won't work correctly without `discord.Intents.members`.
+
         Parameters
         ----------
         ctx : Optional[Context]

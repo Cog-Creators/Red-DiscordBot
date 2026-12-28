@@ -785,6 +785,10 @@ def can_user_send_messages_in(
                 except discord.NotFound:
                     can_send_messages = False
 
+        When ``obj`` is a `discord.Member` object and `discord.Intents.members` is disabled,
+        you also need to make sure that this object is up-to-date (e.g. not taken
+        from `discord.Guild.get_member` or `discord.Member` converter).
+
     Parameters
     ----------
     obj: discord.abc.User
@@ -838,6 +842,12 @@ def can_user_manage_channel(
     Checks if a guild member can manage the given channel.
 
     This function properly resolves the permissions for `discord.Thread` as well.
+
+    .. note::
+
+        When ``obj`` is a `discord.Member` object and `discord.Intents.members` is disabled,
+        you need to make sure that this object is up-to-date (e.g. not taken
+        from `discord.Guild.get_member` or `discord.Member` converter).
 
     Parameters
     ----------
@@ -905,6 +915,10 @@ def can_user_react_in(obj: discord.abc.User, messageable: discord.abc.Messageabl
                     await thread.fetch_member(member.id)
                 except discord.NotFound:
                     can_react = False
+
+        When ``obj`` is a `discord.Member` object and `discord.Intents.members` is disabled,
+        you also need to make sure that this object is up-to-date (e.g. not taken
+        from `discord.Guild.get_member` or `discord.Member` converter).
 
     Parameters
     ----------
