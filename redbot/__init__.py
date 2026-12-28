@@ -356,7 +356,7 @@ def _add_debug_args_to_parser(parser: _argparse.ArgumentParser) -> None:
 
 
 def _get_verbosity():
-    parser = _argparse.ArgumentParser()
+    parser = _argparse.ArgumentParser(add_help=False)
     _add_debug_args_to_parser(parser)
     args, _ = parser.parse_known_args()
     return args.logging_level
