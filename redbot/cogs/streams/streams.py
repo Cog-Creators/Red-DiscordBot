@@ -484,25 +484,18 @@ class Streams(commands.Cog):
         Do `[p]streamalert stop yes` to disable all stream alerts in
         this server.
         """
-        streams = self.streams.copy()
-        local_channel_ids = [c.id for c in ctx.guild.channels]
-        to_remove = []
+        disabled_channel_ids = {ctx.channel.id}
+        if _all:
+            disabled_channel_ids.update(channel.id for channel in ctx.guild.channels)
 
-        for stream in streams:
-            for channel_id in stream.channels:
-                if channel_id == ctx.channel.id:
-                    stream.channels.remove(channel_id)
-                elif _all and ctx.channel.id in local_channel_ids:
-                    if channel_id in stream.channels:
-                        stream.channels.remove(channel_id)
+        for stream in self.streams:
+            stream.channels = [
+                channel_id
+                for channel_id in stream.channels
+                if channel_id not in disabled_channel_ids
+            ]
 
-            if not stream.channels:
-                to_remove.append(stream)
-
-        for stream in to_remove:
-            streams.remove(stream)
-
-        self.streams = streams
+        self.streams = [stream for stream in self.streams if stream.channels]
         await self.save_streams()
 
         if _all:
