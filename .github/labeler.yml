@@ -106,6 +106,8 @@
   - redbot/cogs/streams/*
   # Docs
   - docs/cog_guides/streams.rst
+  # Tests
+  - tests/cogs/test_streams.py
 "Category: Cogs - Trivia":
   # Source
   - redbot/cogs/trivia/*
