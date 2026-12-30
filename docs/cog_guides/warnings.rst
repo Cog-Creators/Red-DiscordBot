@@ -172,6 +172,12 @@ Create an automated action.
 
 Duplicate action names are not allowed.
 
+The bot asks for the command to run when the action is triggered, and for the
+command to run when it is lifted. Both can contain these placeholders:
+
+* ``{user}``: A mention of the warned user.
+* ``{reason}``: The reason for the warning. In the command that runs when the action is lifted, the reason given to ``[p]unwarn``.
+
 **Arguments**
 
 * ``<name>``: The name of the action.

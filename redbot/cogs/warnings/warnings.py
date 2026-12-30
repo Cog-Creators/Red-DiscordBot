@@ -542,7 +542,9 @@ class Warnings(commands.Cog):
             user_warnings.update(warning_to_add)
         current_point_count += reason_type["points"]
         await member_settings.total_points.set(current_point_count)
-        await warning_points_add_check(self.config, ctx, member, current_point_count)
+        await warning_points_add_check(
+            self.config, ctx, member, current_point_count, reason_type["description"]
+        )
 
         toggle_channel = guild_settings["toggle_channel"]
         if toggle_channel:
@@ -759,7 +761,13 @@ class Warnings(commands.Cog):
 
         member_settings = self.config.member(member)
         current_point_count = await member_settings.total_points()
-        await warning_points_remove_check(self.config, ctx, member, current_point_count)
+        await warning_points_remove_check(
+            self.config,
+            ctx,
+            member,
+            current_point_count,
+            reason or _("No reason provided."),
+        )
         async with member_settings.warnings() as user_warnings:
             if warn_id not in user_warnings.keys():
                 return await ctx.send(_("That warning doesn't exist!"))
